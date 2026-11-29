@@ -7,7 +7,7 @@
 // Marketing/Rank_Up_Chess/SEO/research/qr-landing-four-downloads-2026-11-13.md.
 
 // The product version, shown wherever a page states which release this is: the release every platform has
-// (Android and the Windows installer are on 0.12.2; the App Store and the Microsoft Store are on 0.12.3; macOS on 0.12.4).
+// (Android and the Windows installer are on 0.12.2; the App Store and the Microsoft Store are on 0.12.3; macOS on 0.12.5).
 export const RANKUP_VERSION = '0.12.2';
 
 // Windows is the Microsoft Store first (the founder, 25 Nov 2026: "Do as proposed"). The Store build is signed by
@@ -59,8 +59,11 @@ export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
 // Every platform is on 0.12.2 (checked 2026-11-16, see the mobile block below).
 // 0.12.4 (build 41: age signals where a law requires them, parent-approved purchases unlock at once) on 2026-11-25,
 // published (GitHub release v0.12.4-macos) before this deploy; on macOS Apple never applies age features, so it never asks.
-// The release v0.12.4-macos must carry RankUpChess-0.12.4-macOS.dmg (the URL below).
-export const RANKUP_MACOS_VERSION = '0.12.4';
+// 0.12.5 (build 42: the upgrade page shows the two prices first with the Buy button in view, "Only on Mac" is the
+// choice already picked, and a card after Beginner Village says the next land is free) on 2026-11-29,
+// published (GitHub release v0.12.5-macos) before this deploy, the first platform on 0.12.5.
+// The release v0.12.5-macos must carry RankUpChess-0.12.5-macOS.dmg (the URL below).
+export const RANKUP_MACOS_VERSION = '0.12.5';
 export const RANKUP_MACOS_DOWNLOAD =
   `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_MACOS_VERSION}-macos/RankUpChess-${RANKUP_MACOS_VERSION}-macOS.dmg`;
 
