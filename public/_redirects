@@ -238,3 +238,6 @@
 # /nextbots: RankUp Chess video l-02 (Beat Every Level #2: levels 2 and 3, Shelly and Barnaby), spoken in the narration and the end-card QR code; live before its long, Sun 29 Nov 2026 05:00 UK. Named after the episode (printable.md, decided).
 /nextbots  /rankupchess/levels/?utm_source=youtube&utm_medium=qr&utm_campaign=l-02   302
 /nextbots/ /rankupchess/levels/?utm_source=youtube&utm_medium=qr&utm_campaign=l-02   302
+# /checkmate: RankUp Chess video e-02 (Learn Chess #2: check, checkmate and stalemate), spoken in the narration ("stillware L T D dot com slash checkmate") and the end-card QR code; live before its long (Tue 1 Dec 2026, 05:00 UK). Named after the episode, as e-01's /learnchess; /rankupchess/learn/ stays the E series hub.
+/checkmate  /rankupchess/learn/?utm_source=youtube&utm_medium=qr&utm_campaign=e-02   302
+/checkmate/ /rankupchess/learn/?utm_source=youtube&utm_medium=qr&utm_campaign=e-02   302

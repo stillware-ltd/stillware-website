@@ -1,3 +1,6 @@
 # Downloads are binary: never convert line endings in them (a text-like PDF would be corrupted on a Windows checkout).
 *.pdf binary
 *.xlsx binary
+
+# _redirects is generated text that Netlify reads on Linux: keep it LF in every checkout (a Windows CRLF checkout fails zeroed-qr --check; the manager, 19 and 25 Nov 2026).
+public/_redirects text eol=lf
