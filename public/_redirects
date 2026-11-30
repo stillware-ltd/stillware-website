@@ -244,3 +244,6 @@
 # /bean: RankUp Chess video k-02 (Even the Odds #2: can Baby Bean, the bot that won't checkmate, ever win?), spoken in the narration ("stillware L T D dot com slash bean") and the end-card QR code; live before its long (Wed 2 Dec 2026, 05:00 UK). Named after the episode (printable.md, decided); it lands on the app page /rankupchess/, whose bot line names Baby Bean; /rankupchess/odds/ stays the K results page.
 /bean  /rankupchess/?utm_source=youtube&utm_medium=qr&utm_campaign=k-02   302
 /bean/ /rankupchess/?utm_source=youtube&utm_medium=qr&utm_campaign=k-02   302
+# /chessweek2: RankUp Chess video o-02 (Chess Week for Teachers, Lesson 2: moving and capturing), spoken in the narration and the end-card QR code ("Lesson two is at stillware L T D dot com slash chess week two, with the other four."); live before its long, Thu 3 Dec 2026 05:00 UK. Named after the episode (printable.md, decided); like /chessweek1, it lands on the Chess Week page's top, where its four downloads are (the founder, 13 Nov 2026), not on #lesson-2.
+/chessweek2  /rankupchess/schools/chess-week/?utm_source=youtube&utm_medium=qr&utm_campaign=o-02   302
+/chessweek2/ /rankupchess/schools/chess-week/?utm_source=youtube&utm_medium=qr&utm_campaign=o-02   302
