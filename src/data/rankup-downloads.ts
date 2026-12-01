@@ -7,8 +7,11 @@
 // Marketing/Rank_Up_Chess/SEO/research/qr-landing-four-downloads-2026-11-13.md.
 
 // The product version, shown wherever a page states which release this is: the release every platform has
-// (Android and the Windows installer are on 0.12.2; the App Store and the Microsoft Store are on 0.12.3; macOS on 0.12.5).
-export const RANKUP_VERSION = '0.12.2';
+// (1 Dec 2026: the Microsoft Store is on 0.12.3 and the Windows installer on 0.12.2; the App Store, Google Play and
+// macOS are on 0.12.5). Keep it at the Microsoft Store's version until the Store serves 0.12.5: the "Current release"
+// line on /rankupchess/ says a platform on another patch of this release has "the newest fixes", which is only true
+// of a platform that is ahead.
+export const RANKUP_VERSION = '0.12.3';
 
 // Windows is the Microsoft Store first (the founder, 25 Nov 2026: "Do as proposed"). The Store build is signed by
 // Microsoft, so there is no SmartScreen warning, and it updates itself; buying still goes through the same Paddle
@@ -77,12 +80,14 @@ export const RANKUP_MACOS_DOWNLOAD =
 // 2026-11-08. 0.12.2 (build 39) went live on the App Store on 2026-11-12 (the store's own
 // release date, 16:50 UTC) and on Google Play with the listing's "Updated on" 11 Nov 2026
 // (both checked 2026-11-16). 0.12.3 is live on the App Store (checked 2026-11-25); on Google Play 0.12.3 is in
-// Google's review, so Android stays on 0.12.2 until the listing serves it.
+// Google's review, so Android stays on 0.12.2 until the listing serves it. 0.12.5 (build 42) went live on the App
+// Store on 2026-12-01 (the store's own release date, 00:53 UTC; 0.12.4 was live there before it) and on Google Play
+// with the listing's "Updated on" 30 Nov 2026 (both checked 2026-12-01).
 export const RANKUP_PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.stillware.rankup_chess';
 export const RANKUP_APP_STORE_URL = 'https://apps.apple.com/app/id6806675796';
-export const RANKUP_IOS_VERSION = '0.12.3';
-export const RANKUP_ANDROID_VERSION = '0.12.2';
+export const RANKUP_IOS_VERSION = '0.12.5';
+export const RANKUP_ANDROID_VERSION = '0.12.5';
 
 export type RankupPlatform = 'ios' | 'android' | 'windows' | 'mac';
 
