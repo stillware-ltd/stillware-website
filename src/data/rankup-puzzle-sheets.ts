@@ -7,12 +7,12 @@
 // box for a click-to-play player (youtube-nocookie) with VideoObject markup.
 export const HUB = {
   "itemWord": "five puzzles",
-  "seo_change": "The page becomes the Parent vs Kids' Level hub, newest sheet first: Forks and pins (pvk-02) above E02's sheet, whose words stay. URL, title and H1 unchanged; the meta description names both sheets; no words cut.",
+  "seo_change": "Newest sheet first: Skewers (g-04) above Discovered attacks (g-03). The meta description names all four sheets and the answer names the newest (both still named forks and pins as the newest). URL, title and H1 unchanged; no sheet's words cut.",
   "route": "/rankupchess/puzzles/",
   "title": "Chess Puzzles for Kids PDF with Answers: Grown-up vs Child",
-  "description": "Free chess puzzle sheets for kids to print: forks and pins, and checkmate in 1 or 2. Each has 15 puzzles, a grown-up vs child score sheet and every answer explained. No email, no sign-up.",
+  "description": "Free chess puzzle sheets for kids to print: skewers, discovered attacks, forks and pins, mate in 1 or 2. Each has 15 puzzles, a score sheet and every answer explained. No email.",
   "h1": "Free chess puzzles for kids: a printable PDF with answers",
-  "answer": "Free printable chess puzzle sheets for children, each with 15 puzzles and the answers. The newest is forks and pins, from levels 1 to 3 of RankUp Chess&rsquo;s puzzle packs; the first is checkmates in one or two moves. Page 1 is a grown-up vs child race, page 2 explains every answer, and page 3 has ten more. No email or account needed.",
+  "answer": "Free printable chess puzzle sheets for children, each with 15 puzzles and the answers. The newest is skewers, from levels 1 to 4 of RankUp Chess&rsquo;s puzzle packs; the first is checkmates in one or two moves. Page 1 is a grown-up vs child race, page 2 explains every answer, and page 3 has ten more. No email or account needed.",
   "steps": [
     {
       "t": "Print pages 1 and 2.",
@@ -68,6 +68,82 @@ export const HUB = {
 };
 
 export const SHEETS = [
+  {
+    "hint": "Before each move, ask together: which check has something behind the king?",
+    "sourcesH3": "Where do the puzzles come from?",
+    "id": "skewers",
+    "episode": "g-04",
+    "printable": "Marketing/Rank_Up_Chess/Youtube/rotation/kit/episodes/g-04/printable.json",
+    "h2": "Skewers: 15 puzzles with answers (PDF)",
+    "answer": "Five skewer puzzles, ten more to practise, and the answers in plain words. Free to print, no email.",
+    "button": "Download the skewers PDF",
+    "table": [
+      [
+        "1. Grown-up vs Child",
+        "The five puzzles, each with a tick box for who found it first and a line for the first move, and a score box."
+      ],
+      [
+        "2. Answers",
+        "Every solution in plain words and in chess notation, the tempting move that fails, and a one-line lesson, with the final position drawn."
+      ],
+      [
+        "3. Ten more",
+        "Ten puzzles from levels 1 and 2 of the same pack, easiest first, with the answers upside down at the bottom."
+      ]
+    ],
+    "facts": [
+      "15 skewer puzzles: 10 win a rook, 3 win the queen, 1 wins the knight and 1 wins more material.",
+      "From one of RankUp Chess&rsquo;s puzzle packs: Skewer Swamp, levels 1 to 4.",
+      "Each solution is the app&rsquo;s own line, and on the app&rsquo;s engine its first move is the best by at least two pawns."
+    ],
+    "sources": [
+      "<p>Every puzzle is from the puzzle packs in <a href=\"/rankupchess/\">RankUp Chess</a>, and all fifteen come from the Lichess open puzzle database (CC0). Each board is drawn as the app shows it, after the other side&rsquo;s first move. We checked every solution on the app&rsquo;s own engine: in each puzzle, the solution&rsquo;s first move is the best by at least two pawns.</p>",
+      "<p>RankUp Chess is the offline chess app for children that we make. It&rsquo;s free to play, and the pack these puzzles came from, Skewer Swamp, is part of its one-time upgrade.</p>"
+    ],
+    "checked": "Puzzles, answers and app facts checked 1 December 2026. Sources: the RankUp Chess puzzle pack; the Lichess open puzzle database (CC0).",
+    "short": "Skewers",
+    "pdf": "/printables/grown-up-vs-child-skewers-a4.pdf",
+    "pdfSize": "600 KB",
+    "pages": 3,
+    "assets": "/printables/grown-up-vs-child-skewers",
+    "boards": [
+      {
+        "n": 1,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Win a rook",
+        "alt": "Puzzle 1: chess diagram, White to play, win a rook (Skewer Swamp, level 1)"
+      },
+      {
+        "n": 2,
+        "side": "Black",
+        "lead": "Black to play",
+        "note": "Win the knight",
+        "alt": "Puzzle 2: chess diagram, Black to play, win the knight (Skewer Swamp, level 2)"
+      },
+      {
+        "n": 3,
+        "side": "Black",
+        "lead": "Black to play",
+        "note": "Win the queen",
+        "alt": "Puzzle 3: chess diagram, Black to play, win the queen (Skewer Swamp, level 2)"
+      },
+      {
+        "n": 4,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Win the queen",
+        "alt": "Puzzle 4: chess diagram, White to play, win the queen (Skewer Swamp, level 3)"
+      },
+      {
+        "n": 5,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Win material",
+        "alt": "Puzzle 5: chess diagram, White to play, win material (Skewer Swamp, level 4)"
+      }
+    ]
+  },
   {
     "hint": "Before each move, ask together: which piece is standing in the way?",
     "sourcesH3": "Where do the puzzles come from?",
