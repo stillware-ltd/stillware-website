@@ -10,18 +10,20 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 // release notes.
 // Windows is Microsoft Store only: the portable zip card (stuck on the retired 1.3.0 line) was removed on
 // 2026-11-23 on the founder's word. MS_STORE_VERSION only labels the Microsoft Store card.
-// The macOS 1.7.12 DMG (notarised, universal) was published on zeroed-releases on 2026-11-30.
-// Store labels as read on 2026-11-30: 1.7.12 is live on all three stores: Google Play (production 47, available
-// 2026-11-30), the Microsoft Store (Submission 32, the catalogue serves 1.7.12.0) and the App Store (Ready for
-// Distribution; the public lookup serves 1.7.12, released 2026-11-30). Bump each label when its store releases a
-// newer version.
+// The macOS 1.7.12 DMG (notarised, universal) was published on zeroed-releases on 2026-11-30, and the 1.7.13 DMG
+// on 2026-12-01.
+// Store labels as read on 2026-12-02: 1.7.13 is live on Google Play (the listing serves 1.7.13, updated
+// 2026-12-01), the Microsoft Store (the catalogue serves 1.7.13.0) and the App Store (the public lookup serves
+// 1.7.13 with the store's own release date 2026-12-02, 16:09 UTC; 1.7.12 was live there before it). All four
+// platforms are on 1.7.13.
+// Bump each label when its store releases a newer version.
 // Android is Google Play only: the sideload APK card was removed on 2026-09-22
 // (Android developer verification registers Play's signing key, not the local one).
 // Bump each line as its asset is published.
-const DMG_VERSION = '1.7.12';
-const MS_STORE_VERSION = '1.7.12';
-const PLAY_VERSION = '1.7.12';
-const IOS_VERSION = '1.7.12';
+const DMG_VERSION = '1.7.13';
+const MS_STORE_VERSION = '1.7.13';
+const PLAY_VERSION = '1.7.13';
+const IOS_VERSION = '1.7.13';
 const LATEST_VERSION = DMG_VERSION;
 const APPLE_APP_ID = '6804301133';
 const APP_STORE_URL = `https://apps.apple.com/app/id${APPLE_APP_ID}`;
