@@ -64,6 +64,7 @@
 /blog/how-zeroed-encrypts-your-data/
 /blog/local-first-software-movement-why-it-matters/
 /blog/manual-expense-tracking-2026-mindset-shift/
+/blog/microsoft-money-alternatives/
 /blog/nature-sounds-for-deep-sleep/
 /blog/portfolio-tracker-sharesight-kubera-portfolio-performance-compared/
 /blog/privacy-first-budgeting-apps-compared-2026/

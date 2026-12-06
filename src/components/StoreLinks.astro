@@ -53,6 +53,7 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
           data-platform={s.platform}
         >{s.label}</a>
       ))}
+      {tone === 'light' && <a href="/zeroed/" class="store-top-plain">What it is</a>}
     </div>
   </div>
   <script is:inline>
@@ -209,6 +210,19 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
     border-color: var(--st-primary-bg);
   }
 
+  /* The plain link to the product page (articles only), as the early strip it replaces had. */
+  .store-top .store-top-plain {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.85rem;
+    color: var(--st-secondary-fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .store-top .store-top-plain:focus-visible,
   .store-top .store-top-link:focus-visible {
     outline: 3px solid var(--st-focus);
     outline-offset: 2px;
