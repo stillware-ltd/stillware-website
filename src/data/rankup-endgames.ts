@@ -7,7 +7,7 @@
 // box for a click-to-play player (youtube-nocookie) with VideoObject markup.
 export const HUB = {
   "itemWord": "three ideas",
-  "seo_change": "Newest sheet first: Two knight tricks (d-02) above the king-and-pawn card (d-01), whose video is now embedded (it said it comes out on 22 November). The meta description and the answer name both cards. URL, title and H1 unchanged; no words cut.",
+  "seo_change": "Two knight tricks (d-02): its video now comes out on Wednesday 9 December 2026 (was Sunday 6 December; the episode moved), and its VideoObject date with it. URL, title and H1 unchanged; no words cut.",
   "route": "/rankupchess/endgames/",
   "title": "King and Pawn Endgames for Beginners: Free Card (PDF)",
   "description": "Free one-page chess cards to print: three king-and-pawn endgame ideas, and two knight tricks with the knight's blind spot. Each position has its answer. No email.",
@@ -99,9 +99,9 @@ export const SHEETS = [
       "id": null,
       "title": "Knight Tricks: the Fork, the Outpost and the Blind Spot",
       "description": "Two knight tricks and the knight&rsquo;s blind spot: the fork that wins a rook, the outpost, and why a knight can&rsquo;t step next door.",
-      "uploadDate": "2026-12-06",
+      "uploadDate": "2026-12-09",
       "h3": "Watch the three ideas explained",
-      "soon": "The video comes out on Sunday 6 December 2026.",
+      "soon": "The video comes out on Wednesday 9 December 2026.",
       "soonDetail": "It plays out each position on the board: the fork, the knight&rsquo;s way to its outpost, and the squares right beside the knight."
     },
     "pdf": "/printables/knight-tricks-card-a4.pdf",
