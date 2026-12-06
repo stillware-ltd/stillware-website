@@ -17,21 +17,77 @@
 const DMG_VERSION = '1.7.14';
 const releaseBase = (v: string) => `https://github.com/stillware-ltd/zeroed-releases/releases/download/v${v}`;
 
+// The four store links, in one place: the row below and the top block (placement="top") both read them.
+// `platform` is the visitor platform the top block promotes this link for.
+const STORES = [
+  { platform: 'ios', label: 'App Store', href: 'https://apps.apple.com/app/id6804301133', external: true },
+  { platform: 'windows', label: 'Microsoft Store', href: 'https://apps.microsoft.com/detail/9NCHJ67Q98C5', external: true },
+  { platform: 'android', label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.stillwareltd.zeroed', external: true },
+  { platform: 'mac', label: 'macOS download', href: `${releaseBase(DMG_VERSION)}/Zeroed-${DMG_VERSION}.dmg`, external: false },
+];
+
 interface Props {
   label?: string;
+  /**
+   * "top" (GROWTH_50X WP5a, 6 Dec 2026): the block placed straight after a page's opening answer. It has its own line,
+   * carries data-cta-slot="store-top" (Layout.astro's store_click handler reports it as the event's `position`, so it
+   * can be told apart from the lower rows), and leads with the visitor's own platform. Without it the row is unchanged.
+   */
+  placement?: 'top';
+  /** Top block only: "light" on a white page (articles), "dark" on a dark band (the tool hero). */
+  tone?: 'light' | 'dark';
 }
-const { label = 'Or get it straight from your store:' } = Astro.props;
+const { label = 'Or get it straight from your store:', placement, tone = 'light' } = Astro.props;
 ---
 
+{placement === 'top' ? (
+  <div class:list={['store-top', `store-top--${tone}`]} data-cta-slot="store-top" data-store-top>
+    <div class="store-top-line">The budget app you buy once. Offline, private, no bank login.</div>
+    <div class="store-top-row">
+      {STORES.map((s, i) => (
+        <a
+          href={s.href}
+          target={s.external ? '_blank' : undefined}
+          rel={s.external ? 'noopener' : undefined}
+          class:list={['store-top-link', { 'is-primary': i === 0 }]}
+          data-platform={s.platform}
+        >{s.label}</a>
+      ))}
+    </div>
+  </div>
+  <script is:inline>
+    // Progressive enhancement: the HTML above already lists all four stores (App Store first). This promotes the
+    // visitor's own platform to the first, larger button. Nothing is stored and nothing is sent anywhere.
+    (function () {
+      var box = document.currentScript && document.currentScript.previousElementSibling;
+      if (!box || !box.hasAttribute('data-store-top')) return;
+      var nav = window.navigator || {};
+      var ua = nav.userAgent || '';
+      var plat = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '';
+      var key = /Android/i.test(ua) ? 'android'
+        : (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && (nav.maxTouchPoints || 0) > 1)) ? 'ios'
+        : (/Win/i.test(plat) || /Windows NT/i.test(ua)) ? 'windows'
+        : (/Mac/i.test(plat) || /Macintosh/i.test(ua)) ? 'mac' : '';
+      var row = box.querySelector('.store-top-row');
+      var pick = key && row ? row.querySelector('[data-platform="' + key + '"]') : null;
+      if (!pick) return;
+      var links = row.querySelectorAll('[data-platform]');
+      for (var i = 0; i < links.length; i++) links[i].classList.remove('is-primary');
+      pick.classList.add('is-primary');
+      row.insertBefore(pick, row.firstElementChild);
+    })();
+  </script>
+) : (
 <div class="store-links">
   <span class="store-links-label">{label}</span>
   <div class="store-links-row">
-    <a href="https://apps.apple.com/app/id6804301133" target="_blank" rel="noopener" class="store-link">App Store</a>
-    <a href="https://apps.microsoft.com/detail/9NCHJ67Q98C5" target="_blank" rel="noopener" class="store-link">Microsoft Store</a>
-    <a href="https://play.google.com/store/apps/details?id=com.stillwareltd.zeroed" target="_blank" rel="noopener" class="store-link">Google Play</a>
-    <a href={`${releaseBase(DMG_VERSION)}/Zeroed-${DMG_VERSION}.dmg`} class="store-link">macOS download</a>
+    <a href={STORES[0].href} target="_blank" rel="noopener" class="store-link">{STORES[0].label}</a>
+    <a href={STORES[1].href} target="_blank" rel="noopener" class="store-link">{STORES[1].label}</a>
+    <a href={STORES[2].href} target="_blank" rel="noopener" class="store-link">{STORES[2].label}</a>
+    <a href={STORES[3].href} class="store-link">{STORES[3].label}</a>
   </div>
 </div>
+)}
 
 <style>
   .store-links {
@@ -74,5 +130,92 @@ const { label = 'Or get it straight from your store:' } = Astro.props;
   @media (max-width: 600px) {
     .store-links-row { gap: 0.4rem; }
     .store-link { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+  }
+
+  /* Top block (placement="top"). Light: on a white article. Dark: on the tool hero's dark band. */
+  .store-top {
+    --st-line: #334155;
+    --st-panel: #f8fafc;
+    --st-panel-border: #e2e8f0;
+    --st-primary-bg: #1d4ed8;
+    --st-primary-fg: #ffffff;
+    --st-secondary-fg: #1e293b;
+    --st-secondary-border: #94a3b8;
+    --st-focus: #0f172a;
+    margin: 0 0 1.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--st-panel);
+    border: 1px solid var(--st-panel-border);
+    border-radius: 12px;
+  }
+
+  .store-top--dark {
+    --st-line: rgba(255, 255, 255, 0.88);
+    --st-panel: rgba(255, 255, 255, 0.04);
+    --st-panel-border: rgba(255, 255, 255, 0.14);
+    --st-primary-bg: #2563eb;
+    --st-primary-fg: #ffffff;
+    --st-secondary-fg: #f1f5f9;
+    --st-secondary-border: rgba(255, 255, 255, 0.5);
+    --st-focus: #fbbf24;
+    margin: 1.75rem 0 0;
+    max-width: 620px;
+  }
+
+  .store-top .store-top-line {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--st-line);
+  }
+
+  .store-top .store-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .store-top .store-top-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--st-secondary-border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--st-secondary-fg);
+    background: transparent;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .store-top .store-top-link:hover {
+    border-color: var(--st-secondary-fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .store-top .store-top-link.is-primary {
+    min-height: 2.875rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--st-primary-fg);
+    background: var(--st-primary-bg);
+    border-color: var(--st-primary-bg);
+  }
+
+  .store-top .store-top-link:focus-visible {
+    outline: 3px solid var(--st-focus);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .store-top { padding: 0.9rem 1rem; }
+    .store-top .store-top-row { gap: 0.4rem; }
   }
 </style>

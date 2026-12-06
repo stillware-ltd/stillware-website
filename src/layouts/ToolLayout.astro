@@ -31,6 +31,8 @@ interface Props {
   section?: { name: string; href: string };
   /** False for a page that is a download, not a calculator: no WebApplication markup. */
   webApp?: boolean;
+  /** The store-button block under the hero's opening line (GROWTH_50X WP5a, 6 Dec 2026). The lower CTA row stays. */
+  storeTop?: boolean;
 }
 
 const {
@@ -48,6 +50,7 @@ const {
   appCategory = 'FinanceApplication',
   section = { name: 'Tools', href: '/tools/' },
   webApp = true,
+  storeTop = false,
 } = Astro.props;
 
 // Pages pass a short title; the brand is appended only when the result still fits in a search listing.
@@ -98,6 +101,7 @@ const faqSchema = faqs.length
       </nav>
       <h1>{heroTitle}</h1>
       <p>{heroTagline}</p>
+      {storeTop && <StoreLinks placement="top" tone="dark" />}
     </div>
   </header>
 

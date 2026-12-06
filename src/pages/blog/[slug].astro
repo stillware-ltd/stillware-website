@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
+import AfterOpeningAnswer from '../../components/AfterOpeningAnswer.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { RANKUP_APP_STORE_URL, RANKUP_MS_STORE_URL, RANKUP_PLAY_STORE_URL } from '../../data/rankup-downloads';
@@ -78,6 +79,19 @@ const shareUrlEncoded = encodeURIComponent(shareUrl);
 // Product CTA based on appCluster
 const appCluster = post.data.appCluster || '';
 const isZeroed = appCluster === 'zeroed' || post.data.tags?.some((t: string) => ['Personal Finance', 'Anti-SaaS', 'Comparison'].includes(t));
+// Store-button block straight after the opening answer (GROWTH_50X WP5a, founder-approved 6 Dec 2026): the ranking
+// Zeroed pages. The block is added to the page; the article text and the lower store rows are unchanged.
+const STORE_TOP_SLUGS = new Set([
+  'microsoft-money-alternatives',
+  'best-offline-budget-app-for-windows',
+  'budgeting-app-that-works-without-internet',
+  'privacy-first-budgeting-apps-compared-2026',
+  'envelope-budgeting-app-no-bank-sync',
+  'true-cost-of-ynab',
+  'ynab-alternative-no-subscription-ultimate-comparison',
+  'zero-based-budgeting-explained-simply',
+]);
+const storeTop = STORE_TOP_SLUGS.has(post.slug);
 const isChess = appCluster === 'rankupchess' || appCluster === 'rankup-chess' || post.data.tags?.some((t: string) => t.toLowerCase().includes('chess'));
 // Parents' guides that are not about chess (frontmatter `promo: rankup-chess`): same store links, honest "also from us" wording.
 const isChessPromo = !isChess && !isZeroed && post.data.promo === 'rankup-chess';
@@ -210,7 +224,14 @@ const faqSchema = faqItems.length >= 2 ? {
         )}
 
         <div class="post-body">
-            <Content />
+            {storeTop ? (
+                <AfterOpeningAnswer>
+                    <Content />
+                    <StoreLinks slot="insert" placement="top" />
+                </AfterOpeningAnswer>
+            ) : (
+                <Content />
+            )}
         </div>
 
         <GuideLinks post={post} />

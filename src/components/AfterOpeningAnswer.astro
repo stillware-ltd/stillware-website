@@ -1,0 +1,12 @@
+---
+// Renders an article body (the default slot) with the `insert` slot placed straight after its opening answer.
+// Done at build time, so the block is in the HTML where it belongs: no script moves it and nothing shifts.
+// The rule for "opening answer" is in src/lib/insert-after-opening.mjs. The article itself is not changed.
+import { insertAfterOpening } from '../lib/insert-after-opening.mjs';
+
+const body = await Astro.slots.render('default');
+const insert = Astro.slots.has('insert') ? await Astro.slots.render('insert') : '';
+const html = insert ? insertAfterOpening(body, insert) : body;
+---
+
+<Fragment set:html={html} />
