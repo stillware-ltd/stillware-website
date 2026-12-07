@@ -1,7 +1,7 @@
 ---
 title: "Microsoft Money Alternatives in 2026 (Prices Checked)"
 date: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-07
 description: "Microsoft Money is gone. Eight alternatives compared on price, platforms and how to bring your Money data across, from free GnuCash to pay-once Zeroed."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
@@ -53,7 +53,7 @@ Prices checked 7 October 2026. Subscription prices are as shown on each vendor's
 | **MoneyManager Ex** | Free, open source | Windows, macOS, Linux, Android | QIF and CSV import | No |
 | **HomeBank** | Free, open source | Windows, Linux, macOS (third-party build) | OFX/QFX recommended, QIF supported | No |
 | **Actual Budget** | Free, open source (desktop app or self-hosted) | Windows, macOS, Linux, web | CSV, QIF, OFX, QFX and CAMT import | No |
-| **Banktivity** | Subscription, $6.99–$10.99 a month billed annually, 30-day trial | Mac, iPhone, iPad | Check its import options for your Money export before buying | Yes |
+| **Banktivity** | Subscription, $59.99–$99.99 a year, or $6.99–$10.99 a month billed monthly; 30-day trial (re-checked 7 December 2026) | Mac, iPhone, iPad | Check its import options for your Money export before buying | Yes |
 
 ## The alternatives, one by one
 
@@ -107,7 +107,7 @@ Zeroed is the app we make, so weigh that.
 ### 8. Banktivity: polished, Mac-only, subscription
 
 - **What it is:** a native app for Mac, iPhone and iPad.
-- **Price:** subscription only, from $6.99 a month billed annually (Bronze) up to $10.99 (Gold), with a 30-day free trial for new customers.
+- **Price:** subscription only. Billed annually it is $59.99 a year (Bronze), $79.99 (Silver) or $99.99 (Gold); billed monthly it is $6.99, $8.99 or $10.99 a month. There is a 30-day free trial. (Banktivity's prices were re-checked on 7 December 2026.)
 - **Best for:** Mac users who want bank connections and investment tracking and accept a yearly fee. Check that it reads your Money export during the trial.
 
 ## Which Microsoft Money alternatives have no monthly fee?
