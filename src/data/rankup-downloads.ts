@@ -7,8 +7,8 @@
 // Marketing/Rank_Up_Chess/SEO/research/qr-landing-four-downloads-2026-11-13.md.
 
 // The product version, shown wherever a page states which release this is: the release every platform has
-// (2 Dec 2026: the Microsoft Store is on 0.12.3; the Windows installer, the App Store, Google Play and macOS are on
-// 0.12.5). Keep it at the Microsoft Store's version until the Store serves 0.12.5: the "Current release"
+// (7 Dec 2026: the Microsoft Store is on 0.12.3; the App Store and Google Play are on 0.12.5; the Windows installer and
+// macOS are on 0.12.6). Keep it at the Microsoft Store's version until the Store serves 0.12.5: the "Current release"
 // line on /rankupchess/ says a platform on another patch of this release has "the newest fixes", which is only true
 // of a platform that is ahead.
 export const RANKUP_VERSION = '0.12.3';
@@ -43,9 +43,11 @@ export const RANKUP_MS_STORE_VERSION = '0.12.3';
 // same changes as the Mac's 0.12.5 below) on 2026-12-02, published (GitHub release v0.12.5,
 // RankUpChess-Setup-0.12.5.exe) before this deploy, while the Microsoft Store's catalogue still serves 1.12.3.0
 // (checked 2026-12-02): until the Store catches up, the installer is the newer of the two.
+// 0.12.6 (build 43: the same changes as the Mac's 0.12.6 below) on 2026-12-07, published (GitHub release v0.12.6,
+// RankUpChess-Setup-0.12.6.exe) before this deploy; the Store still serves 1.12.3.0 (checked 2026-12-07).
 // Set this to null to drop the .exe fallback line (and its SmartScreen note) if no installer is live; the Windows
 // button (the Store) stays, so the QR check still passes.
-export const RANKUP_WINDOWS_VERSION: string | null = '0.12.5';
+export const RANKUP_WINDOWS_VERSION: string | null = '0.12.6';
 export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
   ? `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_WINDOWS_VERSION}/RankUpChess-Setup-${RANKUP_WINDOWS_VERSION}.exe`
   : null;
