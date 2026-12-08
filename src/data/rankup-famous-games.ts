@@ -94,7 +94,7 @@ export const SHEETS = [
       "<p>The game is Paul Morphy v the Duke of Brunswick and Count Isouard, played in Paris in October or November 1858, in the Duke&rsquo;s box at the Italian opera, with the Duke and the Count choosing Black&rsquo;s moves together. The notes quoted are Wilhelm Steinitz&rsquo;s and Emanuel Lasker&rsquo;s, as given in Wikipedia&rsquo;s &ldquo;Opera Game&rdquo; article.</p>",
       "<p>RankUp Chess is the offline chess app for children that we make. It&rsquo;s free to play, and its puzzles ask the same question as this sheet: what&rsquo;s the move? Want more on paper? See our <a href=\"/rankupchess/puzzles/\">free puzzle sheets</a>.</p>"
     ],
-    "checked": "Positions, answers and history checked 6 December 2026. Sources: Wikipedia, &ldquo;Opera Game&rdquo; and &ldquo;Paul Morphy&rdquo; (notes from Steinitz and Lasker).",
+    "checked": "Positions, answers and history checked 6 December 2026. Sources: Wikipedia, “Opera Game” and “Paul Morphy” (notes from Steinitz and Lasker).",
     "pdf": "/printables/opera-game-find-the-move-a4.pdf",
     "pdfSize": "570 KB",
     "pages": 2,
@@ -138,7 +138,7 @@ export const SHEETS = [
     ]
   },
   {
-    "hint": "Look for a pawn no enemy pawn can stop. Push it, and your opponent&rsquo;s pieces have to guard it.",
+    "hint": "Look for a pawn no enemy pawn can stop. Push it, and your opponent’s pieces have to guard it.",
     "sourcesH3": "Where does the game come from?",
     "id": "fischer-spassky-game-6",
     "episode": "b-02",
@@ -149,7 +149,7 @@ export const SHEETS = [
     "button": "Download the Fischer v Spassky worksheet",
     "table": [
       [
-        "1. Choose Fischer&rsquo;s move",
+        "1. Choose Fischer’s move",
         "Six positions from the game, each with its question, a tick box for who chose Fischer&rsquo;s move and a line for your answer."
       ],
       [
@@ -167,7 +167,7 @@ export const SHEETS = [
       "<p>The portraits in the video&rsquo;s thumbnail and cards: Bobby Fischer in 1972, by Bert Verhoeff / Anefo, and Boris Spassky in 1970, by Rob Mieremet / Anefo (Nationaal Archief, CC0). Neither photo is from the game.</p>",
       "<p>RankUp Chess is the offline chess app for children that we make. It&rsquo;s free to play, and its puzzles ask the same question as this sheet: what&rsquo;s the move? Want more on paper? See our <a href=\"/rankupchess/puzzles/\">free puzzle sheets</a>.</p>"
     ],
-    "checked": "Positions, answers and history checked 19 November 2026. Sources: C. H. O&rsquo;D. Alexander (1972); S. Gligori&cacute; (1972); L. Evans and K. Smith (1973).",
+    "checked": "Positions, answers and history checked 19 November 2026. Sources: C. H. O’D. Alexander (1972); S. Gligorić (1972); L. Evans and K. Smith (1973).",
     "video": {
       "id": "Rzm-5lKs9Vk",
       "title": "Fischer vs Spassky Game 6 (1972): The Game Spassky Applauded",

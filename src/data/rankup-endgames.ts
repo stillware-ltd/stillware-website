@@ -72,7 +72,7 @@ export const SHEETS = [
     "episode": "d-02",
     "printable": "Marketing/Rank_Up_Chess/Youtube/rotation/kit/episodes/d-02/printable.json",
     "short": "Two knight tricks",
-    "h2": "Two knight tricks and the knight&rsquo;s blind spot: a one-page card (PDF)",
+    "h2": "Two knight tricks and the knight’s blind spot: a one-page card (PDF)",
     "answer": "The fork, the outpost and the knight&rsquo;s blind spot, each a position to try with its answer below a dashed line. Free to print, no email.",
     "button": "Download the knight tricks card (A4)",
     "table": [

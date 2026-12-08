@@ -33,7 +33,7 @@ export const HUB = {
     },
     {
       "t": "Keep it by the board.",
-      "d": "Bring it out when someone asks whether it&rsquo;s a draw."
+      "d": "Bring it out when someone asks whether it’s a draw."
     }
   ],
   "faq": [
@@ -98,7 +98,7 @@ export const SHEETS = [
       "<p>The rules are the FIDE Laws of Chess, in force from 1 January 2023 (articles 5.2.1 to 5.2.3, 9.2, 9.3 and 9.6). The diagrams use RankUp Chess&rsquo;s own Classic piece set.</p>",
       "<p>RankUp Chess is the offline chess app for children that we make. It&rsquo;s free to play, and its Stalemate and Types of Draws lessons are in the free Castle Grounds land. In the app, the same position three times and fifty moves end a game by themselves. Want more on paper? See our <a href=\"/rankupchess/chess-rules/\">family rules card</a>.</p>"
     ],
-    "checked": "Rules checked against the FIDE Laws of Chess (in force from 1 January 2023), and the app&rsquo;s draws against its own code, on 6 December 2026.",
+    "checked": "Rules checked against the FIDE Laws of Chess (in force from 1 January 2023), and the app’s draws against its own code, on 6 December 2026.",
     "pdf": "/printables/chess-draws-card-a4.pdf",
     "pdfSize": "350 KB",
     "pages": 2,

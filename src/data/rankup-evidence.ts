@@ -51,7 +51,7 @@ export const HUB = {
     },
     {
       "q": "Can I share it with a school or a club?",
-      "a": "Yes. It&rsquo;s free to print and share at home, at a club or in class."
+      "a": "Yes. It’s free to print and share at home, at a club or in class."
     }
   ]
 };

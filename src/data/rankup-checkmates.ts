@@ -67,7 +67,7 @@ export const HUB = {
 
 export const SHEETS = [
   {
-    "hint": "Before you give check, count the king&rsquo;s squares: covered, blocked by its own pieces, or open.",
+    "hint": "Before you give check, count the king’s squares: covered, blocked by its own pieces, or open.",
     "sourcesH3": "Where do the positions come from?",
     "id": "six-checkmates",
     "episode": "x-02",
