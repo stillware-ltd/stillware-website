@@ -1,11 +1,14 @@
 ---
 title: "Zero Based Budgeting Explained Simply"
 date: 2026-04-06
-updated: 2026-10-07
+updated: 2026-12-16
 description: "Master zero-based budgeting to take control of your finances. This simple method assigns every dollar a job before the month begins, transforming how you..."
 author: "Stillware Team"
 wordCount: 1718
 heroImage: "/blog/images/zero-based-budgeting-explained-simply/hero.webp"
+video: "ELOJwNpJAps"
+videoTitle: "Zero-Based Budget for Beginners: $3,000 to $0, Step by Step"
+videoDate: 2026-12-15
 tags: ["Personal Finance", "Guide"]
 pillar: "problem-solution"
 appCluster: "zeroed"
@@ -14,6 +17,8 @@ relatedSlugs: ["envelope-budgeting-app-no-bank-sync", "why-manual-expense-tracki
 ## What If Your Budget Isn't Actually a Budget?
 
 Most people treat their budget like a rearview mirror. They spend first, then look back at the wreckage at the end of the month. They track, they categorize, they feel guilty. That's not budgeting—it's just expensive accounting. **Zero-based budgeting flips this script by forcing you to plan your spending before the month even begins.** It’s the difference between being a passenger in your financial life and taking the wheel.
+
+<div class="yt-embed" data-id="ELOJwNpJAps" data-title="Zero-Based Budget for Beginners: $3,000 to $0, Step by Step"><a href="https://www.youtube.com/watch?v=ELOJwNpJAps">Watch: a zero-based budget built from $3,000 to $0, step by step (video)</a></div>
 
 This method, often called "giving every dollar a job," is simple in theory but transformative in practice. For beginners, it can feel rigid. But that rigidity is the entire point. It’s a system for making intentional choices with your money, rather than wondering where it all went. And because it involves planning down to the last dollar, you need a tool that treats that intimate financial picture with the respect it deserves—not as a data commodity to be mined.
 

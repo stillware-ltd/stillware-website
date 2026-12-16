@@ -106,7 +106,7 @@ const videoSchema = videoId && !unlistedIds.has(videoId) ? {
     "name": post.data.videoTitle || post.data.title,
     "description": post.data.description || "",
     "thumbnailUrl": [`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
-    "uploadDate": post.data.date.toISOString(),
+    "uploadDate": (post.data.videoDate ?? post.data.date).toISOString(),
     "embedUrl": `https://www.youtube-nocookie.com/embed/${videoId}`,
     "contentUrl": `https://www.youtube.com/watch?v=${videoId}`,
     "publisher": { "@id": `${SITE}/#organization` }

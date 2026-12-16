@@ -29,6 +29,7 @@ const blog = defineCollection({
     heroImage: z.string().optional(),
     video: z.string().optional(),        // YouTube id of the companion long video (embed + VideoObject schema)
     videoTitle: z.string().optional(),
+    videoDate: z.coerce.date().optional(), // the video's own publish date, when it differs from the post's (a video added to an older article)
   }),
 });
 
