@@ -81,7 +81,7 @@ const fitFor = [
 const fitNotFor = [
   'You need automatic bank sync. Zeroed has no bank connections, by design.',
   'You need a web app. There is none, because a web version would mean our servers holding your data.',
-  'You share one budget with a partner in real time. There are no shared budgets yet; a household can share a device or a synced Drive folder.',
+  'You need separate logins and permissions for each person on a shared budget. Two people can share one budget through the same Google Drive, but the later save wins and each of you sees everything.',
   'You want to track investment performance. Zeroed does budgets, bills, goals, debt payoff and net worth, not portfolio returns.',
 ];
 
@@ -95,6 +95,7 @@ const faqItems = [
   { q: 'Which devices does Zeroed run on?', a: 'iPhone and iPad (App Store), Android (Google Play), Windows (Microsoft Store) and macOS (notarized DMG). If you turn on sync, your data and a licence key travel through your own Google Drive, so your other devices unlock too.' },
   { q: 'Is there a getting-started guide for Zeroed?', a: 'Yes. The getting-started guide covers setup in four steps, the five tabs, logging and importing spending, and keeping your budget safe. Read it on this site under Zeroed, Getting started guide, or print the free 4-page PDF.' },
   { q: 'Can I move my budget over from YNAB?', a: 'Yes. Export your budget from YNAB, then in Zeroed open Settings → Migrate from YNAB: it brings your accounts, categories, assignments and history across. The step-by-step guide is on our blog: how to switch from YNAB to Zeroed.' },
+  { q: 'Can two people in a household share one budget?', a: 'Yes, with limits. Both devices sign in to the same Google account, turn on Google Drive Sync and use the same password, and they sync through one file in that Drive. When you both change the same thing, the later save wins, and there are no separate permissions for each person. Zeroed has no accounts or invitations of its own. The steps are in the app under Settings → Cloud Sync → Share this budget with someone in your household.' },
 ];
 const faqSchema = {
   '@context': 'https://schema.org',

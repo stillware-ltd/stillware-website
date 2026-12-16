@@ -1,7 +1,7 @@
 ---
 title: "Envelope Budgeting App With No Bank Sync (2026 Guide)"
 date: 2026-04-09
-updated: 2026-09-29
+updated: 2026-12-16
 description: "Which envelope budgeting apps work without bank sync in 2026? Prices and trade-offs for Goodbudget, Actual Budget, Buckets, Zeroed, YNAB and EveryDollar."
 author: "Stillware Team"
 heroImage: "/blog/images/envelope-budgeting-app-no-bank-sync/hero.webp"
@@ -58,7 +58,7 @@ Twenty minutes a week is enough:
 
 **Buckets** is an independent envelope app sold as a one-time $64 purchase for macOS, Windows, Linux, iOS and Android, with an untimed free trial. **Trade-off:** it is a small project, so polish and features arrive at indie pace.
 
-**Zeroed** is ours: zero-based envelope budgeting with your data encrypted on your own device, no account, and a 34-day fully unlocked trial. **Trade-offs:** no bank sync at all, no web app, and no shared budgets yet. Its [long guide to switching from YNAB](/blog/switch-from-ynab-to-zeroed/) shows what setup looks like.
+**Zeroed** is ours: zero-based envelope budgeting with your data encrypted on your own device, no account, and a 34-day fully unlocked trial. **Trade-offs:** no bank sync at all, no web app, and no separate logins or permissions when two people share a budget. Its [long guide to switching from YNAB](/blog/switch-from-ynab-to-zeroed/) shows what setup looks like.
 
 **YNAB** popularised the method and offers bank sync, courses and a shared-budget option, but it is a cloud subscription. You can still work in it without linking a bank, using manual entry or file import. See [what YNAB costs in 2026](/blog/true-cost-of-ynab/).
 

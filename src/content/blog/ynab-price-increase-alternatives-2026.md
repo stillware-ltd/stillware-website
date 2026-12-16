@@ -2,7 +2,7 @@
 title: "7 YNAB Price Increase Alternatives in 2026 (Prices Checked)"
 seoTitle: "7 YNAB Price Increase Alternatives in 2026 (Prices Checked)"
 date: 2026-04-15
-updated: 2026-10-07
+updated: 2026-12-16
 description: "After the YNAB price increase ($109 a year), compare seven alternatives on prices checked 7 October 2026: subscription, free, open source, pay-once."
 author: "Stillware Editorial"
 pillar: "comparison"
@@ -100,7 +100,7 @@ An independent envelope-budgeting app sold as a one-time purchase, for macOS, Wi
 
 Zero-based envelope budgeting where your data stays on your device, encrypted with AES-256. There is no account and no subscription. You pay once, and the price is $19.99 until 14 February 2027 and $39.99 after that. It runs on iPhone and iPad, Android, Windows and macOS, and the free trial is 34 days, fully unlocked, with no card. Statements import from CSV, PDF, OFX, QFX and QIF files with duplicate detection, and there is an on-device receipt scanner. Optional sync goes through your own Google Drive, encrypted before upload. If the trial ends and you don't buy, the app goes read-only and your data stays viewable and exportable.
 
-**Trade-offs:** no automatic bank sync (deliberate, but a real cost in effort), no web app, and no shared budgets yet. Read our [honest Zeroed vs YNAB comparison](/blog/zeroed-vs-ynab-2026/) for the full list.
+**Trade-offs:** no automatic bank sync (deliberate, but a real cost in effort), no web app, and no separate logins or permissions when two people share a budget. Read our [honest Zeroed vs YNAB comparison](/blog/zeroed-vs-ynab-2026/) for the full list.
 
 ## Where YNAB is still the better choice
 

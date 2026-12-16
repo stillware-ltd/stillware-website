@@ -1,7 +1,7 @@
 ---
 title: "Best Offline Budget App for Windows (2026, No Subscription)"
 date: 2026-04-02
-updated: 2026-11-23
+updated: 2026-12-16
 description: "The best offline budget apps for Windows in 2026: no account, no subscription, works without internet, and your data stays on your own PC."
 author: "Stillware Team"
 heroImage: "/blog/images/best-offline-budget-app-for-windows/hero.webp"
@@ -31,7 +31,7 @@ Sources: [Zeroed](/zeroed/), [Actual Budget](https://actualbudget.org/), [Bucket
 
 ## Which one fits?
 
-- **You want guided zero-based budgeting, a polished interface and one payment:** Zeroed. It imports statements from any bank and has an on-device receipt scanner. **Weaknesses:** no bank sync, no web app, no shared budgets yet.
+- **You want guided zero-based budgeting, a polished interface and one payment:** Zeroed. It imports statements from any bank and has an on-device receipt scanner. **Weaknesses:** no bank sync, no web app, no separate logins or permissions when two people share a budget.
 - **You want it free and are comfortable with a little setup:** Actual Budget is envelope budgeting with a good interface, and it works offline. **Weakness:** syncing more than one device takes technical comfort, and support is community-based.
 - **You want to pay once and stay in the desktop:** Buckets, at $64. **Weakness:** a small independent project, so polish and features arrive at indie pace.
 - **You want a free ledger with budgets and reports:** HomeBank or Money Manager Ex. They are categorised ledgers with budgeting, not guided envelope budgeting, and their interfaces show their age.
