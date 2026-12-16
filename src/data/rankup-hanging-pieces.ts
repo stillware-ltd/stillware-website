@@ -10,7 +10,7 @@ export const HUB = {
   "seo_change": "New page: the hanging pieces card for RankUp Chess video m-01 (two questions before every move, the app's rule for a hanging piece, a position to try, and what 1,200 test games measured).",
   "route": "/rankupchess/hanging-pieces/",
   "title": "How to Stop Hanging Pieces in Chess: Free Card (PDF)",
-  "description": "Two questions before every move catch a hanging piece. A free one-page card with the app's rule, a position to try and what 1,200 test games measured. No email.",
+  "description": "Two questions before every move catch a hanging piece. A free two-sided card with the app's rule, a position to try and what 1,200 test games measured. No email.",
   "h1": "How to stop hanging pieces: two questions before every move, a free card (PDF)",
   "crumb": "Hanging pieces card",
   "answer": "In 1,200 test games against RankUp Chess&rsquo;s bots, the mistake the app&rsquo;s review named most often was a hanging piece. Two questions before each move catch it: what does their last move attack, and after my move, can they take a piece for free, or with something worth less than it? A piece is hanging when the other side can take it for free, or with something worth less than it. This free card has both questions, the app&rsquo;s own rule, a position to try with its answer, and what our test measured. No email or account needed.",
