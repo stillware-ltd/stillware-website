@@ -17,7 +17,7 @@ export const HUB = {
   "steps": [
     {
       "t": "Print the card.",
-      "d": "One A4 side, black and white is fine."
+      "d": "One A4 sheet, both sides. Black and white is fine."
     },
     {
       "t": "Read the two questions out loud.",
