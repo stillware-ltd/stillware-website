@@ -7,12 +7,12 @@
 // box for a click-to-play player (youtube-nocookie) with VideoObject markup.
 export const HUB = {
   "itemWord": "five puzzles",
-  "seo_change": "Newest sheet first: Skewers (g-04) above Discovered attacks (g-03). The meta description names all four sheets and the answer names the newest (both still named forks and pins as the newest). URL, title and H1 unchanged; no sheet's words cut.",
+  "seo_change": "Newest sheet first: Mates in two (g-05) above Skewers (g-04). The meta description names all five sheets and the answer names the newest (both named skewers as the newest). Step 5 no longer promises a one-line lesson on every sheet (the mates in two sheet gives every defence instead). URL, title and H1 unchanged; no sheet's words cut.",
   "route": "/rankupchess/puzzles/",
   "title": "Chess Puzzles for Kids PDF with Answers: Grown-up vs Child",
-  "description": "Free chess puzzle sheets for kids to print: skewers, discovered attacks, forks and pins, mate in 1 or 2. Each has 15 puzzles, a score sheet and every answer explained. No email.",
+  "description": "Free chess puzzle sheets for kids to print: mates in two, skewers, discovered attacks, forks and pins, mate in 1 or 2. Each has 15 puzzles, a score sheet and every answer explained. No email.",
   "h1": "Free chess puzzles for kids: a printable PDF with answers",
-  "answer": "Free printable chess puzzle sheets for children, each with 15 puzzles and the answers. The newest is skewers, from levels 1 to 4 of RankUp Chess&rsquo;s puzzle packs; the first is checkmates in one or two moves. Page 1 is a grown-up vs child race, page 2 explains every answer, and page 3 has ten more. No email or account needed.",
+  "answer": "Free printable chess puzzle sheets for children, each with 15 puzzles and the answers. The newest is mates in two, from levels 1 to 4 of RankUp Chess&rsquo;s puzzle packs; the first is checkmates in one or two moves. Page 1 is a grown-up vs child race, page 2 explains every answer, and page 3 has ten more. No email or account needed.",
   "steps": [
     {
       "t": "Print pages 1 and 2.",
@@ -32,7 +32,7 @@ export const HUB = {
     },
     {
       "t": "Read the answers together.",
-      "d": "Page 2 says which tempting move fails and why, and ends each answer with a one-line lesson."
+      "d": "Page 2 says which tempting move fails and why."
     },
     {
       "t": "Then try page 3.",
@@ -68,6 +68,82 @@ export const HUB = {
 };
 
 export const SHEETS = [
+  {
+    "hint": "Every answer starts with a check. Before you play it, list every reply Black has.",
+    "sourcesH3": "Where do the puzzles come from?",
+    "id": "mates-in-two",
+    "episode": "g-05",
+    "printable": "Marketing/Rank_Up_Chess/Youtube/rotation/kit/episodes/g-05/printable.json",
+    "h2": "Mates in two: 15 puzzles with answers (PDF)",
+    "answer": "Five mate-in-two puzzles, ten more to practise, and the answers in plain words. Free to print, no email.",
+    "button": "Download the mates in two PDF",
+    "table": [
+      [
+        "1. Grown-up vs Child",
+        "The five puzzles, each with a tick box for who found it first and a line for the first move, and a score box."
+      ],
+      [
+        "2. Answers",
+        "Every solution in plain words and in chess notation, every defence Black has, and the tempting move that fails, with the final position drawn."
+      ],
+      [
+        "3. Ten more",
+        "Ten puzzles from levels 1 and 2 of the same pack, easiest first, with the answers upside down at the bottom."
+      ]
+    ],
+    "facts": [
+      "15 mate-in-two puzzles: in each, one first move forces checkmate on the next move, whatever the reply.",
+      "From one of RankUp Chess&rsquo;s puzzle packs: Mate-in-2 Mountain, levels 1 to 4.",
+      "Each solution is the app&rsquo;s own line, and we checked every reply with python-chess."
+    ],
+    "sources": [
+      "<p>Every puzzle is from the puzzle packs in <a href=\"/rankupchess/\">RankUp Chess</a>, and all fifteen come from the Lichess open puzzle database (CC0). Each board is drawn as the app shows it, after the other side&rsquo;s first move. We checked every puzzle with python-chess: its first move is the only one that forces mate in two, and every reply is answered.</p>",
+      "<p>RankUp Chess is the offline chess app for children that we make. It&rsquo;s free to play, and the pack these puzzles came from, Mate-in-2 Mountain, is part of its one-time upgrade.</p>"
+    ],
+    "checked": "Puzzles, answers and app facts checked 17 December 2026. Sources: the RankUp Chess puzzle pack; the Lichess open puzzle database (CC0).",
+    "short": "Mates in two",
+    "pdf": "/printables/grown-up-vs-child-mates-in-two-a4.pdf",
+    "pdfSize": "590 KB",
+    "pages": 3,
+    "assets": "/printables/grown-up-vs-child-mates-in-two",
+    "boards": [
+      {
+        "n": 1,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Checkmate in 2",
+        "alt": "Puzzle 1: chess diagram, White to play, checkmate in 2 (Mate-in-2 Mountain, level 1)"
+      },
+      {
+        "n": 2,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Checkmate in 2",
+        "alt": "Puzzle 2: chess diagram, White to play, checkmate in 2 (Mate-in-2 Mountain, level 2)"
+      },
+      {
+        "n": 3,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Checkmate in 2",
+        "alt": "Puzzle 3: chess diagram, White to play, checkmate in 2 (Mate-in-2 Mountain, level 3)"
+      },
+      {
+        "n": 4,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Checkmate in 2",
+        "alt": "Puzzle 4: chess diagram, White to play, checkmate in 2 (Mate-in-2 Mountain, level 4)"
+      },
+      {
+        "n": 5,
+        "side": "White",
+        "lead": "White to play",
+        "note": "Checkmate in 2",
+        "alt": "Puzzle 5: chess diagram, White to play, checkmate in 2 (Mate-in-2 Mountain, level 4)"
+      }
+    ]
+  },
   {
     "hint": "Before each move, ask together: which check has something behind the king?",
     "sourcesH3": "Where do the puzzles come from?",
