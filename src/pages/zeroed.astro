@@ -14,17 +14,17 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 // on 2026-12-01, the 1.7.14 DMG on 2026-12-02 (20:39 UTC), the 1.7.15 DMG on 2026-12-03, the 1.7.16 DMG on
 // 2026-12-06 (19:31 UTC), the 1.7.20 DMG on 2026-12-14 (04:09 UTC, 58,403,244 bytes) and the 1.7.21 DMG on
 // 2026-12-17 (07:44 UTC, 58,536,671 bytes).
-// Store labels as read on 2026-12-16: all three stores serve 1.7.20 - the App Store since 2026-12-16 05:46 UTC,
-// Google Play build 55 (production, 100%) and the Microsoft Store 1.7.20.0. 1.7.21 was submitted to the App Store
-// on 2026-12-17 and goes to Google Play and the Microsoft Store once their tests pass.
+// Store labels as read on 2026-12-18: the App Store serves 1.7.21 (since 2026-12-17 19:43 UTC) and the
+// Microsoft Store 1.7.21.0 (Submission 40, published 2026-12-18 morning). Google Play still serves 1.7.20
+// (build 55); its 1.7.21 (build 56) waits on a decision, so PLAY_VERSION stays until Play serves it.
 // Bump each label when its store releases a newer version.
 // Android is Google Play only: the sideload APK card was removed on 2026-09-22
 // (Android developer verification registers Play's signing key, not the local one).
 // Bump each line as its asset is published.
 const DMG_VERSION = '1.7.21';
-const MS_STORE_VERSION = '1.7.20';
+const MS_STORE_VERSION = '1.7.21';
 const PLAY_VERSION = '1.7.20';
-const IOS_VERSION = '1.7.20';
+const IOS_VERSION = '1.7.21';
 const LATEST_VERSION = DMG_VERSION;
 const APPLE_APP_ID = '6804301133';
 const APP_STORE_URL = `https://apps.apple.com/app/id${APPLE_APP_ID}`;
