@@ -121,6 +121,7 @@ const faqSchema = {
         <div class="hero-ambient" aria-hidden="true"></div>
         <div class="hero-content">
             <div class="hero-text">
+                <p class="hero-eyebrow">Offline Zero-Based Budget Planner &middot; Windows, macOS, iOS &amp; Android</p>
                 <h1 class="text-gradient">Stop Renting<br />Your Budget.</h1>
                 <p class="subheadline">Zeroed is an offline budget planner and zero-based budgeting app that is <strong>yours forever</strong>. No servers. No subscriptions. Securely synced via your own Google Drive.</p>
                 <div class="hero-cta">
@@ -342,7 +343,7 @@ const faqSchema = {
                 </div>
             </div>
             <div class="pricing-newsletter">
-                <NewsletterSignup placement="zeroed-pricing" heading="Not ready to decide?" promise="One reminder 30 days before the founder price ends, and an email when a new version of Zeroed ships. Nothing else." align="center" />
+                <NewsletterSignup placement="zeroed-pricing" heading="Remind me before the $19.99 founder price ends" promise="One email before 14 February 2027 (when Zeroed moves to $39.99), plus major Zeroed release notes. Nothing else." align="center" />
             </div>
         </div>
     </section>
@@ -429,6 +430,42 @@ const faqSchema = {
                         <p>{f.a}</p>
                     </div>
                 ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides & Calculators -->
+    <section class="zeroed-resources-section" id="guides-and-calculators">
+        <div class="container">
+            <div class="section-header center-text">
+                <h2>Guides, Comparisons &amp; Free Calculators</h2>
+                <p class="resources-intro">Honest comparisons and browser-only budgeting tools — no account, no email required.</p>
+            </div>
+            <div class="resources-grid">
+                <a href="/blog/microsoft-money-alternatives/" class="resource-card">
+                    <h3>Microsoft Money Alternatives (2027)</h3>
+                    <p>Offline desktop replacements for Windows 11 compared honestly.</p>
+                </a>
+                <a href="/blog/best-offline-budget-app-for-windows/" class="resource-card">
+                    <h3>Best Offline Budget Apps for Windows</h3>
+                    <p>Local-first apps that keep your budget file on your own PC.</p>
+                </a>
+                <a href="/blog/true-cost-of-ynab/" class="resource-card">
+                    <h3>True 5-Year Cost of YNAB (2027)</h3>
+                    <p>What $109/year adds up to over 1, 5 and 10 years, plus pay-once options.</p>
+                </a>
+                <a href="/blog/privacy-first-budgeting-apps-compared-2026/" class="resource-card">
+                    <h3>Private Budgeting Apps Compared</h3>
+                    <p>Where your data lives, bank sync trade-offs and local encryption.</p>
+                </a>
+                <a href="/tools/50-30-20-budget-calculator/" class="resource-card">
+                    <h3>50/30/20 Rule Budget Calculator</h3>
+                    <p>Split weekly, bi-weekly or monthly pay in $, £ or €.</p>
+                </a>
+                <a href="/tools/zero-based-budget-calculator/" class="resource-card">
+                    <h3>Zero-Based Budget Calculator</h3>
+                    <p>Assign every dollar or pound a job in your browser, no sign-up.</p>
+                </a>
             </div>
         </div>
     </section>
@@ -604,6 +641,15 @@ const faqSchema = {
         padding: 0 2rem;
         position: relative;
         z-index: 1;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+        margin: 0 0 0.85rem;
     }
 
     .hero-text h1 {
@@ -1378,6 +1424,63 @@ const faqSchema = {
     }
 
     .faq-item p { color: var(--color-text-light); font-size: 1.05rem; line-height: 1.6; padding-left: 2.5rem; }
+
+    /* Guides & Calculators */
+    .zeroed-resources-section {
+        padding: 4.5rem 0;
+        background: var(--color-surface);
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .resources-intro {
+        color: var(--color-text-light);
+        font-size: 1.05rem;
+        margin-top: 0.6rem;
+    }
+
+    .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        max-width: 1080px;
+        margin: 2.25rem auto 0;
+    }
+
+    .resource-card {
+        display: block;
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 16px;
+        padding: 1.35rem 1.4rem;
+        text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .resource-card:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-2px);
+    }
+
+    .resource-card h3 {
+        font-size: 1.05rem;
+        color: var(--color-secondary);
+        margin: 0 0 0.4rem;
+    }
+
+    .resource-card p {
+        font-size: 0.92rem;
+        color: var(--color-text-light);
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    @media (max-width: 900px) {
+        .resources-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+        .resources-grid { grid-template-columns: 1fr; }
+    }
 
     /* Final CTA */
     .final-cta-section {

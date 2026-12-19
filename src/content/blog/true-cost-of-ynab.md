@@ -3,7 +3,7 @@ title: "How Much Does YNAB Cost? 2027 Price, Trial and Five-Year Total"
 seoTitle: "YNAB Pricing 2027: $109/Year, Trial and 5-Year Cost"
 date: 2026-02-28
 updated: 2026-12-19
-description: "YNAB costs $14.99 a month or $109 a year, with a 34-day free trial. Re-checked on 19 December 2026 for 2027, with 1-, 5- and 10-year totals."
+description: "YNAB costs $14.99/mo or $109/yr ($545 over 5 years) with a 34-day trial. Verified 19 Dec 2026 for 2027 — full 1-, 5- and 10-year totals & cheaper options."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
 pillar: "comparison"

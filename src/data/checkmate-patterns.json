@@ -1,11 +1,11 @@
 {
-  "updated": "2026-10-07",
+  "updated": "2026-12-19",
   "patterns": [
     {
       "id": "back-rank-mate",
       "name": "Back-rank mate",
-      "title": "Back-Rank Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Back-rank mate explained: a rook or queen checks a king boxed in by its own pawns. How to spot it, worked puzzles with solutions, mistakes and FAQs.",
+      "title": "Back-Rank Mate in Chess: Diagram, Defence & Puzzles",
+      "description": "Back-rank mate explained with board diagrams and worked puzzles: how a rook or queen mates a boxed-in king, how to make luft to stop it, and FAQs.",
       "match": "back[- ]rank mate",
       "answer": "A back-rank mate is a checkmate on the first or eighth rank, delivered by a rook or queen against a king that cannot step forward because its own pawns or pieces block the squares in front of it. Beginners fall for it most often, but the threat of it shapes play at every level.",
       "glance": [
@@ -97,8 +97,8 @@
     {
       "id": "arabian-mate",
       "name": "Arabian mate",
-      "title": "Arabian Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "The Arabian mate explained: a rook and a knight trap the king in the corner. How to spot it, worked puzzles with solutions, common mistakes and FAQs.",
+      "title": "Arabian Mate in Chess: Diagram, Setup & Worked Puzzles",
+      "description": "Arabian mate explained with chess diagrams and worked puzzles: rook on h7, knight on f6 trapping a cornered king. How to spot it, solutions and FAQs.",
       "match": "arabian mate",
       "answer": "The Arabian mate is a checkmate in the corner of the board, delivered by a rook and a knight. The rook stands next to the king and gives the check. The knight, two squares away diagonally from the king, protects the rook and covers the other escape square. With the king on h8: rook on h7, knight on f6.",
       "glance": [
@@ -181,8 +181,8 @@
     {
       "id": "anastasias-mate",
       "name": "Anastasia's mate",
-      "title": "Anastasia's Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Anastasia's mate explained: a knight and a rook trap the king against the edge. How to spot it, a worked puzzle with the solution, mistakes and FAQs.",
+      "title": "Anastasia's Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Anastasia's mate explained with chess diagrams and a worked puzzle: a knight and rook trap the king on the edge. How to spot it, solutions and FAQs.",
       "match": "anastasia['’]?s mate",
       "answer": "Anastasia's mate is a checkmate in which a knight and a rook (or queen) trap the king between the edge of the board and one of its own pieces. The knight covers the king's escape squares and the rook or queen checks along the a-file or h-file. It often follows a sacrifice that opens that file.",
       "glance": [
@@ -266,8 +266,8 @@
     {
       "id": "epaulette-mate",
       "name": "Epaulette mate",
-      "title": "Epaulette Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "The epaulette mate explained: the king's own rooks block its escape and a queen or rook checks from the front. Worked puzzle, mistakes and FAQs.",
+      "title": "Epaulette Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Epaulette mate explained with chess diagrams and a worked puzzle: the king's own rooks block its escape while a queen or rook checks from the front.",
       "match": "epaulette mate",
       "answer": "An epaulette mate is a checkmate in which two of the king's own pieces, most often rooks, stand on the squares beside it like epaulettes on a uniform's shoulders. With those two retreat squares blocked, a protected queen or rook checking from directly in front is mate. The classic picture is a king on its back rank between two rooks.",
       "glance": [
@@ -349,8 +349,8 @@
     {
       "id": "swallows-tail-mate",
       "name": "Swallow's tail mate",
-      "title": "Swallow's Tail Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "The swallow's tail mate explained: a protected queen checks while the king's own pieces block its retreat. Worked puzzles, mistakes and FAQs.",
+      "title": "Swallow's Tail Mate: Chess Diagram, Pattern & Puzzles",
+      "description": "Swallow's tail (swallowtail) mate explained with board diagrams and worked puzzles: a protected queen checks while the king's own pieces block retreat.",
       "match": "swallow['’]?s[- ]tail mate",
       "answer": "A swallow's tail mate is a checkmate in which a queen, protected by another piece, checks the king from the square next to it, in a straight line, while the king's own pieces block the two squares diagonally behind it. The pieces form a V, like the tail of a swallow. It is also called the guéridon mate.",
       "glance": [
@@ -528,8 +528,8 @@
     {
       "id": "pillsburys-mate",
       "name": "Pillsbury's mate",
-      "title": "Pillsbury's Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Pillsbury's mate explained: a rook gives the check while a bishop cuts off the king's escape. Worked puzzles with solutions, mistakes and FAQs.",
+      "title": "Pillsbury's Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Pillsbury's mate explained with chess diagrams and worked puzzles: a rook checks along the open file while a bishop seals the king's escape squares.",
       "match": "pillsbury['’]?s mate",
       "answer": "Pillsbury's mate is a checkmate in which a rook gives the check while a bishop takes away the king's escape squares. It is named after the American master Harry Nelson Pillsbury and is the mirror of Morphy's mate, where the bishop gives the check and the rook confines the king.",
       "glance": [
@@ -615,8 +615,8 @@
     {
       "id": "morphys-mate",
       "name": "Morphy's mate",
-      "title": "Morphy's Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Morphy's mate explained: a bishop gives the check while a rook and a pawn confine the king. A worked puzzle with the solution, mistakes and FAQs.",
+      "title": "Morphy's Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Morphy's mate explained with chess diagrams and a worked puzzle: a bishop delivers mate while a rook and pawn trap the king in the corner. With FAQs.",
       "match": "morphy['’]?s mate",
       "answer": "Morphy's mate is a checkmate in which a bishop gives the check while a rook, helped by one of the king's own pawns, confines the king. It is named after Paul Morphy and is the mirror of Pillsbury's mate. With a bishop on f6, a rook on the g-file shuts in a king on h8.",
       "glance": [
@@ -698,8 +698,8 @@
     {
       "id": "corner-mate",
       "name": "Corner mate",
-      "title": "Corner Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "The corner mate explained: a rook or queen confines the king to the corner and a knight gives the final check. A worked puzzle, mistakes and FAQs.",
+      "title": "Corner Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Corner mate explained with chess diagrams and a worked puzzle: a rook or queen pins the king in the corner while a knight delivers checkmate. With FAQs.",
       "match": "corner mate",
       "answer": "A corner mate is a checkmate in which a rook or queen confines the king to a corner and a knight delivers the final check. The heavy piece takes away the squares beside the king, and because a knight's check cannot be blocked, the king has no answer. For a king on h8, the knight mates from f7 or g6.",
       "glance": [
@@ -778,8 +778,8 @@
     {
       "id": "bodens-mate",
       "name": "Boden's mate",
-      "title": "Boden's Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Boden's mate explained: two bishops on criss-crossing diagonals mate a king boxed in by its own pieces. A worked puzzle, mistakes and FAQs.",
+      "title": "Boden's Mate in Chess: Diagram, Pattern & Puzzles",
+      "description": "Boden's mate explained with chess diagrams and a worked puzzle: two bishops on criss-crossing diagonals mate a king boxed in by its own pieces.",
       "match": "boden['’]?s mate",
       "answer": "Boden's mate is a checkmate delivered by two bishops on criss-crossing diagonals against a king whose escape squares are blocked by its own pieces or covered by the bishops. The king has usually castled queenside and is mated on c8 or c1. It often follows a queen sacrifice that opens the diagonal.",
       "glance": [
@@ -939,8 +939,8 @@
     {
       "id": "hook-mate",
       "name": "Hook mate",
-      "title": "Hook Mate in Chess: Pattern, Examples and Puzzles",
-      "description": "Hook mate explained: a rook, knight and pawn work together while an enemy pawn blocks the king. How to spot it, mistakes and FAQs.",
+      "title": "Hook Mate in Chess: Diagram, Setup & Worked Puzzles",
+      "description": "Hook mate explained with chess diagrams and worked puzzles: a rook, knight and pawn team up while an enemy pawn blocks the king's escape. With FAQs.",
       "match": "hook mate",
       "answer": "A hook mate is a checkmate made by a rook, a knight and a pawn working together, with one of the enemy king's own pawns blocking an escape. The rook gives the check and is protected by the knight, and the knight is protected by the pawn, which also covers one of the king's escape squares.",
       "glance": [

@@ -1,8 +1,9 @@
 ---
-title: "Zero Based Budgeting Explained Simply"
+title: "Zero-Based Budgeting Explained Simply (With Example)"
+seoTitle: "Zero-Based Budgeting Explained: Step-by-Step Example"
 date: 2026-04-06
-updated: 2026-12-16
-description: "Master zero-based budgeting to take control of your finances. This simple method assigns every dollar a job before the month begins, transforming how you..."
+updated: 2026-12-19
+description: "Learn zero-based budgeting step by step with a $3,000 monthly example: give every dollar a job before the month starts, plus free calculator and video."
 author: "Stillware Team"
 wordCount: 1718
 heroImage: "/blog/images/zero-based-budgeting-explained-simply/hero.webp"

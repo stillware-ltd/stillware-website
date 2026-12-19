@@ -2,7 +2,7 @@
 title: "Envelope Budgeting App With No Bank Sync (2027 Guide)"
 date: 2026-04-09
 updated: 2026-12-19
-description: "Which envelope budgeting apps work without bank sync in 2027? Prices and trade-offs for Goodbudget, Actual Budget, Buckets, Zeroed, YNAB and EveryDollar."
+description: "6 envelope budgeting apps that work without bank sync in 2027: Goodbudget, Actual, Buckets, Zeroed, YNAB & EveryDollar — prices, CSV import & trade-offs."
 author: "Stillware Team"
 heroImage: "/blog/images/envelope-budgeting-app-no-bank-sync/hero.webp"
 tags: ["Personal Finance"]

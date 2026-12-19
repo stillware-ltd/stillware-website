@@ -287,6 +287,7 @@ const faqSchema = faqItems.length >= 2 ? {
                     <a href={RANKUP_MS_STORE_URL} target="_blank" rel="noopener">Microsoft Store</a>
                     <a href={RANKUP_PLAY_STORE_URL} target="_blank" rel="noopener">Google Play</a>
                     <a href="/rankupchess/" class="early-cta-plain">What it is</a>
+                    <a href="/tools/chess-vision-offline-puzzles/" class="early-cta-plain">Free printable puzzles</a>
                 </div>
             </div>
         )}
@@ -312,6 +313,7 @@ const faqSchema = faqItems.length >= 2 ? {
                     <p>30,000+ puzzles, 10-tier AI, interactive lessons. 100% offline. No subscriptions, no ads, no data harvesting.</p>
                     <div class="product-cta-actions">
                         <a href="/rankupchess/" class="btn-primary chess-btn">Explore RankUp Chess</a>
+                        <a href="/tools/chess-vision-offline-puzzles/" class="early-cta-plain" style="color: #fff; text-decoration: underline; text-underline-offset: 3px;">50 Free Printable Puzzles (PDF)</a>
                     </div>
                 </div>
             </div>
@@ -366,8 +368,8 @@ const faqSchema = faqItems.length >= 2 ? {
             <div class="newsletter-inner">
                 {appCluster === 'zeroed' ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Budgeting without a subscription?" promise="One email when Zeroed ships something, a free budgeting printable or calculator, and one reminder before the founder price ends on 14 February 2027." tone="dark" align="center" />
-                ) : appCluster === 'rankup-chess' ? (
-                    <NewsletterSignup placement={`post-${post.slug}`} heading="Teaching a child chess?" promise="For grown-ups: one email when RankUp Chess ships something, the next free chess printable or song, and the dates that matter." tone="dark" align="center" />
+                ) : (isChess || isChessPromo) ? (
+                    <NewsletterSignup placement={`post-${post.slug}`} heading={isChessPromo ? 'Free offline printables & kid-safe apps' : 'Teaching a child chess?'} promise="For grown-ups: one email when RankUp Chess ships something, the next free chess printable or song, and the dates that matter." tone="dark" align="center" />
                 ) : (
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Join the Rebellion" tone="dark" align="center" />
                 )}
