@@ -45,9 +45,12 @@ export const RANKUP_MS_STORE_VERSION = '0.12.3';
 // (checked 2026-12-02): until the Store catches up, the installer is the newer of the two.
 // 0.12.6 (build 43: the same changes as the Mac's 0.12.6 below) on 2026-12-07, published (GitHub release v0.12.6,
 // RankUpChess-Setup-0.12.6.exe) before this deploy; the Store still serves 1.12.3.0 (checked 2026-12-07).
+// 0.12.7 (build 44: faster first-game start without blocking grown-up dialogs, daily practice reminder offer on Home,
+// and tuned review prompts) on 2026-12-19, published (GitHub release v0.12.7, RankUpChess-Setup-0.12.7.exe) before
+// this deploy; the Microsoft Store submission 1.12.7.0 is in certification, so the Store stays on 0.12.3 until live.
 // Set this to null to drop the .exe fallback line (and its SmartScreen note) if no installer is live; the Windows
 // button (the Store) stays, so the QR check still passes.
-export const RANKUP_WINDOWS_VERSION: string | null = '0.12.6';
+export const RANKUP_WINDOWS_VERSION: string | null = '0.12.7';
 export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
   ? `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_WINDOWS_VERSION}/RankUpChess-Setup-${RANKUP_WINDOWS_VERSION}.exe`
   : null;
