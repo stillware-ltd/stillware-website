@@ -96,7 +96,7 @@ export const RANKUP_PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.stillware.rankup_chess';
 export const RANKUP_APP_STORE_URL = 'https://apps.apple.com/app/id6806675796';
 export const RANKUP_IOS_VERSION = '0.12.6';
-export const RANKUP_ANDROID_VERSION = '0.12.5';
+export const RANKUP_ANDROID_VERSION = '0.12.6';
 
 export type RankupPlatform = 'ios' | 'android' | 'windows' | 'mac';
 

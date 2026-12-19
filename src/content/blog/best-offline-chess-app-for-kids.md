@@ -156,7 +156,7 @@ The focus built over a chessboard carries over. The patience to think three move
 
 **We built RankUp Chess because every child deserves a real chess education that respects their privacy, their focus and their family's budget.** It's the app we wanted for our own families: complete, permanent and peaceful.
 
-Ready to see how an offline-first approach can change your child's chess journey? **Try RankUp Chess**: it's free to play forever, and the free lands teach every rule of chess. One optional one-time payment unlocks the whole academy, never a subscription. Give it a try and see the difference for yourself.
+Ready to see how an offline-first approach can change your child's chess journey? **Try RankUp Chess**: it's free to play forever, and the free lands teach every rule of chess. One optional one-time payment unlocks the whole academy, never a subscription. Give it a try and see the difference for yourself. If you are specifically comparing paid subscriptions, see our [six ChessKid alternatives with no subscription](/blog/chesskid-alternatives-no-subscription/).
 
 
 <div class="cta-box cta-inline">

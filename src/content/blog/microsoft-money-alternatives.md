@@ -86,7 +86,7 @@ Zeroed is the app we make, so weigh that.
 - **What it is:** the closest experience to Money. Quicken for Windows (Deluxe or higher) can import a Microsoft Money file directly, with no QIF step.
 - **One catch on older files:** an older Money file must first be opened once in Money Plus Sunset, so it is converted to the latest format.
 - **Price:** subscription only, from $6.99 a month billed annually on the day we checked. Memberships renew automatically at the then-current price.
-- **Best for:** people who want the least effort moving and are happy to pay every year.
+- **Best for:** people who want the least effort moving and are happy to pay every year. (If you want to leave Quicken's yearly fee too, see our [seven Quicken alternatives with no subscription](/blog/quicken-alternatives-no-subscription/).)
 
 ### 5. MoneyManager Ex: free and simple, everywhere
 
