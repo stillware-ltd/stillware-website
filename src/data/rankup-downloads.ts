@@ -76,8 +76,10 @@ export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
 // 0.12.6 (build 43: "Your week with Rook", a weekly card on Home that opens the child's page for a grown-up, and an
 // upgrade page ordered for players of 11 and up) on 2026-12-06, published (GitHub release v0.12.6-macos) before this
 // deploy, the first platform on 0.12.6.
-// The release v0.12.6-macos must carry RankUpChess-0.12.6-macOS.dmg (the URL below).
-export const RANKUP_MACOS_VERSION = '0.12.6';
+// 0.12.7 (build 44: faster first-time setup without blocking grown-up dialogs, calm "For grown-ups" card on Home,
+// and tuned review prompts) on 2026-12-19, published (GitHub release v0.12.7-macos) before this deploy.
+// The release v0.12.7-macos must carry RankUpChess-0.12.7-macOS.dmg (the URL below).
+export const RANKUP_MACOS_VERSION = '0.12.7';
 export const RANKUP_MACOS_DOWNLOAD =
   `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_MACOS_VERSION}-macos/RankUpChess-${RANKUP_MACOS_VERSION}-macOS.dmg`;
 
