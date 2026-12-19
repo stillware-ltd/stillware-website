@@ -7,20 +7,20 @@
 // Marketing/Rank_Up_Chess/SEO/research/qr-landing-four-downloads-2026-11-13.md.
 
 // The product version, shown wherever a page states which release this is: the release every platform has
-// (7 Dec 2026: the Microsoft Store is on 0.12.3; the App Store and Google Play are on 0.12.5; the Windows installer and
-// macOS are on 0.12.6). Keep it at the Microsoft Store's version until the Store serves 0.12.5: the "Current release"
-// line on /rankupchess/ says a platform on another patch of this release has "the newest fixes", which is only true
-// of a platform that is ahead.
-export const RANKUP_VERSION = '0.12.3';
+// (19 Dec 2026: Windows Microsoft Store, Windows installer, macOS, and Google Play are all live on 0.12.7;
+// App Store iOS is on 0.12.6 with 0.12.7 Waiting for Review). Keep it at 0.12.6 until iOS serves 0.12.7:
+// the "Current release" line on /rankupchess/ says a platform on another patch of this release has "the newest fixes",
+// which is only true of a platform that is ahead.
+export const RANKUP_VERSION = '0.12.6';
 
 // Windows is the Microsoft Store first (the founder, 25 Nov 2026: "Do as proposed"). The Store build is signed by
 // Microsoft, so there is no SmartScreen warning, and it updates itself; buying still goes through the same Paddle
 // checkout and licence key as the installer. Product ID 9NNC1515C24X (free, Education), submitted on 2026-11-24 and
-// live when checked on 2026-11-25, when the catalog served package 1.12.3.0, which is app version 0.12.3.
-// Bump RANKUP_MS_STORE_VERSION when the Store serves a newer package.
+// live when checked on 2026-11-25 (1.12.3.0). Submission 3 (package 1.12.7.0, app version 0.12.7) went live in the
+// Microsoft Store on 2026-12-19 (checked in Partner Center 2026-12-19).
 export const RANKUP_MS_STORE_ID = '9NNC1515C24X';
 export const RANKUP_MS_STORE_URL = `https://apps.microsoft.com/detail/${RANKUP_MS_STORE_ID}`;
-export const RANKUP_MS_STORE_VERSION = '0.12.3';
+export const RANKUP_MS_STORE_VERSION = '0.12.7';
 
 // Download URLs derive from their own per-platform constants, which track the
 // release asset that actually exists rather than the product version.
@@ -96,12 +96,14 @@ export const RANKUP_MACOS_DOWNLOAD =
 // Google's review, so Android stays on 0.12.2 until the listing serves it. 0.12.5 (build 42) went live on the App
 // Store on 2026-12-01 (the store's own release date, 00:53 UTC; 0.12.4 was live there before it) and on Google Play
 // with the listing's "Updated on" 30 Nov 2026 (both checked 2026-12-01). 0.12.6 (build 43) is live
-// ("Ready for Distribution") on the App Store (checked in App Store Connect 2026-12-19); Android stays on 0.12.5.
+// 0.12.6 (build 43) is live ("Ready for Distribution") on the App Store (checked in App Store Connect 2026-12-19,
+// where 0.12.7 is Waiting for Review); 0.12.7 (build 44) is live on Google Play Production across 177 countries
+// (checked in Play Console 2026-12-19).
 export const RANKUP_PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.stillware.rankup_chess';
 export const RANKUP_APP_STORE_URL = 'https://apps.apple.com/app/id6806675796';
 export const RANKUP_IOS_VERSION = '0.12.6';
-export const RANKUP_ANDROID_VERSION = '0.12.6';
+export const RANKUP_ANDROID_VERSION = '0.12.7';
 
 export type RankupPlatform = 'ios' | 'android' | 'windows' | 'mac';
 

@@ -78,7 +78,8 @@ const shareUrlEncoded = encodeURIComponent(shareUrl);
 
 // Product CTA based on appCluster
 const appCluster = post.data.appCluster || '';
-const isZeroed = appCluster === 'zeroed' || post.data.tags?.some((t: string) => ['Personal Finance', 'Anti-SaaS', 'Comparison'].includes(t));
+const isHeld = appCluster === 'held';
+const isZeroed = !isHeld && (appCluster === 'zeroed' || post.data.tags?.some((t: string) => ['Personal Finance', 'Anti-SaaS', 'Comparison'].includes(t)));
 // Store-button block straight after the opening answer (GROWTH_50X WP5a, founder-approved 6 Dec 2026): the ranking
 // Zeroed pages. On these pages it replaces the early strip under the first H2 (same links, earlier); the article
 // text and the end-of-page store row are unchanged.
@@ -255,6 +256,16 @@ const faqSchema = faqItems.length >= 2 ? {
              data-cta-slot so analytics can separate early clicks from end-of-page clicks. -->
         {/* On the store-top pages (GROWTH_50X WP5a) the block after the opening answer takes this strip's place:
             same store links, earlier on the page, so the reader doesn't meet two store rows on one screen. */}
+        {isHeld && (
+            <div class="article-early-cta held-early-cta" data-cta-slot="article-early" hidden>
+                <p><strong>Held</strong> tracks your true XIRR, TWR, FIRE projection, rebalancing and passive income offline — no bank logins, no subscription.</p>
+                <div class="early-cta-links">
+                    <a href="https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe">Download for Windows (free 30-day trial)</a>
+                    <a href="/buy/held/">Founder licence ($44.99 once)</a>
+                    <a href="/held/" class="early-cta-plain">See everything Held does</a>
+                </div>
+            </div>
+        )}
         {isZeroed && !storeTop && (
             <div class="article-early-cta" data-cta-slot="article-early" hidden>
                 <p><strong>Zeroed</strong> does this on your own device - offline, encrypted, yours to keep.</p>
@@ -294,6 +305,21 @@ const faqSchema = faqItems.length >= 2 ? {
         )}
 
         <!-- Product CTA -->
+        {isHeld && (
+            <div class="product-cta-banner held-cta-banner" data-cta-slot="article-end">
+                <div class="product-cta-inner">
+                    <h3>Try Held — Own Your Portfolio Ledger Forever</h3>
+                    <p>Local-first .held SQLite file with optional Argon2id + AES-256 encryption. True XIRR &amp; TWR with the working shown, interactive FIRE sandbox, New Cash rebalancer, and 15+ broker presets. 30-day free trial, no credit card.</p>
+                    <div class="product-cta-actions">
+                        <div class="held-cta-btn-row">
+                            <a href="https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe" class="btn-primary held-btn">Download for Windows (v1.0.0)</a>
+                            <a href="/buy/held/" class="btn-primary held-btn-outline">Buy Founder Licence — $44.99</a>
+                        </div>
+                        <span class="product-cta-price">Founder price: $44.99 once until 19 Mar 2027 (then $59.99) · <a href="/held/" style="color: #E2C57E; text-decoration: underline;">Explore Held</a></span>
+                    </div>
+                </div>
+            </div>
+        )}
         {isZeroed && (
             <div class="product-cta-banner" data-cta-slot="article-end">
                 <div class="product-cta-inner">
@@ -367,7 +393,9 @@ const faqSchema = faqItems.length >= 2 ? {
         <!-- Newsletter Signup -->
         <section class="newsletter-signup">
             <div class="newsletter-inner">
-                {appCluster === 'zeroed' ? (
+                {appCluster === 'held' ? (
+                    <NewsletterSignup placement={`post-${post.slug}`} heading="Tracking net worth without bank logins?" promise="One email when Held lands on Google Play, macOS, and iOS — plus one reminder before the $44.99 founder price ends on 19 March 2027." tone="dark" align="center" />
+                ) : appCluster === 'zeroed' ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Budgeting without a subscription?" promise="One email when Zeroed ships something, a free budgeting printable or calculator, and one reminder before the founder price ends on 14 February 2027." tone="dark" align="center" />
                 ) : (isChess || isChessPromo) ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading={isChessPromo ? 'Free offline printables & kid-safe apps' : 'Teaching a child chess?'} promise="For grown-ups: one email when RankUp Chess ships something, the next free chess printable or song, and the dates that matter." tone="dark" align="center" />
@@ -998,6 +1026,49 @@ const faqSchema = faqItems.length >= 2 ? {
 
     .chess-btn:hover {
         background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%) !important;
+    }
+
+    .held-cta-banner .product-cta-inner {
+        background: linear-gradient(135deg, #101B2D 0%, #1B3152 55%, #101B2D 100%);
+        border: 1px solid rgba(200, 162, 82, 0.28);
+    }
+
+    .held-cta-banner .product-cta-inner::before {
+        background: radial-gradient(circle, rgba(200, 162, 82, 0.14) 0%, transparent 55%);
+    }
+
+    .held-cta-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    .held-btn {
+        background: linear-gradient(135deg, #C8A252 0%, #A98338 100%) !important;
+        color: #101B2D !important;
+        border-color: transparent !important;
+        font-weight: 700;
+    }
+
+    .held-btn:hover {
+        background: linear-gradient(135deg, #DBB768 0%, #BD9545 100%) !important;
+        color: #101B2D !important;
+    }
+
+    .held-btn-outline {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    }
+
+    .held-btn-outline:hover {
+        background: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+    }
+
+    .held-early-cta {
+        border-left-color: #C8A252;
     }
 
     /* ── Share Bar ── */

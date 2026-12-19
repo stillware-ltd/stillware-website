@@ -2,19 +2,20 @@
 title: "Portfolio Trackers Compared: Sharesight, Kubera and Portfolio Performance (2026)"
 seoTitle: "Sharesight vs Kubera vs Portfolio Performance (2026)"
 date: 2026-09-29
-description: "What Sharesight, Kubera and Portfolio Performance cost in 2026, how each tracks your returns, and who each suits. Prices checked on 29 September 2026."
+updated: 2026-12-19
+description: "What Sharesight, Kubera and Portfolio Performance cost in 2026, how each tracks your returns, and who each suits. Updated December 2026."
 author: "Stillware Team"
 pillar: "comparison"
 appCluster: "held"
 primaryKeyword: "portfolio tracker comparison"
 tags: ["Investing", "Portfolio Tracking"]
-relatedSlugs: ["why-we-dont-do-subscriptions"]
+relatedSlugs: ["kubera-alternatives-no-subscription", "why-we-dont-do-subscriptions"]
 heroImage: "/blog/images/portfolio-tracker-sharesight-kubera-portfolio-performance-compared/hero.webp"
 ---
 
 If you hold funds, ETFs or shares across several accounts, the number you actually want is your return across all of them. Each provider shows its own figure, worked out its own way, and adding them up gives the wrong answer because the money went in at different times. Three tools come up most often for fixing that: Sharesight, Kubera and Portfolio Performance. They are built for different people and priced very differently. This page compares them using each company's own pricing pages on 29 September 2026.
 
-**Disclosure:** we are building [Held](/held/), an investment tracker that is not released yet, so we have an interest in this topic. We have kept Held out of the comparison table and say plainly where each of these three is the better fit.
+**Disclosure:** we make [Held](/held/), a pay-once, offline net worth and portfolio tracker (v1.0.0 is now available on Windows, with Google Play in review and macOS/iOS next). Below we compare Sharesight, Kubera and Portfolio Performance plainly and say where each is the stronger fit. For a full pay-once breakdown, see our [Kubera alternatives with no subscription guide](/blog/kubera-alternatives-no-subscription/).
 
 ## The three at a glance
 
@@ -59,7 +60,7 @@ A useful tracker shows both, across every account, and lets you see the transact
 - **You need tax reporting and want a hosted tool:** Sharesight.
 - **You want your whole net worth, including crypto and property, and are happy to connect accounts:** Kubera.
 - **You want it free and don't mind a learning curve:** Portfolio Performance.
-- **You want to pay once, keep your data on your own device and never hand over a login:** that is what we are building Held for. It is still in development; the [Held page](/held/) has a waiting list.
+- **You want to pay once, keep your data on your own device and never hand over a login:** [Held](/held/) is now out on Windows (30-day free trial, $44.99 founder price until 19 March 2027, then $59.99 once — no subscription). Google Play is in review, with macOS and iOS following next.
 
 ## Frequently asked questions
 
@@ -76,9 +77,9 @@ Yes. It is open source under the Eclipse Public License, free to use, and stores
 Time-weighted return ignores the timing of your deposits and withdrawals and measures the investments; money-weighted return (IRR) includes that timing and measures your own result.
 
 **Is there a portfolio tracker with no subscription?**
-Portfolio Performance is free. We are also building Held, a pay-once tracker that keeps your data on your device; it is not released yet, and you can join its waiting list on the Held page.
+Portfolio Performance is free and open source. [Held](/held/) is our pay-once, local-first net worth and portfolio tracker ($44.99 founder price until 19 March 2027, then $59.99 once, with a 30-day free trial).
 
 <div class="cta-box cta-inline">
-  <p>Held is in development: your true investment return across every account, with no bank logins and no subscription.</p>
-  <a href="/held/" class="cta-button">Join the waiting list</a>
+  <p>Held v1.0 is live: true XIRR &amp; TWR across every account, interactive FIRE sandbox, New Cash rebalancer — offline, no bank logins, pay once.</p>
+  <a href="/held/" class="cta-button">Explore Held</a>
 </div>
