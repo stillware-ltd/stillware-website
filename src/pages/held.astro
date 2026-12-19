@@ -9,7 +9,7 @@ import { PADDLE_PRODUCTS, isComingSoon } from '../config/paddle';
 const heldCheckout = PADDLE_PRODUCTS.held;
 const checkoutLive = !isComingSoon(heldCheckout);
 const HELD_VERSION = '1.0.0';
-const HELD_WINDOWS_URL = ''; // Set to GitHub release Held-Setup-1.0.0.exe URL on launch day.
+const HELD_WINDOWS_URL = 'https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe';
 const HELD_MACOS_URL = '';
 const HELD_PLAY_URL = '';
 const HELD_APP_STORE_URL = '';
@@ -171,13 +171,16 @@ const faqSchema = {
       <p class="lead">No bank logins. No subscription. Held calculates your real XIRR and time-weighted return, projects your FIRE path, plans your monthly contributions, and shows the exact working behind every figure — all in one file you own.</p>
 
       {checkoutLive ? (
-        <div class="held-cta-row">
-          <a href="/buy/held/" class="btn-primary">Buy Held (One-Time Payment)</a>
-          {HELD_WINDOWS_URL && <a href={HELD_WINDOWS_URL} class="btn-secondary">Download for Windows (.exe)</a>}
-          {HELD_MACOS_URL && <a href={HELD_MACOS_URL} class="btn-secondary">Download for macOS (.dmg)</a>}
-          {HELD_PLAY_URL && <a href={HELD_PLAY_URL} class="btn-secondary" rel="noopener">Google Play</a>}
-          {HELD_APP_STORE_URL && <a href={HELD_APP_STORE_URL} class="btn-secondary" rel="noopener">App Store</a>}
-        </div>
+        <>
+          <div class="held-cta-row">
+            {HELD_WINDOWS_URL && <a href={HELD_WINDOWS_URL} class="btn-primary">Download for Windows (.exe)</a>}
+            <a href="/buy/held/" class={HELD_WINDOWS_URL ? 'btn-secondary' : 'btn-primary'}>Buy Held ($44.99 Founder Price)</a>
+            {HELD_MACOS_URL && <a href={HELD_MACOS_URL} class="btn-secondary">Download for macOS (.dmg)</a>}
+            {HELD_PLAY_URL && <a href={HELD_PLAY_URL} class="btn-secondary" rel="noopener">Google Play</a>}
+            {HELD_APP_STORE_URL && <a href={HELD_APP_STORE_URL} class="btn-secondary" rel="noopener">App Store</a>}
+          </div>
+          <p class="fine">30-day full-feature free trial included. Founder launch price: $44.99 one-time through 19 March 2027 (regular $59.99) — covers up to 5 Windows, Mac or Linux computers.</p>
+        </>
       ) : (
         <>
           <form name="held-waitlist" method="POST" data-netlify="true" action="/success/" class="held-form">
