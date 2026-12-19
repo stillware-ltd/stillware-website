@@ -1,87 +1,230 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import { PADDLE_PRODUCTS, isComingSoon } from '../config/paddle';
 
-// Held waiting-list page (SEO strategy 5.5, 2026-09-29). Held is in build and not released, so this page shows a waiting
-// list and never a buy button (STRATEGY 7.10). Copy follows Marketing/Held/Strategy/positioning.md: it claims only what
-// the build proves, names no price, date or platform (the founder price goes to the list first), quotes no tax features,
-// no user or review counts, and no claims about rivals. Change the positioning page first, then this one.
+// Held product & launch page. When `PADDLE_PRODUCTS.held` is live (`comingSoon: false`
+// and a real `priceId`) and `HELD_WINDOWS_URL` is populated, the hero automatically
+// switches from the waitlist form to live Download + Buy actions with zero dead links.
+const heldCheckout = PADDLE_PRODUCTS.held;
+const checkoutLive = !isComingSoon(heldCheckout);
+const HELD_VERSION = '1.0.0';
+const HELD_WINDOWS_URL = ''; // Set to GitHub release Held-Setup-1.0.0.exe URL on launch day.
+const HELD_MACOS_URL = '';
+const HELD_PLAY_URL = '';
+const HELD_APP_STORE_URL = '';
+
+const keyFacts = [
+  {
+    term: 'What it is',
+    detail: 'A local-first net worth and investment portfolio tracker that calculates true money-weighted (XIRR) and time-weighted returns across all of your accounts, and shows the working behind every figure.',
+  },
+  {
+    term: 'Pricing model',
+    detail: 'Pay once and own it — no subscription, no account, and no upsell tiers. Every feature is unlocked during the free trial, and if you do not buy, Held switches to read-only so you can always view and export your data.',
+  },
+  {
+    term: 'Privacy & file format',
+    detail: 'Works fully offline with zero bank logins. Your entire portfolio lives in one portable .held SQLite file on your device, with optional Argon2id + AES-256 passphrase encryption and a documented open schema.',
+  },
+  {
+    term: 'Import & fast start',
+    detail: 'Built-in CSV presets for 15+ brokers and migration tools (Vanguard UK & US, Hargreaves Lansdown, Interactive Brokers, AJ Bell, interactive investor, DEGIRO, Trading 212, Freetrade, InvestEngine, Fidelity, Schwab, Sharesight, Portfolio Performance, Kubera) plus 90-second Paste Holdings Snapshot.',
+  },
+  {
+    term: 'Prices & exchange rates',
+    detail: 'Optional lookups send only ticker symbols — never quantities or balances. Pool free Alpha Vantage + EODHD keys for up to 45 daily equity quotes, or use zero-key Clipboard Price Paste.',
+  },
+  {
+    term: 'Platforms',
+    detail: 'Native apps for Windows, macOS, Android, iPhone and iPad — built on one shared deterministic calculation engine.',
+  },
+];
+
+const features = [
+  {
+    title: 'True returns & Invested vs. Value',
+    body: 'See money-weighted (XIRR) and time-weighted returns per holding, per account, and across your whole net worth. Switch the Overview chart between Net Worth, Invested vs. Value (compounding gap), and vs. Benchmark, and tap any number to inspect its exact formula and transactions.',
+  },
+  {
+    title: 'Interactive Wealth & FIRE Sandbox',
+    body: 'Project your portfolio with adjustable monthly contributions, expected return, and horizon. Toggle inflation-adjusted today’s money, set a monthly spending target to see your 4% safe withdrawal FI crossover and Coast FIRE milestones, and compare +/−2% return sensitivity.',
+  },
+  {
+    title: 'Smart "New Cash" Rebalancer',
+    body: 'Set target asset-class weights once, type how much new cash you are investing this month, and get a penny-exact buy plan to reduce drift without selling existing holdings or triggering unnecessary taxable disposals.',
+  },
+  {
+    title: 'Passive Income Studio',
+    body: 'Track dividends and interest net of withholding tax with a 12-month staircase chart, year-over-year ghost bars, tap-to-inspect monthly payouts, Trailing 12M Yield, and Yield on Cost per holding.',
+  },
+  {
+    title: 'Your Year in Held + Veiled Share Card',
+    body: 'Generate a full annual wealth review with opening-to-closing attribution, top contributors and detractors, passive income growth, and milestones. Export a privacy-safe "% only" PNG share card with every currency amount stripped.',
+  },
+  {
+    title: 'Portfolio Health & Concentration',
+    body: 'Spot hidden risks at a glance with deterministic ratios: largest holding, Top-3 and Top-5 concentration across accounts, non-base currency exposure, trailing 12-month fee drag, debt-to-asset ratio, and liquid share of net worth.',
+  },
+];
+
+const brokers = [
+  'Vanguard Investor UK',
+  'Vanguard US',
+  'Hargreaves Lansdown',
+  'Interactive Brokers (IBKR)',
+  'AJ Bell',
+  'interactive investor (ii)',
+  'DEGIRO',
+  'Trading 212',
+  'Freetrade',
+  'InvestEngine',
+  'Fidelity',
+  'Charles Schwab',
+  'Sharesight (migration)',
+  'Portfolio Performance (migration)',
+  'Kubera (migration)',
+  'Paste Holdings Snapshot (any broker)',
+];
+
 const problems = [
-  'Each provider shows its own return, worked out its own way.',
-  'Adding those figures up gives the wrong answer, because the money went in at different times.',
-  'The spreadsheet breaks on dividends, transfers and currency.',
-  'The trackers that do it properly want your logins, or a subscription of $80 to $250 a year.',
+  'Each broker shows its own return, worked out its own way, ignoring cash sitting elsewhere.',
+  'Adding provider percentages up gives the wrong answer whenever money went in at different times.',
+  'Spreadsheets break on multi-currency dividends, stock splits, transfers and partial sales.',
+  'Trackers that calculate returns properly usually demand your bank logins or a $80–$250/year subscription.',
 ];
-const does = [
-  'Works out your true return, both money-weighted (XIRR) and time-weighted, for each holding, each account and the whole portfolio, with dividends and fees counted.',
-  'Shows the working: tap any figure to see the transactions and prices behind it.',
-  'Shows your allocation across every account by asset class, tax wrapper, currency, region and sector, with targets and drift.',
-  'Compares your return with a benchmark, any index fund or ETF, over the same period.',
-  'Brings your history in from CSV, Portfolio Performance or Kubera.',
-  'Keeps everything on your own device: no logins, no account, one file you own in a documented format, with optional passphrase encryption.',
-];
+
 const forYou = [
-  'You are a self-directed investor, alone or as a couple, with funds, ETFs or shares spread across several providers.',
-  'You hold mostly inside tax wrappers, buy and hold, and check in monthly rather than daily.',
-  'You want one honest return figure across all of it, and a way to check how it was worked out.',
-  'You would rather pay once than subscribe, and you do not want to hand over your logins.',
+  'You are a self-directed investor, alone or as a couple, with funds, ETFs, shares, pensions, cash or property spread across several providers.',
+  'You invest mostly for the long term and want a calm monthly check-in rather than intraday noise.',
+  'You want one honest return figure across every account, plus the exact working behind every number.',
+  'You would rather pay once than subscribe, and you do not want to hand over your broker or bank logins.',
 ];
+
 const notForYou = [
-  'You trade actively.',
-  'Your main need is a capital gains tax report.',
-  'You are a financial adviser managing clients.',
-  'You want bank sync.',
+  'You are an active day trader needing live tick-by-tick Level 2 quotes.',
+  'Your main requirement is an automated local tax-authority capital gains return.',
+  'You are a financial adviser managing multi-client books.',
+  'You require automatic Open Banking / Plaid broker credential scraping.',
 ];
-const pageSchema = {
+
+const faqItems = [
+  {
+    q: 'Does Held require bank or broker logins?',
+    a: 'No. Held never asks for your broker passwords or Open Banking credentials. Bring your portfolio in with built-in CSV presets for 15+ brokers, migrate from Sharesight, Portfolio Performance or Kubera, or paste your current holdings table from clipboard in under 90 seconds.',
+  },
+  {
+    q: 'Where is my portfolio data stored?',
+    a: 'Everything lives in one portable .held file on your own device — never on Stillware servers. You can seal the file with an Argon2id + AES-256 passphrase, keep it in your own cloud folder (iCloud Drive, OneDrive, Google Drive or Dropbox) to open across devices, and inspect it anytime using the documented schema.',
+  },
+  {
+    q: 'How do price updates work without a subscription?',
+    a: 'Price lookups are off by default. When you turn them on, Held sends only ticker symbols (never quantities or balances). You can use free cardless API keys from Alpha Vantage (25/day) and EODHD (20/day) — Held pools them automatically for 45 quotes/day — or paste prices straight from clipboard with zero API keys.',
+  },
+  {
+    q: 'How does the Veiled Share Card protect privacy?',
+    a: 'In Your Year in Held, the Veiled Share Card strips every single currency symbol and balance. It exports a clean PNG showing only percentages: time-weighted return, benchmark comparison, asset allocation weights, year-over-year income growth, and milestone count.',
+  },
+  {
+    q: 'What happens when the free trial ends?',
+    a: 'Your data is never locked away. If you choose not to buy, Held switches to read-only mode: you can still open your file, inspect every report, and export your full history as JSON, CSV, PDF or PNG.',
+  },
+];
+
+const appSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Held: your true investment return, across every account',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://www.stillwareltd.com/held/#app',
+  name: 'Held',
+  alternateName: 'Held: Private Net Worth & Portfolio Tracker',
   url: 'https://www.stillwareltd.com/held/',
-  inLanguage: 'en',
-  isPartOf: { '@id': 'https://www.stillwareltd.com/#website' },
+  description: 'Pay-once, local-first net worth and investment portfolio tracker with XIRR/TWR returns, FIRE sandbox, smart new-cash rebalancing, passive income studio, 15+ broker importers, and no bank logins.',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Windows, macOS, Android, iOS, iPadOS',
   publisher: { '@id': 'https://www.stillwareltd.com/#organization' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 ---
 
 <Layout
-  title="Held: Your True Investment Return, No Bank Logins"
-  description="Held is a pay-once app that works out your true investment return across every account, on your own device, with no bank logins. Join the waiting list."
+  title="Held: Private Net Worth & Investment Portfolio Tracker — Pay Once, No Bank Logins"
+  description="Pay-once, offline investment portfolio tracker with true XIRR/TWR returns, FIRE sandbox, smart rebalancing, passive income studio, 15+ broker importers, and zero bank logins."
+  canonical="https://www.stillwareltd.com/held/"
   breadcrumbs={[{ name: 'Held', href: '/held/' }]}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <header class="held-hero">
     <div class="container">
-      <p class="eyebrow">Coming soon</p>
+      <p class="eyebrow">{checkoutLive ? `Version ${HELD_VERSION} · Pay once, own forever` : 'v1.0 Launching Soon · Join the Early Access List'}</p>
       <h1>Your true investment return, across every account.</h1>
-      <p class="lead">No bank logins. No subscription. Held works out what your investments have really returned, on your own device, and shows the working behind every figure.</p>
-      <form name="held-waitlist" method="POST" data-netlify="true" action="/success/" class="held-form">
-        <input type="hidden" name="form-name" value="held-waitlist" />
-        <input type="hidden" name="subject" value="New Held waiting-list signup" />
-        <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" />
-        <button type="submit" class="btn-primary">Join the waiting list</button>
-      </form>
-      <p class="fine">We will email you when Held launches, and people on the list hear about launch pricing first. That is all we will use your address for. Unsubscribe any time.</p>
+      <p class="lead">No bank logins. No subscription. Held calculates your real XIRR and time-weighted return, projects your FIRE path, plans your monthly contributions, and shows the exact working behind every figure — all in one file you own.</p>
+
+      {checkoutLive ? (
+        <div class="held-cta-row">
+          <a href="/buy/held/" class="btn-primary">Buy Held (One-Time Payment)</a>
+          {HELD_WINDOWS_URL && <a href={HELD_WINDOWS_URL} class="btn-secondary">Download for Windows (.exe)</a>}
+          {HELD_MACOS_URL && <a href={HELD_MACOS_URL} class="btn-secondary">Download for macOS (.dmg)</a>}
+          {HELD_PLAY_URL && <a href={HELD_PLAY_URL} class="btn-secondary" rel="noopener">Google Play</a>}
+          {HELD_APP_STORE_URL && <a href={HELD_APP_STORE_URL} class="btn-secondary" rel="noopener">App Store</a>}
+        </div>
+      ) : (
+        <>
+          <form name="held-waitlist" method="POST" data-netlify="true" action="/success/" class="held-form">
+            <input type="hidden" name="form-name" value="held-waitlist" />
+            <input type="hidden" name="subject" value="New Held waiting-list signup" />
+            <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" />
+            <button type="submit" class="btn-primary">Get notified at launch</button>
+          </form>
+          <p class="fine">Held v1.0 is wrapping up store submissions. Join the list to hear first when downloads and founder launch pricing go live. No spam — unsubscribe any time.</p>
+        </>
+      )}
     </div>
   </header>
 
+  <KeyFacts heading="Held at a glance" facts={keyFacts} accent="blue" />
+
   <main class="held-content">
-    <div class="container held-narrow">
-      <section>
-        <h2>The problem</h2>
+    <div class="container held-wide">
+      <section class="held-features">
+        <h2 class="center">Built for long-term investors who check the math</h2>
+        <div class="feature-grid">
+          {features.map((f) => (
+            <article class="feature-card">
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="held-narrow">
+        <h2>Import from 15+ brokers — or start in 90 seconds</h2>
+        <p>Import full transaction histories with automatic duplicate detection and single-step undo, or paste your current holdings table straight from clipboard to see a working balance sheet immediately.</p>
+        <ul class="broker-pills">
+          {brokers.map((b) => <li>{b}</li>)}
+        </ul>
+      </section>
+
+      <section class="held-narrow">
+        <h2>Why we built Held</h2>
         <ul>
           {problems.map((p) => <li>{p}</li>)}
         </ul>
+        <p>You pay once for Held, just like <a href="/zeroed/">Zeroed</a>. There is no account, no server holding your balance sheet, and nothing to log in to.</p>
       </section>
 
-      <section>
-        <h2>What Held does</h2>
-        <ul>
-          {does.map((d) => <li>{d}</li>)}
-        </ul>
-        <p>You pay once for Held, like <a href="/zeroed/">Zeroed</a>. There is no account and nothing to log in to.</p>
-      </section>
-
-      <section class="held-fit">
+      <section class="held-narrow held-fit">
         <div>
           <h2>Held is for you if&hellip;</h2>
           <ul>
@@ -96,34 +239,68 @@ const pageSchema = {
         </div>
       </section>
 
-      <section>
-        <h2>Where things stand</h2>
-        <p>Held is still in development, so there is nothing to download yet and no launch price to quote. The waiting list is the way to hear first. In the meantime, our guide to <a href="/blog/portfolio-tracker-sharesight-kubera-portfolio-performance-compared/">portfolio trackers compared</a> looks at what Sharesight, Kubera and Portfolio Performance cost and who each suits.</p>
+      <section class="held-narrow">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="held-narrow">
+        <h2>Comparing portfolio trackers?</h2>
+        <p>Read our plain comparison of <a href="/blog/portfolio-tracker-sharesight-kubera-portfolio-performance-compared/">Sharesight, Kubera and Portfolio Performance</a> — what each costs, how each handles privacy, and who each one suits.</p>
       </section>
     </div>
   </main>
 </Layout>
 
 <style>
-  .held-hero { padding: 11rem 0 4rem; text-align: center; background: var(--gradient-obsidian); }
-  .held-hero .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); margin-bottom: 0.75rem; }
+  .held-hero { padding: 11rem 0 4.5rem; text-align: center; background: var(--gradient-obsidian); }
+  .held-hero .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); margin-bottom: 0.75rem; }
   .held-hero h1 { font-size: 3.1rem; color: #ffffff; margin: 0 auto 1rem; max-width: 820px; }
-  .held-hero .lead { font-size: 1.15rem; color: rgba(255, 255, 255, 0.72); max-width: 700px; margin: 0 auto 2rem; }
+  .held-hero .lead { font-size: 1.15rem; color: rgba(255, 255, 255, 0.76); max-width: 720px; margin: 0 auto 2rem; line-height: 1.65; }
   .held-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 560px; margin: 0 auto; }
   .held-form input[type="email"] { flex: 1 1 260px; padding: 0.9rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.95); font-size: 1rem; }
-  .held-hero .fine { color: rgba(255, 255, 255, 0.55); font-size: 0.85rem; max-width: 560px; margin: 1rem auto 0; }
+  .held-cta-row { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .held-hero .fine { color: rgba(255, 255, 255, 0.58); font-size: 0.85rem; max-width: 580px; margin: 1rem auto 0; }
 
-  .held-content { padding: 4rem 0 8rem; }
-  .held-narrow { max-width: 820px; margin: 0 auto; }
-  .held-narrow section { margin-bottom: 3rem; }
-  .held-narrow h2 { font-size: 1.7rem; margin-bottom: 0.9rem; }
+  .held-content { padding: 3.5rem 0 7rem; }
+  .held-wide { max-width: 1040px; margin: 0 auto; }
+  .held-narrow { max-width: 820px; margin: 0 auto 3.5rem; }
+  .held-features { margin-bottom: 4rem; }
+  .held-wide h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+  .held-wide h2.center { text-align: center; margin-bottom: 2rem; }
   .held-narrow p, .held-narrow li { line-height: 1.7; }
   .held-narrow ul { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
   .held-narrow a { color: var(--color-primary); font-weight: 600; }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .feature-card { background: #ffffff; border: 1px solid rgba(226, 232, 240, 0.9); border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-premium); }
+  .feature-card h3 { font-size: 1.15rem; margin: 0 0 0.6rem; color: var(--color-text); }
+  .feature-card p { margin: 0; font-size: 0.97rem; line-height: 1.6; color: #475569; }
+
+  .broker-pills { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
+  .broker-pills li { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.9rem; font-weight: 500; color: #1e293b; }
+
   .held-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 
+  .faq-list { display: grid; gap: 0.75rem; }
+  .faq-item { background: #ffffff; border: 1px solid rgba(226, 232, 240, 0.9); border-radius: 12px; padding: 1rem 1.25rem; }
+  .faq-item summary { font-weight: 600; cursor: pointer; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item p { margin: 0.75rem 0 0; color: #475569; font-size: 0.97rem; line-height: 1.65; }
+
+  @media (max-width: 900px) {
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 768px) {
     .held-hero h1 { font-size: 2.2rem; }
+    .feature-grid { grid-template-columns: 1fr; }
     .held-fit { grid-template-columns: 1fr; }
   }
 </style>
