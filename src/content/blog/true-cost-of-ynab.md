@@ -1,9 +1,9 @@
 ---
-title: "How Much Does YNAB Cost? 2026 Price, Trial and Five-Year Total"
-seoTitle: "YNAB Pricing 2026: $109/Year, Trial and 5-Year Cost"
+title: "How Much Does YNAB Cost? 2027 Price, Trial and Five-Year Total"
+seoTitle: "YNAB Pricing 2027: $109/Year, Trial and 5-Year Cost"
 date: 2026-02-28
-updated: 2026-09-29
-description: "YNAB costs $14.99 a month or $109 a year, with a 34-day free trial. Checked against ynab.com on 29 September 2026, with 1-, 5- and 10-year totals."
+updated: 2026-12-19
+description: "YNAB costs $14.99 a month or $109 a year, with a 34-day free trial. Re-checked on 19 December 2026 for 2027, with 1-, 5- and 10-year totals."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
 pillar: "comparison"
@@ -14,7 +14,7 @@ ogImage: "/blog/images/true-cost-of-ynab/og-card.svg"
 heroImage: "/blog/images/true-cost-of-ynab/hero.webp"
 ---
 
-> **Last verified 29 September 2026** against [ynab.com/pricing](https://www.ynab.com/pricing). Prices change, so check the date before you rely on a figure.
+> **Last verified 19 December 2026** against [ynab.com/pricing](https://www.ynab.com/pricing). Prices change, so check the date before you rely on a figure.
 
 YNAB (You Need A Budget) costs **$14.99 a month or $109 a year** (about $9.08 a month), plus tax where applicable. There is a 34-day free trial with no credit card required. It is a good budgeting app built on a sound method, and it is also a subscription, so what it costs depends on how long you keep it. This page adds it up.
 

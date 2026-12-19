@@ -90,11 +90,12 @@ export const RANKUP_MACOS_DOWNLOAD =
 // (both checked 2026-11-16). 0.12.3 is live on the App Store (checked 2026-11-25); on Google Play 0.12.3 is in
 // Google's review, so Android stays on 0.12.2 until the listing serves it. 0.12.5 (build 42) went live on the App
 // Store on 2026-12-01 (the store's own release date, 00:53 UTC; 0.12.4 was live there before it) and on Google Play
-// with the listing's "Updated on" 30 Nov 2026 (both checked 2026-12-01).
+// with the listing's "Updated on" 30 Nov 2026 (both checked 2026-12-01). 0.12.6 (build 43) is live
+// ("Ready for Distribution") on the App Store (checked in App Store Connect 2026-12-19); Android stays on 0.12.5.
 export const RANKUP_PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.stillware.rankup_chess';
 export const RANKUP_APP_STORE_URL = 'https://apps.apple.com/app/id6806675796';
-export const RANKUP_IOS_VERSION = '0.12.5';
+export const RANKUP_IOS_VERSION = '0.12.6';
 export const RANKUP_ANDROID_VERSION = '0.12.5';
 
 export type RankupPlatform = 'ios' | 'android' | 'windows' | 'mac';

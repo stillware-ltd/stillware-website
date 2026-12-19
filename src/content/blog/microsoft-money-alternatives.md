@@ -1,7 +1,7 @@
 ---
-title: "Microsoft Money Alternatives in 2026 (Prices Checked)"
+title: "Microsoft Money Alternatives in 2027 (Prices Checked)"
 date: 2026-10-07
-updated: 2026-12-07
+updated: 2026-12-19
 description: "Microsoft Money is gone. Eight alternatives compared on price, platforms and how to bring your Money data across, from free GnuCash to pay-once Zeroed."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]

@@ -1,8 +1,8 @@
 ---
-title: "Best Offline Budget App for Windows (2026, No Subscription)"
+title: "Best Offline Budget App for Windows (2027, No Subscription)"
 date: 2026-04-02
-updated: 2026-12-16
-description: "The best offline budget apps for Windows in 2026: no account, no subscription, works without internet, and your data stays on your own PC."
+updated: 2026-12-19
+description: "The best offline budget apps for Windows in 2027: no account, no subscription, works without internet, and your data stays on your own PC."
 author: "Stillware Team"
 heroImage: "/blog/images/best-offline-budget-app-for-windows/hero.webp"
 tags: ["Personal Finance", "Offline-First"]

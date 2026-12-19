@@ -1,8 +1,8 @@
 ---
-title: "YNAB Alternative With No Subscription: 2026 Comparison"
+title: "YNAB Alternative With No Subscription: 2027 Comparison"
 date: 2026-04-05
-updated: 2026-12-17
-description: "YNAB alternative with no subscription: pay-once and free budgeting apps compared, with five-year costs and prices checked on 7 October 2026."
+updated: 2026-12-19
+description: "YNAB alternative with no subscription: pay-once and free budgeting apps compared for 2027, with five-year costs and prices checked 19 December 2026."
 author: "Stillware Team"
 heroImage: "/blog/images/ynab-alternative-no-subscription-ultimate-comparison/hero.webp"
 tags: ["Personal Finance", "Offline-First", "Comparison"]
@@ -55,9 +55,9 @@ Cloud-first proponents argue this is necessary for real-time sync. Local-first a
 
 Zeroed does not connect to banks. That is deliberate, not a missing feature: bringing a bank-link service into the loop for convenience undermines the entire “zero-trust” premise and reintroduces a third party that can be breached. It is also a real cost in effort, which the mistakes section below covers.
 
-## 2026 Feature-by-Feature Comparison
+## 2027 Feature-by-Feature Comparison
 
-Let’s move past architecture and look at the day-to-day. What do you need a budgeting app to do, and how do the alternatives stack up? Prices checked 7 October 2026.
+Let’s move past architecture and look at the day-to-day. What do you need a budgeting app to do, and how do the alternatives stack up? Prices re-checked 19 December 2026.
 
 ![2026 Budgeting App Comparison: Price, Bank Import, Data](/blog/images/ynab-alternative-no-subscription-ultimate-comparison/image-03.svg)
 

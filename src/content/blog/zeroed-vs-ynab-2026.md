@@ -1,8 +1,8 @@
 ---
-title: "Zeroed vs YNAB (2026): Honest Comparison From the Team That Builds Zeroed"
-seoTitle: "Zeroed vs YNAB (2026): An Honest Comparison"
+title: "Zeroed vs YNAB (2027): Honest Comparison From the Team That Builds Zeroed"
+seoTitle: "Zeroed vs YNAB (2027): An Honest Comparison"
 date: 2026-08-29
-updated: 2026-12-16
+updated: 2026-12-19
 description: "YNAB is $109 a year and lives in the cloud. Zeroed is $19.99 once and lives on your device. An honest comparison, including when YNAB is the better pick."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]

@@ -1,7 +1,7 @@
 ---
-title: "The Best Budgeting Apps Without a Subscription (2026)"
+title: "The Best Budgeting Apps Without a Subscription (2027)"
 date: 2026-08-29
-updated: 2026-10-07
+updated: 2026-12-19
 description: "Six genuinely good budgeting apps you can use without a monthly fee — pay-once, free, and open-source options compared honestly, including their weaknesses."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]

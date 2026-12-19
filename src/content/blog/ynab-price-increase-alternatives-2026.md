@@ -1,8 +1,8 @@
 ---
-title: "7 YNAB Price Increase Alternatives in 2026 (Prices Checked)"
-seoTitle: "7 YNAB Price Increase Alternatives in 2026 (Prices Checked)"
+title: "7 YNAB Price Increase Alternatives in 2027 (Prices Checked)"
+seoTitle: "7 YNAB Price Increase Alternatives in 2027 (Prices Checked)"
 date: 2026-04-15
-updated: 2026-12-16
+updated: 2026-12-19
 description: "After the YNAB price increase ($109 a year), compare seven alternatives on prices checked 7 October 2026: subscription, free, open source, pay-once."
 author: "Stillware Editorial"
 pillar: "comparison"

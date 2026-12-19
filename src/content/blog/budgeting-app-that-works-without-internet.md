@@ -1,9 +1,9 @@
 ---
 title: "Budgeting App That Works Without Internet"
-seoTitle: "Budgeting App That Works Without Internet (2026 Guide)"
+seoTitle: "Budgeting App That Works Without Internet (2027 Guide)"
 date: 2026-04-07
-updated: 2026-09-29
-description: "Find a budgeting app that works without internet in 2026. Which apps keep your budget on your device, which only cache it, and how to test any app offline."
+updated: 2026-12-19
+description: "Find a budgeting app that works without internet in 2027. Which apps keep your budget on your device, which only cache it, and how to test any app offline."
 author: "Stillware Team"
 heroImage: "/blog/images/budgeting-app-that-works-without-internet/hero.webp"
 tags: ["Personal Finance", "Offline-First"]
