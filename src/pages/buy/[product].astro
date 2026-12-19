@@ -97,6 +97,11 @@ const unavailableText =
       <p class="checkout-status" id="checkout-status">
         {comingSoon ? unavailableText : `Opening secure payment window for ${config.name}.`}
       </p>
+      {!comingSoon && (
+        <p class="checkout-reassure">
+          One-time payment &middot; Instant key by email &middot; Works offline &middot; All v1.x updates included
+        </p>
+      )}
       {config.licenceNote && <p class="checkout-licence">{config.licenceNote}</p>}
       {config.passesLicence && !comingSoon && <p class="checkout-licence" id="checkout-no-key" hidden></p>}
       <noscript>
@@ -186,11 +191,13 @@ const unavailableText =
           const checkoutOptions = {
             items: [{ priceId: priceId, quantity: 1 }],
             settings: {
+              variant: 'one-page',
               successUrl: window.location.origin + successPath,
             },
           };
           if (discountCode) {
             checkoutOptions.discountCode = discountCode;
+            checkoutOptions.settings.showAddDiscounts = false;
           }
 
           // The upgrade page's key hash, taken out of the address by the hand-over script above
@@ -258,6 +265,12 @@ const unavailableText =
   .checkout-status {
     color: var(--color-text-light);
     line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .checkout-reassure {
+    font-size: 0.9rem;
+    color: var(--color-text-muted, #64748b);
     margin-bottom: 2rem;
   }
 

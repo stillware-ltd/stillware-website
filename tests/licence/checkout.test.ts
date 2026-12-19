@@ -631,3 +631,20 @@ test("the whole of 14 February 2027 still gets the founder default, in every tim
     assert.equal(v.options.discountCode, "FOUNDER", now);
   }
 });
+
+test("every buy page opens in one-page checkout and hides the extra discount field while a discount code is active", () => {
+  for (const slug of Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]) {
+    const before = visit(slug, `/buy/${slug}/`, new Tab(), { now: BEFORE });
+    assert.equal(before.options.settings.variant, "one-page", `${slug}: one-page variant`);
+    if (slug === "zeroed") {
+      assert.equal(before.options.settings.showAddDiscounts, false, "zeroed hides add-discount when FOUNDER applies");
+    } else {
+      assert.equal("showAddDiscounts" in before.options.settings, false, `${slug}: leaves discount entry open when no code is passed`);
+    }
+    const withCode = visit(slug, `/buy/${slug}/?discount_code=SAVE10`, new Tab(), { now: BEFORE });
+    assert.equal(withCode.options.settings.showAddDiscounts, false, `${slug}: hides add-discount when query code is passed`);
+  }
+  const after = visit("zeroed", "/buy/zeroed/", new Tab(), { now: DEADLINE });
+  assert.equal(after.options.settings.variant, "one-page");
+  assert.equal("showAddDiscounts" in after.options.settings, false, "after founder deadline, discount box is allowed again");
+});

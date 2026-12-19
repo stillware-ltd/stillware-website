@@ -43,6 +43,7 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
 {placement === 'top' ? (
   <div class:list={['store-top', `store-top--${tone}`]} data-cta-slot="store-top" data-store-top>
     <div class="store-top-line">The budget app you buy once. Offline, private, no bank login.</div>
+    <div class="store-top-offer">34-day free trial (no card) &middot; $19.99 founder price until 14 Feb 2027, then $39.99.</div>
     <div class="store-top-row">
       {STORES.map((s, i) => (
         <a
@@ -164,11 +165,19 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
   }
 
   .store-top .store-top-line {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.25rem;
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
     color: var(--st-line);
+  }
+
+  .store-top .store-top-offer {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--st-line);
+    opacity: 0.85;
   }
 
   .store-top .store-top-row {
