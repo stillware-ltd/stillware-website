@@ -16,7 +16,7 @@
 // The `licenses.product` column is plain TEXT with no CHECK constraint (lib/schema.sql), so a
 // new slug needs no database migration.
 
-export type ProductSlug = "zeroed" | "rankup" | "qtc";
+export type ProductSlug = "zeroed" | "rankup" | "qtc" | "held";
 
 export interface ProductConfig {
   /** Slug stored in the `licenses.product` column. */
@@ -81,6 +81,18 @@ export const PRODUCTS: Record<ProductSlug, ProductConfig> = {
     // read when a key is refused for being for another platform, which cannot happen while
     // `qtc` has no per-platform price (PRICE_ID_TO_PLATFORM).
     pageUrl: "https://www.stillwareltd.com/business/paved/",
+  },
+  // Held: private investment and net worth tracker (repository Projects/Held, docs/licensing.md).
+  // Registered here so requests naming `held` are scoped strictly to `held` licences (never falling
+  // back to Zeroed). No Paddle price is mapped yet until the live price ID is created at launch.
+  // Its 30-day trial is on-device (not in TRIAL_PRODUCTS) and it does not use the RankUp household
+  // record endpoint (not in HOUSEHOLD_PRODUCTS).
+  held: {
+    slug: "held",
+    name: "Held",
+    tagline: "Your true return, in a file you own.",
+    maxActivations: 5,
+    pageUrl: "https://www.stillwareltd.com/held/",
   },
 };
 
@@ -216,7 +228,7 @@ export const DEFAULT_PRODUCT_FOR_LEGACY_CLIENTS: ProductSlug = "zeroed";
  * otherwise `null`.
  */
 export function isValidProduct(slug: string | undefined): slug is ProductSlug {
-  return slug === "zeroed" || slug === "rankup" || slug === "qtc";
+  return slug === "zeroed" || slug === "rankup" || slug === "qtc" || slug === "held";
 }
 
 /**

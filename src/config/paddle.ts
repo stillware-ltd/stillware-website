@@ -15,7 +15,7 @@ export const PADDLE_CLIENT_TOKEN = "live_856dd9f9d28761a6baa63024711";
  * `netlify/functions/lib/products.ts`, since that is what ends up in the
  * `licenses.product` column.
  */
-export type ProductSlug = "zeroed" | "rankup";
+export type ProductSlug = "zeroed" | "rankup" | "held";
 
 /**
  * URL segment under `/buy/`. There is one checkout page per Paddle *price*,
@@ -26,7 +26,7 @@ export type ProductSlug = "zeroed" | "rankup";
  * whereas a `?price=` parameter an existing page ignored would quietly charge
  * the wrong amount.
  */
-export type CheckoutSlug = "zeroed" | "rankup" | "rankup-mac" | "rankup-every-device" | "rankup-upgrade";
+export type CheckoutSlug = "zeroed" | "rankup" | "rankup-mac" | "rankup-every-device" | "rankup-upgrade" | "held";
 
 export interface PaddleProductConfig {
   /** Licence product this checkout grants. Not necessarily the URL slug. */
@@ -133,6 +133,20 @@ export const PADDLE_PRODUCTS: Record<CheckoutSlug, PaddleProductConfig> = {
       "Adds Every device to the RankUp Chess key you already own, and your key stays the same. If we cannot match your key, we email you a new Every device key instead, so your payment is never lost.",
     passesLicence: true,
     successPath: "/buy/success?upgrade=1",
+  },
+  // Held — one-time licence ($59.99 regular; $44.99 founder price for 90 days from launch).
+  // Stays in "Not available yet" state until the live Paddle price ID is created and added both
+  // here and to PRICE_ID_TO_PRODUCT in netlify/functions/lib/products.ts.
+  held: {
+    slug: "held",
+    name: "Held",
+    tagline: "Your true return, in a file you own.",
+    priceId: "",
+    comingSoon: true,
+    unavailableHeading: "Not available yet",
+    unavailableText: "Held isn't available to buy yet. Nothing has been charged.",
+    licenceNote:
+      "One-time payment. Unlocks Held on up to 5 Windows, Mac or Linux computers, with all v1.x updates included.",
   },
 };
 

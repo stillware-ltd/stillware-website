@@ -122,7 +122,7 @@ test("products: qtc is a known product, and every product in PRODUCTS is one isV
     assert.match(config.pageUrl, /^https:\/\/www\.stillwareltd\.com\/([a-z0-9-]+\/)*$/, slug);
   }
   // exact matches only: nothing near a slug is one
-  for (const not of [undefined, "", "QTC", "qtc ", "quote-to-cash", "held", "nonsense", "__proto__", "toString"]) {
+  for (const not of [undefined, "", "QTC", "qtc ", "quote-to-cash", "HELD", "stowed", "nonsense", "__proto__", "toString"]) {
     assert.equal(isValidProduct(not as never), false, JSON.stringify(not));
   }
 });
@@ -412,7 +412,7 @@ test("an unknown product: still treated as Zeroed's, exactly as before, on all t
   // This is the fallback that made `qtc` unsafe while the server did not know it. It stays for
   // every name the server does not know (old Zeroed builds depend on the default), so a new
   // product must be added here BEFORE its app is allowed to activate.
-  for (const product of ["nonsense", "held", "QTC", "", 42, null]) {
+  for (const product of ["nonsense", "stowed", "QTC", "", 42, null]) {
     const zeroed = await addLicence("zeroed");
     const rankup = await addLicence("rankup");
     const act = await post(activate, { product, license_key: zeroed.licenceKey, machine_id: "m1" });

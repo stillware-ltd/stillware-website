@@ -492,10 +492,10 @@ test("from 2027-02-15T12:00:00Z the default is no longer sent: Zeroed opens with
   }
 });
 
-test("the RankUp pages get no default: no discount_code in the address, no discount code", () => {
-  const rankup = (Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]).filter((slug) => slug !== "zeroed");
-  assert.deepEqual(rankup, ["rankup", "rankup-mac", "rankup-every-device", "rankup-upgrade"]);
-  for (const slug of rankup) {
+test("the non-Zeroed pages get no default: no discount_code in the address, no discount code", () => {
+  const others = (Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]).filter((slug) => slug !== "zeroed");
+  assert.deepEqual(others, ["rankup", "rankup-mac", "rankup-every-device", "rankup-upgrade", "held"]);
+  for (const slug of others) {
     for (const now of [BEFORE, DEADLINE]) {
       const v = visit(slug, `/buy/${slug}/`, new Tab(), { now });
       assert.ok(v.options, `${slug} opened a checkout`);
