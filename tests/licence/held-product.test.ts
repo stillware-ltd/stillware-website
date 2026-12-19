@@ -81,7 +81,7 @@ test("products: held is registered with 5 activations, no server trial, and no h
     maxActivations: 5,
     pageUrl: "https://www.stillwareltd.com/held/",
   });
-  assert.equal(Object.values(PRICE_ID_TO_PRODUCT).includes("held"), false);
+  assert.equal(PRICE_ID_TO_PRODUCT["pri_01ma7xwwnat5mk1tpb0x73dsqk"], "held");
   for (const priceId of Object.keys(PRICE_ID_TO_PLATFORM)) {
     assert.notEqual(PRICE_ID_TO_PRODUCT[priceId], "held");
   }
@@ -91,11 +91,13 @@ test("products: held is registered with 5 activations, no server trial, and no h
   assert.deepEqual(HOUSEHOLD_PRODUCTS, ["rankup"]);
 });
 
-test("checkout: /buy/held/ exists and stays in 'Not available yet' until a Paddle price id is set", () => {
+test("checkout: /buy/held/ is live with its Paddle price id and 90-day founder discount", () => {
   const c = PADDLE_PRODUCTS.held;
   assert.equal(c.slug, "held");
-  assert.equal(c.priceId, "");
-  assert.equal(isComingSoon(c), true);
+  assert.equal(c.priceId, "pri_01ma7xwwnat5mk1tpb0x73dsqk");
+  assert.equal(isComingSoon(c), false);
+  assert.equal(isComingSoon({ ...c, priceId: "" }), true);
+  assert.deepEqual(c.defaultDiscount, { code: "HELDFOUNDER", until: "2027-03-20T12:00:00Z" });
   assert.match(c.unavailableHeading ?? "", /Not available yet/);
   assert.match(c.unavailableText ?? "", /Nothing has been charged/);
 });

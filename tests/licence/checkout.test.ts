@@ -438,11 +438,13 @@ test("the checkout is otherwise as it was: the token, the discount code and the 
   assert.equal(visit("rankup-every-device", "/buy/rankup-every-device/").options.settings.successUrl, "https://www.stillwareltd.com/buy/success");
 });
 
-test("the founder code and its end date are data beside Zeroed (src/config/paddle.ts), and the page takes them from there", () => {
+test("the founder codes and end dates are data beside Zeroed and Held (src/config/paddle.ts), and the page takes them from there", () => {
   assert.deepEqual(PADDLE_PRODUCTS.zeroed.defaultDiscount, { code: "FOUNDER", until: DEADLINE });
   assert.equal(Date.parse(PADDLE_PRODUCTS.zeroed.defaultDiscount!.until), Date.UTC(2027, 1, 15, 12, 0, 0), "15 February 2027, 12:00 UTC: the end of 14 February everywhere");
+  assert.deepEqual(PADDLE_PRODUCTS.held.defaultDiscount, { code: "HELDFOUNDER", until: "2027-03-20T12:00:00Z" });
+  assert.equal(Date.parse(PADDLE_PRODUCTS.held.defaultDiscount!.until), Date.UTC(2027, 2, 20, 12, 0, 0), "20 March 2027, 12:00 UTC: the end of 19 March everywhere");
   const withDefault = Object.entries(PADDLE_PRODUCTS).filter(([, c]) => c.defaultDiscount !== undefined).map(([slug]) => slug);
-  assert.deepEqual(withDefault, ["zeroed"], "no RankUp page has a default code");
+  assert.deepEqual(withDefault, ["zeroed", "held"], "no RankUp page has a default code");
   // the page hands the product's own value to its script, and holds no code or date of its own
   assert.match(PAGE, /defaultDiscount: config\.defaultDiscount \?\? null,/);
   assert.equal(/FOUNDER|2027/.test(PAGE), false);
@@ -492,9 +494,9 @@ test("from 2027-02-15T12:00:00Z the default is no longer sent: Zeroed opens with
   }
 });
 
-test("the non-Zeroed pages get no default: no discount_code in the address, no discount code", () => {
-  const others = (Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]).filter((slug) => slug !== "zeroed");
-  assert.deepEqual(others, ["rankup", "rankup-mac", "rankup-every-device", "rankup-upgrade", "held"]);
+test("the RankUp pages get no default: no discount_code in the address, no discount code", () => {
+  const others = (Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]).filter((slug) => slug !== "zeroed" && slug !== "held");
+  assert.deepEqual(others, ["rankup", "rankup-mac", "rankup-every-device", "rankup-upgrade"]);
   for (const slug of others) {
     for (const now of [BEFORE, DEADLINE]) {
       const v = visit(slug, `/buy/${slug}/`, new Tab(), { now });
@@ -504,6 +506,10 @@ test("the non-Zeroed pages get no default: no discount_code in the address, no d
       assert.equal(visit(slug, `/buy/${slug}/?discount_code=SAVE10`, new Tab(), { now }).options.discountCode, "SAVE10", slug);
     }
   }
+  // Held applies HELDFOUNDER until 2027-03-20T12:00:00Z, then stops automatically
+  assert.equal(visit("held", "/buy/held/", new Tab(), { now: "2027-03-19T23:59:59Z" }).options.discountCode, "HELDFOUNDER");
+  assert.equal(visit("held", "/buy/held/", new Tab(), { now: "2027-03-20T11:59:59Z" }).options.discountCode, "HELDFOUNDER");
+  assert.equal("discountCode" in visit("held", "/buy/held/", new Tab(), { now: "2027-03-20T12:00:00Z" }).options, false);
 });
 
 test("checkout events: opened, completed and closed, each with the page's slug and nothing of the buyer's", () => {
@@ -531,7 +537,7 @@ test("checkout events: opened, completed and closed, each with the page's slug a
     const page = visit(slug, `/buy/${slug}/`, new Tab(), { now: BEFORE });
     for (const name of ["checkout.loaded", "checkout.completed", "checkout.closed"]) page.initialised.eventCallback(paddleEvent(name));
     assert.deepEqual(page.tracked, [
-      ["checkout_opened", { product: slug, founder: slug === "zeroed" }],
+      ["checkout_opened", { product: slug, founder: slug === "zeroed" || slug === "held" }],
       ["checkout_completed", { product: slug }],
       ["checkout_closed", { product: slug }],
     ], slug);
@@ -636,8 +642,8 @@ test("every buy page opens in one-page checkout and hides the extra discount fie
   for (const slug of Object.keys(PADDLE_PRODUCTS) as CheckoutSlug[]) {
     const before = visit(slug, `/buy/${slug}/`, new Tab(), { now: BEFORE });
     assert.equal(before.options.settings.variant, "one-page", `${slug}: one-page variant`);
-    if (slug === "zeroed") {
-      assert.equal(before.options.settings.showAddDiscounts, false, "zeroed hides add-discount when FOUNDER applies");
+    if (slug === "zeroed" || slug === "held") {
+      assert.equal(before.options.settings.showAddDiscounts, false, `${slug} hides add-discount when founder code applies`);
     } else {
       assert.equal("showAddDiscounts" in before.options.settings, false, `${slug}: leaves discount entry open when no code is passed`);
     }

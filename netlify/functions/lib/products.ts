@@ -84,7 +84,8 @@ export const PRODUCTS: Record<ProductSlug, ProductConfig> = {
   },
   // Held: private investment and net worth tracker (repository Projects/Held, docs/licensing.md).
   // Registered here so requests naming `held` are scoped strictly to `held` licences (never falling
-  // back to Zeroed). No Paddle price is mapped yet until the live price ID is created at launch.
+  // back to Zeroed). Live Paddle price pri_01ma7xwwnat5mk1tpb0x73dsqk is mapped in PRICE_ID_TO_PRODUCT
+  // below (never PRICE_ID_TO_PLATFORM: one Held desktop licence unlocks up to 5 Windows, Mac or Linux devices).
   // Its 30-day trial is on-device (not in TRIAL_PRODUCTS) and it does not use the RankUp household
   // record endpoint (not in HOUSEHOLD_PRODUCTS).
   held: {
@@ -115,6 +116,8 @@ export const PRICE_ID_TO_PRODUCT: Record<string, ProductSlug> = {
   pri_01m5t1fevddc28paxqbpa4q5ks: "rankup",
   // RankUp Chess — the Every device upgrade for a key holder ($9.99) (KL.3, 25 October 2026)
   pri_01m5t1gwdqpdt1ewebtjchcpqh: "rankup",
+  // Held — Standard lifetime ($59.99 regular; $44.99 founder via HELDFOUNDER, 19 Dec 2026)
+  pri_01ma7xwwnat5mk1tpb0x73dsqk: "held",
   // Paved (`qtc`) — NO ENTRY ON PURPOSE (2026-11-13): no Paddle product or price exists yet.
   // FOUNDER: when the prices are made in Paddle, add each id here, as
   //   pri_xxxxxxxxxxxxxxxxxxxxxxxxxx: "qtc",

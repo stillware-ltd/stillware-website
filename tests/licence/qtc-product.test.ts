@@ -143,6 +143,7 @@ test("products: Zeroed and RankUp Chess are exactly as they were", () => {
     pri_01m194cc17phxmgqdqs737mw2p: "rankup",
     pri_01m5t1fevddc28paxqbpa4q5ks: "rankup",
     pri_01m5t1gwdqpdt1ewebtjchcpqh: "rankup",
+    pri_01ma7xwwnat5mk1tpb0x73dsqk: "held",
   });
 });
 

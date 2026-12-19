@@ -134,19 +134,21 @@ export const PADDLE_PRODUCTS: Record<CheckoutSlug, PaddleProductConfig> = {
     passesLicence: true,
     successPath: "/buy/success?upgrade=1",
   },
-  // Held — one-time licence ($59.99 regular; $44.99 founder price for 90 days from launch).
-  // Stays in "Not available yet" state until the live Paddle price ID is created and added both
-  // here and to PRICE_ID_TO_PRODUCT in netlify/functions/lib/products.ts.
+  // Held — one-time licence ($59.99 regular; $44.99 founder price for 90 days from launch,
+  // 19 Dec 2026 through 19 March 2027 inclusive).
+  // Paddle product: pro_01ma7xrsk81de1g243q3s5y4p2; price: pri_01ma7xwwnat5mk1tpb0x73dsqk ($59.99 USD).
+  // Paddle discount "Held Founders special" (code HELDFOUNDER, $15.00 USD off) expires 20 March 2027 23:59 UTC,
+  // strictly after `until` (12:00 UTC on 20 March 2027 = end of 19 March 2027 in every time zone).
   held: {
     slug: "held",
     name: "Held",
     tagline: "Your true return, in a file you own.",
-    priceId: "",
-    comingSoon: true,
+    priceId: "pri_01ma7xwwnat5mk1tpb0x73dsqk",
     unavailableHeading: "Not available yet",
     unavailableText: "Held isn't available to buy yet. Nothing has been charged.",
     licenceNote:
       "One-time payment. Unlocks Held on up to 5 Windows, Mac or Linux computers, with all v1.x updates included.",
+    defaultDiscount: { code: "HELDFOUNDER", until: "2027-03-20T12:00:00Z" },
   },
 };
 
