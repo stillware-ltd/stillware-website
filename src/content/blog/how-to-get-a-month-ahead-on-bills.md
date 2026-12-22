@@ -117,6 +117,8 @@ What you *can* answer is the order:
 
 A date you cannot predict is not a plan. A queue you can start this month is.
 
+Starting in January? [How to start a New Year budget](/blog/new-year-budget-january-2027/) works one January through in dollars, ending with February's rent already set aside.
+
 ## Doing it on paper, or in an app
 
 Write your dated bills down, smallest at the top. That list is the method, and it works on paper exactly as it works in software.
