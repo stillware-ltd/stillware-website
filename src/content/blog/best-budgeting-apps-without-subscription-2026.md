@@ -9,7 +9,7 @@ pillar: "comparison"
 appCluster: "zeroed"
 primaryKeyword: "budgeting app without subscription"
 relatedSlugs: ["zeroed-vs-ynab-2026", "true-cost-of-ynab", "subscription-fatigue-software-alternatives", "budgeting-app-that-works-without-internet"]
-ogImage: "/Zeroed_Desktop_Today.png"
+ogImage: "/zeroed-desktop-today-usd.png"
 heroImage: "/blog/images/best-budgeting-apps-without-subscription-2026/hero.webp"
 ---
 

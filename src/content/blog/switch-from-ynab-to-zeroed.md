@@ -9,7 +9,7 @@ pillar: "comparison"
 appCluster: "zeroed"
 primaryKeyword: "switch from ynab"
 relatedSlugs: ["zeroed-vs-ynab-2026", "best-budgeting-apps-without-subscription-2026", "true-cost-of-ynab", "envelope-budgeting-app-no-bank-sync"]
-ogImage: "/Zeroed_Desktop_Today.png"
+ogImage: "/zeroed-desktop-today-usd.png"
 heroImage: "/blog/images/switch-from-ynab-to-zeroed/hero.webp"
 ---
 

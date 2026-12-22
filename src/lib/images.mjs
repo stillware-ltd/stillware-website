@@ -58,7 +58,7 @@ export const isRaster = (p) => typeof p === 'string' && RASTER.test(p.split(/[?#
 /** Fallback cards by app cluster, for articles with no hero and no raster ogImage. */
 export const GENERAL_FALLBACK = '/StillwareLtd_logo_title.png';
 const CLUSTER_FALLBACK = {
-  zeroed: '/Zeroed_Desktop_Today.png',
+  zeroed: '/zeroed-desktop-today-usd.png',
   held: '/held-social.png',
   // The macOS home screen the /rankupchess/ page opens with (its 1040 px webp is the page's first hero slide).
   'rankup-chess': '/rankupchess-screens/mac_0121_04_home.jpg',

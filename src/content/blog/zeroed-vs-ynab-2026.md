@@ -10,7 +10,7 @@ pillar: "comparison"
 appCluster: "zeroed"
 primaryKeyword: "zeroed vs ynab"
 relatedSlugs: ["best-budgeting-apps-without-subscription-2026", "true-cost-of-ynab", "ynab-price-increase-alternatives-2026", "envelope-budgeting-app-no-bank-sync"]
-ogImage: "/Zeroed_Desktop_Today.png"
+ogImage: "/zeroed-desktop-today-usd.png"
 heroImage: "/blog/images/zeroed-vs-ynab-2026/hero.webp"
 ---
 

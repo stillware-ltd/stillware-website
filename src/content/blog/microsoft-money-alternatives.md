@@ -1,7 +1,7 @@
 ---
 title: "Microsoft Money Alternatives in 2027 (Prices Checked)"
 date: 2026-10-07
-updated: 2026-12-19
+updated: 2026-12-22
 description: "Microsoft Money is gone. Eight alternatives compared on price, platforms and how to bring your Money data across, from free GnuCash to pay-once Zeroed."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
@@ -10,7 +10,7 @@ appCluster: "zeroed"
 primaryKeyword: "microsoft money alternatives"
 wordCount: 1875
 relatedSlugs: ["best-budgeting-apps-without-subscription-2026", "best-offline-budget-app-for-windows", "ynab-alternative-no-subscription-ultimate-comparison"]
-ogImage: "/Zeroed_Desktop_Today.png"
+ogImage: "/zeroed-desktop-today-usd.png"
 heroImage: "/blog/images/microsoft-money-alternatives/hero.webp"
 ---
 
@@ -25,6 +25,8 @@ Prices were checked on 7 October 2026.
 Microsoft Money is not coming back. Microsoft announced in June 2009 that it would stop selling it, and removed Money's online services in January 2011. A free "Money Plus Sunset" edition followed in June 2010, and Microsoft's later Money in Excel template closed on 30 June 2023. If you still keep your accounts in a `.mny` file, this guide covers what to move to and how to get your history out.
 
 ## What happened to Microsoft Money?
+
+![An older man in glasses reviews printed figures at a desk, with financial charts on his computer monitor](/blog/images/microsoft-money-alternatives/hero.webp)
 
 Microsoft stopped selling Money after announcing in June 2009 that demand for a full personal finance suite had declined. Online services for existing installations, including statement downloads, online bill payment and investment quotes, were removed in January 2011, when support ended.
 

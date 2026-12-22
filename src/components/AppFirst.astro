@@ -1,0 +1,102 @@
+---
+// First-screen app block for an article whose readers want software, not reading (install strategy of 22 Dec 2026, Move 3a).
+// Two parts: `part="cta"` goes in the dark article header, `part="shot"` is the app screenshot that takes the stock
+// photo's place under it. The article text and the store row after the opening answer are unchanged.
+//
+// The button is the Windows one in the HTML (the page is about a Windows program); a small script swaps in the visitor's
+// own platform. Phone readers also get "Email myself the Windows link": a mailto: link that opens their own mail app with
+// the link filled in and the address left blank, so no email address ever reaches us.
+//
+// The two Microsoft Store links carry ?cid=…, which Partner Center reports as a custom campaign, so installs from this
+// block can be told apart. Clicks are the usual store_click event with position "article-hero".
+import { readFileSync } from 'node:fs';
+
+interface Props { part: 'cta' | 'shot'; campaign: string; compareHref?: string; image?: string; imagePhone?: string; imageAlt?: string; caption?: string }
+const { part, campaign, compareHref, image, imagePhone, imageAlt, caption } = Astro.props;
+
+// The macOS version lives in StoreLinks.astro only; read it from there so a release bump cannot leave this link behind.
+const storeLinks = part === 'cta' ? readFileSync('src/components/StoreLinks.astro', 'utf8') : '';
+const dmg = storeLinks.match(/DMG_VERSION = '([\d.]+)'/)?.[1];
+if (part === 'cta' && !dmg) throw new Error('AppFirst.astro: DMG_VERSION not found in StoreLinks.astro');
+
+const msStore = (cid: string) => `https://apps.microsoft.com/detail/9NCHJ67Q98C5?cid=${cid}`;
+const buttons = [
+  { platform: 'windows', label: 'Try Zeroed free on Windows', href: msStore(campaign) },
+  { platform: 'mac', label: 'Try Zeroed free on Mac', href: `https://github.com/stillware-ltd/zeroed-releases/releases/download/v${dmg}/Zeroed-${dmg}.dmg` },
+  { platform: 'ios', label: 'Try Zeroed free on iPhone or iPad', href: 'https://apps.apple.com/app/id6804301133' },
+  { platform: 'android', label: 'Try Zeroed free on Android', href: 'https://play.google.com/store/apps/details?id=com.stillwareltd.zeroed' },
+];
+const mailto = `mailto:?subject=${encodeURIComponent('Zeroed for Windows')}&body=${encodeURIComponent(
+  `Open this on your Windows PC to try Zeroed free for 34 days:\n\n${msStore(`${campaign}-email`)}\n\nWhat it is: https://www.stillwareltd.com/zeroed/`)}`;
+---
+
+{part === 'cta' ? (
+  <div class="app-first" data-cta-slot="article-hero" data-app-first>
+    <p class="app-first-line"><strong>Zeroed</strong> is our own budget app. It works offline on your own device, with no bank login.</p>
+    <div class="app-first-row">
+      {buttons.map((b, i) => (
+        <a class="app-first-btn" data-platform={b.platform} href={b.href} hidden={i > 0}
+          target={b.platform === 'mac' ? undefined : '_blank'} rel={b.platform === 'mac' ? undefined : 'noopener'}>{b.label}</a>
+      ))}
+      <a class="app-first-mail" href={mailto} hidden>Email myself the Windows link</a>
+    </div>
+    <p class="app-first-offer">34-day free trial, no card. $19.99 once before 14 February 2027, then $39.99.</p>
+    {compareHref && <p class="app-first-more"><a href={compareHref}>Or compare all eight alternatives</a></p>}
+  </div>
+  <script is:inline>
+    (function () {
+      var box = document.querySelector('[data-app-first]');
+      if (!box) return;
+      var nav = window.navigator || {};
+      var ua = nav.userAgent || '';
+      var plat = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '';
+      var key = /Android/i.test(ua) ? 'android'
+        : (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && (nav.maxTouchPoints || 0) > 1)) ? 'ios'
+        : (/Win/i.test(plat) || /Windows NT/i.test(ua)) ? 'windows'
+        : (/Mac/i.test(plat) || /Macintosh/i.test(ua)) ? 'mac' : 'windows';
+      var btns = box.querySelectorAll('[data-platform]');
+      for (var i = 0; i < btns.length; i++) btns[i].hidden = btns[i].getAttribute('data-platform') !== key;
+      var mail = box.querySelector('.app-first-mail');
+      mail.hidden = !(key === 'ios' || key === 'android');
+      mail.addEventListener('click', function () {
+        if (typeof window.stillTrack === 'function') window.stillTrack('email_windows_link', { page: location.pathname });
+      });
+    })();
+  </script>
+) : (
+  <figure class="app-first-shot">
+    <picture>
+    {imagePhone && <source media="(max-width: 768px)" srcset={imagePhone} width="900" height="900" />}
+    <img src={image} srcset={`${image!.replace(/\.webp$/, '-800.webp')} 800w, ${image} 1600w`} sizes="(min-width: 900px) 836px, 100vw"
+      alt={imageAlt} width="1600" height="900" fetchpriority="high" loading="eager" decoding="async" />
+    </picture>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+
+<style>
+  .app-first { max-width: 620px; margin: 1.25rem auto 1.5rem; }
+  .app-first-line { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+  .app-first-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .app-first-btn, .app-first-mail {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.75rem 1.75rem;
+    border-radius: 999px; font-size: 1.1rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 0.2s ease;
+  }
+  .app-first-btn { background: #2563eb; color: #ffffff; }
+  .app-first-btn:hover { background: #1d4ed8; }
+  .app-first-mail { min-height: 3rem; padding: 0.6rem 1.4rem; font-size: 1rem; color: #f1f5f9; border: 1px solid rgba(255, 255, 255, 0.5); }
+  .app-first-mail:hover { background: rgba(255, 255, 255, 0.08); }
+  .app-first-btn[hidden], .app-first-mail[hidden] { display: none; }
+  .app-first-offer { margin: 0.9rem 0 0; font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+  .app-first-more { margin: 0.4rem 0 0; font-size: 0.95rem; }
+  .app-first-more a { display: inline-block; padding: 0.4rem 0.5rem; color: rgba(255, 255, 255, 0.9); text-decoration: underline; text-underline-offset: 3px; }
+  .app-first a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .app-first-shot { max-width: 900px; margin: -4rem auto 2rem; padding: 0 2rem; position: relative; z-index: 10; }
+  .app-first-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #cbd5e1; box-shadow: var(--shadow-xl); }
+  .app-first-shot figcaption { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; color: #64748b; }
+  @media (max-width: 768px) {
+    .app-first-btn, .app-first-mail { width: 100%; }
+    .app-first-shot { padding: 0 1rem; }
+    .app-first-shot img { border-radius: 8px; }
+  }
+</style>
