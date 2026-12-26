@@ -88,6 +88,7 @@ const STORE_TOP_SLUGS = new Set([
   'microsoft-money-alternatives',
   'quicken-alternatives-no-subscription',
   'everydollar-alternatives-no-subscription',
+  'monarch-money-alternatives-one-time-payment',
   'best-offline-budget-app-for-windows',
   'budgeting-app-that-works-without-internet',
   'privacy-first-budgeting-apps-compared-2026',
@@ -121,6 +122,15 @@ const APP_FIRST: Record<string, { campaign: string; compareHref: string; compare
   'everydollar-alternatives-no-subscription': {
     campaign: 'web-everydollar',
     compareHref: '#six-everydollar-alternatives-with-no-mandatory-subscription',
+    compareLabel: 'Or compare all six alternatives',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'monarch-money-alternatives-one-time-payment': {
+    campaign: 'web-monarch',
+    compareHref: '#six-monarch-money-alternatives-with-no-subscription',
     compareLabel: 'Or compare all six alternatives',
     image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
     imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
@@ -296,9 +306,10 @@ const faqSchema = faqItems.length >= 2 ? {
             <div class="article-early-cta held-early-cta" data-cta-slot="article-early" hidden>
                 <p><strong>Held</strong> tracks your true XIRR, TWR, FIRE projection, rebalancing and passive income offline — no bank logins, no subscription.</p>
                 <div class="early-cta-links">
-                    <a href="https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe">Download for Windows (free 30-day trial)</a>
+                    <a href="https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe">Windows (30-day free trial)</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.stillwareltd.held" target="_blank" rel="noopener">Google Play</a>
                     <a href="/buy/held/">Founder licence ($44.99 once)</a>
-                    <a href="/held/" class="early-cta-plain">See everything Held does</a>
+                    <a href="/held/" class="early-cta-plain">What Held is</a>
                 </div>
             </div>
         )}
@@ -349,7 +360,8 @@ const faqSchema = faqItems.length >= 2 ? {
                     <div class="product-cta-actions">
                         <div class="held-cta-btn-row">
                             <a href="https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe" class="btn-primary held-btn">Download for Windows (v1.0.0)</a>
-                            <a href="/buy/held/" class="btn-primary held-btn-outline">Buy Founder Licence — $44.99</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.stillwareltd.held" target="_blank" rel="noopener" class="btn-primary held-btn-outline">Get it on Google Play</a>
+                            <a href="/buy/held/" class="btn-primary held-btn-outline">Founder Licence — $44.99</a>
                         </div>
                         <span class="product-cta-price">Founder price: $44.99 once until 19 Mar 2027 (then $59.99) · <a href="/held/" style="color: #E2C57E; text-decoration: underline;">Explore Held</a></span>
                     </div>
@@ -430,7 +442,7 @@ const faqSchema = faqItems.length >= 2 ? {
         <section class="newsletter-signup">
             <div class="newsletter-inner">
                 {appCluster === 'held' ? (
-                    <NewsletterSignup placement={`post-${post.slug}`} heading="Tracking net worth without bank logins?" promise="One email when Held lands on Google Play, macOS, and iOS — plus one reminder before the $44.99 founder price ends on 19 March 2027." tone="dark" align="center" />
+                    <NewsletterSignup placement={`post-${post.slug}`} heading="Tracking net worth without bank logins?" promise="One email when Held lands on macOS, iOS, and the Microsoft Store — plus one reminder before the $44.99 founder price ends on 19 March 2027." tone="dark" align="center" />
                 ) : appCluster === 'zeroed' ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Budgeting without a subscription?" promise="One email when Zeroed ships something, a free budgeting printable or calculator, and one reminder before the founder price ends on 14 February 2027." tone="dark" align="center" />
                 ) : (isChess || isChessPromo) ? (

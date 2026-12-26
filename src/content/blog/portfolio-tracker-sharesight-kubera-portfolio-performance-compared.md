@@ -2,7 +2,7 @@
 title: "Portfolio Trackers Compared: Sharesight, Kubera and Portfolio Performance (2026)"
 seoTitle: "Sharesight vs Kubera vs Portfolio Performance (2026)"
 date: 2026-09-29
-updated: 2026-12-19
+updated: 2026-12-26
 description: "What Sharesight, Kubera and Portfolio Performance cost in 2026, how each tracks your returns, and who each suits. Updated December 2026."
 author: "Stillware Team"
 pillar: "comparison"
@@ -15,7 +15,7 @@ heroImage: "/blog/images/portfolio-tracker-sharesight-kubera-portfolio-performan
 
 If you hold funds, ETFs or shares across several accounts, the number you actually want is your return across all of them. Each provider shows its own figure, worked out its own way, and adding them up gives the wrong answer because the money went in at different times. Three tools come up most often for fixing that: Sharesight, Kubera and Portfolio Performance. They are built for different people and priced very differently. This page compares them using each company's own pricing pages on 29 September 2026.
 
-**Disclosure:** we make [Held](/held/), a pay-once, offline net worth and portfolio tracker (v1.0.0 is now available on Windows, with Google Play in review and macOS/iOS next). Below we compare Sharesight, Kubera and Portfolio Performance plainly and say where each is the stronger fit. For a full pay-once breakdown, see our [Kubera alternatives with no subscription guide](/blog/kubera-alternatives-no-subscription/).
+**Disclosure:** we make [Held](/held/), a pay-once, offline net worth and portfolio tracker (v1.0.0 is now live on Windows and [Google Play](https://play.google.com/store/apps/details?id=com.stillwareltd.held), with Microsoft Store, macOS and iOS next). Below we compare Sharesight, Kubera and Portfolio Performance plainly and say where each is the stronger fit. For a full pay-once breakdown, see our [Kubera alternatives with no subscription guide](/blog/kubera-alternatives-no-subscription/).
 
 ## The three at a glance
 
@@ -60,7 +60,7 @@ A useful tracker shows both, across every account, and lets you see the transact
 - **You need tax reporting and want a hosted tool:** Sharesight.
 - **You want your whole net worth, including crypto and property, and are happy to connect accounts:** Kubera.
 - **You want it free and don't mind a learning curve:** Portfolio Performance.
-- **You want to pay once, keep your data on your own device and never hand over a login:** [Held](/held/) is now out on Windows (30-day free trial, $44.99 founder price until 19 March 2027, then $59.99 once — no subscription). Google Play is in review, with macOS and iOS following next.
+- **You want to pay once, keep your data on your own device and never hand over a login:** [Held](/held/) is now live on Windows and [Google Play](https://play.google.com/store/apps/details?id=com.stillwareltd.held) (30-day free trial, $44.99 founder price until 19 March 2027, then $59.99 once — no subscription), with Microsoft Store, macOS and iOS following next.
 
 ## Frequently asked questions
 

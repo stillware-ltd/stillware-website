@@ -2,7 +2,7 @@
 title: "Kubera Alternatives With No Subscription (2027 Guide)"
 seoTitle: "Kubera Alternatives Without a Subscription (2027)"
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 description: "Six Kubera alternatives without a $250/year fee in 2027: Held, Portfolio Performance, Ghostfolio, GnuCash, Sharesight and spreadsheets compared."
 author: "Stillware Team"
 tags: ["Investing", "Portfolio Tracking", "Anti-SaaS", "Comparison"]
@@ -74,7 +74,7 @@ We built [Held](/held/) specifically for long-term investors who love the calm c
 - **Your Year in Held + Veiled Share Card:** Generate a full annual review of your wealth attribution and milestones, and export a privacy-safe **"% only" PNG share card** with every currency amount stripped so you can share progress without exposing your net worth.
 - **Fast start & Kubera migration:** Includes built-in CSV presets for **15+ brokers and trackers** — Vanguard UK & US, Hargreaves Lansdown, Interactive Brokers (IBKR), AJ Bell, interactive investor, DEGIRO, Trading 212, Freetrade, InvestEngine, Fidelity, Schwab, plus migrations from **Kubera**, **Sharesight** and **Portfolio Performance**. Or paste your holdings table straight from clipboard in under 90 seconds.
 - **Privacy-first price updates:** Price lookups are off by default. When enabled, Held sends **only ticker symbols** — never your quantities or balances. Pool free cardless API keys from Alpha Vantage and EODHD for up to 45 daily equity quotes, or paste prices from clipboard with zero API keys.
-- **Price & availability:** **$44.99 once** during the 90-day founder window (until 19 March 2027), then **$59.99 once** — with a **30-day fully unlocked free trial** and no credit card required. If you choose not to buy, Held drops to read-only mode so you can always view and export your data. Windows v1.0.0 is live today; Google Play is in review, with macOS and iOS following next.
+- **Price & availability:** **$44.99 once** during the 90-day founder window (until 19 March 2027), then **$59.99 once** — with a **30-day fully unlocked free trial** and no credit card required. If you choose not to buy, Held drops to read-only mode so you can always view and export your data. Windows v1.0.0 and [Android (Google Play)](https://play.google.com/store/apps/details?id=com.stillwareltd.held) are live today, with Microsoft Store, macOS and iOS following next.
 - **Not for you if:** you require automatic Plaid/Yodlee bank syncing, automated on-chain DeFi wallet tracking, or Kubera's Dead Man's Switch beneficiary feature.
 
 ### 2. Portfolio Performance — free, open source, institutional depth

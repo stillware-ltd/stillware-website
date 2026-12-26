@@ -11,7 +11,7 @@ const checkoutLive = !isComingSoon(heldCheckout);
 const HELD_VERSION = '1.0.0';
 const HELD_WINDOWS_URL = 'https://github.com/stillware-ltd/held-releases/releases/download/v1.0.0/Held-Setup-1.0.0.exe';
 const HELD_MACOS_URL = '';
-const HELD_PLAY_URL = '';
+const HELD_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.stillwareltd.held';
 const HELD_APP_STORE_URL = '';
 
 const keyFacts = [
@@ -176,7 +176,7 @@ const faqSchema = {
             {HELD_WINDOWS_URL && <a href={HELD_WINDOWS_URL} class="btn-primary">Download for Windows (.exe)</a>}
             <a href="/buy/held/" class={HELD_WINDOWS_URL ? 'btn-secondary' : 'btn-primary'}>Buy Held ($44.99 Founder Price)</a>
             {HELD_MACOS_URL && <a href={HELD_MACOS_URL} class="btn-secondary">Download for macOS (.dmg)</a>}
-            {HELD_PLAY_URL && <a href={HELD_PLAY_URL} class="btn-secondary" rel="noopener">Google Play</a>}
+            {HELD_PLAY_URL && <a href={HELD_PLAY_URL} class="btn-secondary" target="_blank" rel="noopener">Get it on Google Play</a>}
             {HELD_APP_STORE_URL && <a href={HELD_APP_STORE_URL} class="btn-secondary" rel="noopener">App Store</a>}
           </div>
           <p class="fine">30-day full-feature free trial included. Founder launch price: $44.99 one-time through 19 March 2027 (regular $59.99) — covers up to 5 Windows, Mac or Linux computers.</p>
