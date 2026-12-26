@@ -1,7 +1,7 @@
 ---
 title: "ChessKid Alternatives With No Subscription (2027 Guide)"
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 description: "Six ChessKid alternatives without a yearly fee in 2027: Lichess Kid Mode, RankUp Chess, Chesslings, printed workbooks and more — safety & 5-year cost."
 author: "Stillware Team"
 tags: ["Kids & Tech", "Education", "Comparison", "Offline-First"]
@@ -10,6 +10,7 @@ appCluster: "rankup-chess"
 primaryKeyword: "chesskid alternatives no subscription"
 wordCount: 1550
 relatedSlugs: ["best-offline-chess-app-for-kids", "best-offline-chess-puzzles-for-kids", "best-creative-apps-kids-screen-time-alternatives"]
+heroImage: "/blog/images/chesskid-alternatives-no-subscription/hero.webp"
 ---
 
 **The short answer:** ChessKid's free tier allows unlimited games against kids and bots, but caps daily puzzles and locks most lessons behind **ChessKid Gold** (around **$14/month** or **$59/year per child**, roughly **$295 over five years** for one child). If you want a kid-safe chess option with **no subscription**, the strongest choices are:

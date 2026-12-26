@@ -87,6 +87,7 @@ const isZeroed = !isHeld && (appCluster === 'zeroed' || post.data.tags?.some((t:
 const STORE_TOP_SLUGS = new Set([
   'microsoft-money-alternatives',
   'quicken-alternatives-no-subscription',
+  'everydollar-alternatives-no-subscription',
   'best-offline-budget-app-for-windows',
   'budgeting-app-that-works-without-internet',
   'privacy-first-budgeting-apps-compared-2026',
@@ -112,6 +113,15 @@ const APP_FIRST: Record<string, { campaign: string; compareHref: string; compare
     campaign: 'web-quicken',
     compareHref: '#seven-quicken-alternatives-with-no-mandatory-subscription',
     compareLabel: 'Or compare all seven alternatives',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'everydollar-alternatives-no-subscription': {
+    campaign: 'web-everydollar',
+    compareHref: '#six-everydollar-alternatives-with-no-mandatory-subscription',
+    compareLabel: 'Or compare all six alternatives',
     image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
     imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
     imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
