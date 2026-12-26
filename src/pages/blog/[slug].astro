@@ -99,10 +99,19 @@ const storeTop = STORE_TOP_SLUGS.has(post.slug);
 // Pages that open with the app itself: a button for the visitor's platform in the header and an app screenshot instead of
 // the stock photo (install strategy of 22 Dec 2026, Move 3a). One page for now; add the next ones only if this one works.
 // The hero photo stays the page's share and schema picture, so it must also appear in the article body.
-const APP_FIRST: Record<string, { campaign: string; compareHref: string; image: string; imagePhone: string; imageAlt: string; caption: string }> = {
+const APP_FIRST: Record<string, { campaign: string; compareHref: string; compareLabel?: string; image: string; imagePhone: string; imageAlt: string; caption: string }> = {
   'microsoft-money-alternatives': {
     campaign: 'web-ms-money',
     compareHref: '#microsoft-money-alternatives-at-a-glance',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'quicken-alternatives-no-subscription': {
+    campaign: 'web-quicken',
+    compareHref: '#seven-quicken-alternatives-with-no-mandatory-subscription',
+    compareLabel: 'Or compare all seven alternatives',
     image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
     imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
     imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
@@ -215,7 +224,7 @@ const faqSchema = faqItems.length >= 2 ? {
                 </div>
                 <h1>{post.data.title}</h1>
                 <p class="post-author">By {post.data.author}{post.data.author !== "Tejaswi Dhulipala" && (<> · Published by <a href="/about/">Tejaswi Dhulipala</a>, founder</>)}</p>
-                {appFirst && <AppFirst part="cta" campaign={appFirst.campaign} compareHref={appFirst.compareHref} />}
+                {appFirst && <AppFirst part="cta" campaign={appFirst.campaign} compareHref={appFirst.compareHref} compareLabel={appFirst.compareLabel} />}
                 {post.data.tags && post.data.tags.length > 0 && (
                     <div class="post-hero-tags">
                         {post.data.tags.map((tag: string) => (

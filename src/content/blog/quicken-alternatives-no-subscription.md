@@ -1,7 +1,7 @@
 ---
 title: "Quicken Alternatives With No Subscription (2027 Guide)"
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 description: "Seven Quicken Classic alternatives with no yearly fee in 2027: Moneydance, GnuCash, Moneyspire, Buckets, Actual Budget, HomeBank and Zeroed compared."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]

@@ -11,8 +11,8 @@
 // block can be told apart. Clicks are the usual store_click event with position "article-hero".
 import { readFileSync } from 'node:fs';
 
-interface Props { part: 'cta' | 'shot'; campaign: string; compareHref?: string; image?: string; imagePhone?: string; imageAlt?: string; caption?: string }
-const { part, campaign, compareHref, image, imagePhone, imageAlt, caption } = Astro.props;
+interface Props { part: 'cta' | 'shot'; campaign: string; compareHref?: string; compareLabel?: string; image?: string; imagePhone?: string; imageAlt?: string; caption?: string }
+const { part, campaign, compareHref, compareLabel = 'Or compare all eight alternatives', image, imagePhone, imageAlt, caption } = Astro.props;
 
 // The macOS version lives in StoreLinks.astro only; read it from there so a release bump cannot leave this link behind.
 const storeLinks = part === 'cta' ? readFileSync('src/components/StoreLinks.astro', 'utf8') : '';
@@ -41,7 +41,7 @@ const mailto = `mailto:?subject=${encodeURIComponent('Zeroed for Windows')}&body
       <a class="app-first-mail" href={mailto} hidden>Email myself the Windows link</a>
     </div>
     <p class="app-first-offer">34-day free trial, no card. $19.99 once before 14 February 2027, then $39.99.</p>
-    {compareHref && <p class="app-first-more"><a href={compareHref}>Or compare all eight alternatives</a></p>}
+    {compareHref && <p class="app-first-more"><a href={compareHref}>{compareLabel}</a></p>}
   </div>
   <script is:inline>
     (function () {
