@@ -56,10 +56,18 @@ const RANKUP_CURRENT_ON = listOf(
 // its own sentence instead of "with 0.12.0 on its way". The sentence doesn't say the fix is for that
 // platform only, because 0.12.1's fixes are for every platform.
 const minorOf = (v: string) => v.split('.').slice(0, 2).join('.');
-const RANKUP_CATCHING_UP = listOf(
-  RANKUP_PLATFORMS.filter((p) => p.version && minorOf(p.version) !== minorOf(RANKUP_VERSION)).map(
-    (p) => `${listOf(p.names)} ${p.names.length > 1 ? 'are' : 'is'} on v${p.version}`,
-  ),
+const minorRank = (v: string) => {
+  const [major, minor] = v.split('.').map(Number);
+  return major * 1000 + minor;
+};
+const platformsOn = (platforms: typeof RANKUP_PLATFORMS) =>
+  listOf(platforms.map((p) => `${listOf(p.names)} ${p.names.length > 1 ? 'are' : 'is'} on v${p.version}`));
+const RANKUP_CATCHING_UP = platformsOn(
+  RANKUP_PLATFORMS.filter((p) => p.version && minorRank(p.version) < minorRank(RANKUP_VERSION)),
+);
+// A platform on a later release altogether (macOS on 0.13.0 while the others are on 0.12.x, 27 Dec 2026).
+const RANKUP_AHEAD = platformsOn(
+  RANKUP_PLATFORMS.filter((p) => p.version && minorRank(p.version) > minorRank(RANKUP_VERSION)),
 );
 // Platforms on the same later patch share one sentence (Windows and macOS on 0.12.2 while the phones were on 0.12.1,
 // 14 Nov 2026). With every platform on RANKUP_VERSION (0.12.2, 16 Nov 2026) the line is just "on Windows, macOS, ...".
@@ -80,7 +88,7 @@ const RANKUP_PATCHED = RANKUP_PATCHED_VERSIONS.length
         const names = RANKUP_PATCHED_PLATFORMS.filter((p) => p.version === v).flatMap((p) => p.names);
         return `${listOf(names)} ${names.length > 1 ? 'are' : 'is'} on v${v}`;
       }),
-    )}, with the newest fixes`
+    )}${RANKUP_AHEAD ? '' : ', with the newest fixes'}`
   : '';
 
 // The sing-along's video id and the classroom kit live in src/data/singalong.ts (shared with the kit page).
@@ -423,7 +431,7 @@ const faqSchema = {
                 </ul>
                 <RankupDownloads place="pricing" align="center" />
                 <p class="pricing-note">Free to play forever on every platform. No credit card, no trial clock, no account required.</p>
-                <p class="pricing-note">Current release <strong>v{RANKUP_VERSION}</strong>{RANKUP_CURRENT_ON && ` on ${RANKUP_CURRENT_ON}`}.{RANKUP_CATCHING_UP && ` ${RANKUP_CATCHING_UP}, with ${RANKUP_VERSION} on its way.`}{RANKUP_PATCHED && ` ${RANKUP_PATCHED}.`}</p>
+                <p class="pricing-note">Current release <strong>v{RANKUP_VERSION}</strong>{RANKUP_CURRENT_ON && ` on ${RANKUP_CURRENT_ON}`}.{RANKUP_CATCHING_UP && ` ${RANKUP_CATCHING_UP}, with ${RANKUP_VERSION} on its way.`}{RANKUP_PATCHED && ` ${RANKUP_PATCHED}.`}{RANKUP_AHEAD && ` ${RANKUP_AHEAD}, the newest release.`}</p>
                 {RANKUP_WINDOWS_DOWNLOAD && (
                     <p class="pricing-note">On Windows, the Microsoft Store version is signed by Microsoft and updates itself. The installer (.exe, v{RANKUP_WINDOWS_VERSION}) is for PCs where the Store is switched off. It isn't code-signed yet, so Windows may show a SmartScreen warning the first time: choose More info, then Run anyway.</p>
                 )}

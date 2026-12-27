@@ -78,8 +78,10 @@ export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
 // deploy, the first platform on 0.12.6.
 // 0.12.7 (build 44: faster first-time setup without blocking grown-up dialogs, calm "For grown-ups" card on Home,
 // and tuned review prompts) on 2026-12-19, published (GitHub release v0.12.7-macos) before this deploy.
-// The release v0.12.7-macos must carry RankUpChess-0.12.7-macOS.dmg (the URL below).
-export const RANKUP_MACOS_VERSION = '0.12.7';
+// 0.13.0 (build 45: letters and dares from the bots, Treehouse World, Lose to Win, Trick Rook, the Piece Pal and My
+// Board Studio) on 2026-12-27, published (GitHub release v0.13.0-macos) before this deploy, the first platform on 0.13.0.
+// The release v0.13.0-macos must carry RankUpChess-0.13.0-macOS.dmg (the URL below).
+export const RANKUP_MACOS_VERSION = '0.13.0';
 export const RANKUP_MACOS_DOWNLOAD =
   `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_MACOS_VERSION}-macos/RankUpChess-${RANKUP_MACOS_VERSION}-macOS.dmg`;
 
