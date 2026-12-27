@@ -2,7 +2,7 @@
 title: "Kubera Alternatives With No Subscription (2027 Guide)"
 seoTitle: "Kubera Alternatives Without a Subscription (2027)"
 date: 2026-12-19
-updated: 2026-12-26
+updated: 2026-12-27
 description: "Six Kubera alternatives without a $250/year fee in 2027: Held, Portfolio Performance, Ghostfolio, GnuCash, Sharesight and spreadsheets compared."
 author: "Stillware Team"
 tags: ["Investing", "Portfolio Tracking", "Anti-SaaS", "Comparison"]
@@ -10,7 +10,7 @@ pillar: "comparison"
 appCluster: "held"
 primaryKeyword: "kubera alternatives no subscription"
 wordCount: 1850
-relatedSlugs: ["portfolio-tracker-sharesight-kubera-portfolio-performance-compared", "why-we-dont-do-subscriptions", "quicken-alternatives-no-subscription"]
+relatedSlugs: ["sharesight-alternatives-no-subscription", "empower-personal-capital-alternatives-private-offline", "best-offline-net-worth-and-portfolio-tracker-no-bank-login"]
 heroImage: "/blog/images/kubera-alternatives-no-subscription/hero.webp"
 ogImage: "/held-social.png"
 ---
