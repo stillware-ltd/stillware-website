@@ -17,10 +17,11 @@ export const RANKUP_VERSION = '0.12.6';
 // Microsoft, so there is no SmartScreen warning, and it updates itself; buying still goes through the same Paddle
 // checkout and licence key as the installer. Product ID 9NNC1515C24X (free, Education), submitted on 2026-11-24 and
 // live when checked on 2026-11-25 (1.12.3.0). Submission 3 (package 1.12.7.0, app version 0.12.7) went live in the
-// Microsoft Store on 2026-12-19 (checked in Partner Center 2026-12-19).
+// Microsoft Store on 2026-12-19 (checked in Partner Center 2026-12-19). Submission 4 (package 1.13.0.0, app version
+// 0.13.0, build 47) was published on 2026-12-28, and the Store's catalogue serves it (checked 2026-12-28).
 export const RANKUP_MS_STORE_ID = '9NNC1515C24X';
 export const RANKUP_MS_STORE_URL = `https://apps.microsoft.com/detail/${RANKUP_MS_STORE_ID}`;
-export const RANKUP_MS_STORE_VERSION = '0.12.7';
+export const RANKUP_MS_STORE_VERSION = '0.13.0';
 
 // Download URLs derive from their own per-platform constants, which track the
 // release asset that actually exists rather than the product version.
@@ -48,9 +49,12 @@ export const RANKUP_MS_STORE_VERSION = '0.12.7';
 // 0.12.7 (build 44: faster first-game start without blocking grown-up dialogs, daily practice reminder offer on Home,
 // and tuned review prompts) on 2026-12-19, published (GitHub release v0.12.7, RankUpChess-Setup-0.12.7.exe) before
 // this deploy; the Microsoft Store submission 1.12.7.0 is in certification, so the Store stays on 0.12.3 until live.
+// 0.13.0 (build 47: the Mac's 0.13.0 below, plus two fixes: the installer now carries Microsoft's Visual C++ files, and
+// the app no longer crashes on closing) on 2026-12-28, published (GitHub release v0.13.0, RankUpChess-Setup-0.13.0.exe)
+// before this deploy, the same day as the Microsoft Store.
 // Set this to null to drop the .exe fallback line (and its SmartScreen note) if no installer is live; the Windows
 // button (the Store) stays, so the QR check still passes.
-export const RANKUP_WINDOWS_VERSION: string | null = '0.12.7';
+export const RANKUP_WINDOWS_VERSION: string | null = '0.13.0';
 export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
   ? `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_WINDOWS_VERSION}/RankUpChess-Setup-${RANKUP_WINDOWS_VERSION}.exe`
   : null;
