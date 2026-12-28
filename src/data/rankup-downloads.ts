@@ -84,8 +84,10 @@ export const RANKUP_WINDOWS_DOWNLOAD = RANKUP_WINDOWS_VERSION
 // and tuned review prompts) on 2026-12-19, published (GitHub release v0.12.7-macos) before this deploy.
 // 0.13.0 (build 45: letters and dares from the bots, Treehouse World, Lose to Win, Trick Rook, the Piece Pal and My
 // Board Studio) on 2026-12-27, published (GitHub release v0.13.0-macos) before this deploy, the first platform on 0.13.0.
-// The release v0.13.0-macos must carry RankUpChess-0.13.0-macOS.dmg (the URL below).
-export const RANKUP_MACOS_VERSION = '0.13.0';
+// 0.13.1 (build 48: the app no longer quits unexpectedly on closing, the fix Windows has in its 0.13.0) on 2026-12-28,
+// published (GitHub release v0.13.1-macos) before this deploy. Mac only.
+// The release v0.13.1-macos must carry RankUpChess-0.13.1-macOS.dmg (the URL below).
+export const RANKUP_MACOS_VERSION = '0.13.1';
 export const RANKUP_MACOS_DOWNLOAD =
   `https://github.com/stillware-ltd/rankup-chess-releases/releases/download/v${RANKUP_MACOS_VERSION}-macos/RankUpChess-${RANKUP_MACOS_VERSION}-macOS.dmg`;
 
