@@ -13,7 +13,8 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 // The macOS 1.7.12 DMG (notarised, universal) was published on zeroed-releases on 2026-11-30, the 1.7.13 DMG
 // on 2026-12-01, the 1.7.14 DMG on 2026-12-02 (20:39 UTC), the 1.7.15 DMG on 2026-12-03, the 1.7.16 DMG on
 // 2026-12-06 (19:31 UTC), the 1.7.20 DMG on 2026-12-14 (04:09 UTC, 58,403,244 bytes), the 1.7.21 DMG on
-// 2026-12-17 (07:44 UTC, 58,536,671 bytes) and the 1.7.22 DMG on 2026-12-26 (20:34 UTC, 58,901,774 bytes).
+// 2026-12-17 (07:44 UTC, 58,536,671 bytes), the 1.7.22 DMG on 2026-12-26 (20:34 UTC, 58,901,774 bytes) and
+// the 1.7.23 DMG on 2026-12-28 (13:37 UTC, 58,848,880 bytes).
 // Store labels as read on 2026-12-26: the App Store serves 1.7.22 since 2026-12-26 16:53 UTC and Google Play
 // build 57 (production, 100%) since 2026-12-26; the Microsoft
 // Store 1.7.22.0 (Submission 41, published 2026-12-26).
@@ -21,7 +22,7 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 // Android is Google Play only: the sideload APK card was removed on 2026-09-22
 // (Android developer verification registers Play's signing key, not the local one).
 // Bump each line as its asset is published.
-const DMG_VERSION = '1.7.22';
+const DMG_VERSION = '1.7.23';
 const MS_STORE_VERSION = '1.7.22';
 const PLAY_VERSION = '1.7.22';
 const IOS_VERSION = '1.7.22';
@@ -363,7 +364,7 @@ const faqSchema = {
                     </div>
                     <h3>macOS</h3>
                     <p>Notarized <code>.dmg</code> — open and drag Zeroed into Applications. Apple Silicon &amp; Intel, macOS 12 or later.</p>
-                    <span class="download-meta">58 MB &middot; v{DMG_VERSION}</span>
+                    <span class="download-meta">59 MB &middot; v{DMG_VERSION}</span>
                 </a>
                 <a href={APP_STORE_URL} target="_blank" rel="noopener" class="direct-download-card">
                     <div class="download-icon">
