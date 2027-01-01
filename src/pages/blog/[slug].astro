@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
+import RankupDownloads from '../../components/RankupDownloads.astro';
 import AppFirst from '../../components/AppFirst.astro';
 import AfterOpeningAnswer from '../../components/AfterOpeningAnswer.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
@@ -92,14 +93,21 @@ const STORE_TOP_SLUGS = new Set([
   'best-offline-budget-app-for-windows',
   'budgeting-app-that-works-without-internet',
   'privacy-first-budgeting-apps-compared-2026',
+  'best-budgeting-apps-without-subscription-2026',
+  'ynab-price-increase-alternatives-2026',
   'envelope-budgeting-app-no-bank-sync',
   'true-cost-of-ynab',
   'ynab-alternative-no-subscription-ultimate-comparison',
   'zero-based-budgeting-explained-simply',
 ]);
 const storeTop = STORE_TOP_SLUGS.has(post.slug);
+const CHESS_TOP_SLUGS = new Set([
+  'best-offline-chess-app-for-kids',
+  'chesskid-alternatives-no-subscription',
+]);
+const chessTop = CHESS_TOP_SLUGS.has(post.slug);
 // Pages that open with the app itself: a button for the visitor's platform in the header and an app screenshot instead of
-// the stock photo (install strategy of 22 Dec 2026, Move 3a). One page for now; add the next ones only if this one works.
+// the stock photo (install strategy of 22 Dec 2026, Move 3a).
 // The hero photo stays the page's share and schema picture, so it must also appear in the article body.
 const APP_FIRST: Record<string, { campaign: string; compareHref: string; compareLabel?: string; image: string; imagePhone: string; imageAlt: string; caption: string }> = {
   'microsoft-money-alternatives': {
@@ -132,6 +140,42 @@ const APP_FIRST: Record<string, { campaign: string; compareHref: string; compare
     campaign: 'web-monarch',
     compareHref: '#six-monarch-money-alternatives-with-no-subscription',
     compareLabel: 'Or compare all six alternatives',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'best-offline-budget-app-for-windows': {
+    campaign: 'web-offline-win',
+    compareHref: '#offline-budget-apps-for-windows-compared',
+    compareLabel: 'Or compare all six apps',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'privacy-first-budgeting-apps-compared-2026': {
+    campaign: 'web-privacy-budget',
+    compareHref: '#private-budgeting-apps-compared',
+    compareLabel: 'Or compare all six apps',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'best-budgeting-apps-without-subscription-2026': {
+    campaign: 'web-no-sub-budget',
+    compareHref: '#money-management-apps-with-no-monthly-fees',
+    compareLabel: 'Or compare all six apps',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'budgeting-app-that-works-without-internet': {
+    campaign: 'web-no-internet',
+    compareHref: '#which-budgeting-apps-work-without-internet',
+    compareLabel: 'Or compare all apps',
     image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
     imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
     imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
@@ -278,6 +322,14 @@ const faqSchema = faqItems.length >= 2 ? {
                     <Content />
                     <StoreLinks slot="insert" placement="top" />
                 </AfterOpeningAnswer>
+            ) : chessTop ? (
+                <AfterOpeningAnswer>
+                    <Content />
+                    <div slot="insert" class="chess-store-top" data-cta-slot="store-top">
+                        <RankupDownloads place="article-top" heading="Try RankUp Chess free — offline, no ads, no subscription" tone="slate" />
+                        <p class="chess-store-top-note">Free to play forever on iPhone, iPad, Android, Windows and Mac. One optional payment unlocks the whole academy. <a href="/rankupchess/">See what&rsquo;s inside</a> &middot; <a href="/tools/chess-vision-offline-puzzles/">Free printable puzzles</a></p>
+                    </div>
+                </AfterOpeningAnswer>
             ) : (
                 <Content />
             )}
@@ -327,7 +379,7 @@ const faqSchema = faqItems.length >= 2 ? {
         {/* Chess articles (the daily puzzle companions) had no early store link at all; same node, same script below.
             Only one .article-early-cta is rendered per page, so a post tagged for both keeps the Zeroed one.
             The Microsoft Store link (25 Nov 2026) is RankUp's Windows download, in the same place as Zeroed's. */}
-        {isChess && !isZeroed && (
+        {isChess && !isZeroed && !chessTop && (
             <div class="article-early-cta" data-cta-slot="article-early" hidden>
                 <p><strong>RankUp Chess</strong> trains this on your own device - offline, no ads, no subscription.</p>
                 <div class="early-cta-links">
@@ -1458,6 +1510,29 @@ const faqSchema = faqItems.length >= 2 ? {
 
     .post-footer :global(a:hover) {
         text-decoration: underline;
+    }
+
+    /* ── Chess store-top block (after opening answer) ── */
+    .post-body :global(.chess-store-top) {
+        margin: 0 0 1.75rem;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .post-body :global(.chess-store-top-note) {
+        margin: 0.75rem 0 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #475569;
+    }
+
+    .post-body :global(.chess-store-top-note a) {
+        color: #1d4ed8;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
     }
 
     /* ── Responsive ── */

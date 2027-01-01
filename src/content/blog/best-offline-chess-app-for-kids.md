@@ -1,8 +1,9 @@
 ---
 title: "Best Offline Chess App for Kids: No Ads, No Subscription"
+seoTitle: "Best Offline Chess App for Kids (No Ads, No Subscription)"
 date: 2026-04-09
-updated: 2026-11-04
-description: "The best offline chess apps for kids compared: what works with no Wi-Fi, what's free, and which have ads or subscriptions. Checked 4 November 2026."
+updated: 2027-01-01
+description: "10 kids' chess apps checked for true offline play, ads and subscriptions — including ChessKid, Lichess, ChessWorld & free-to-play RankUp Chess (no ads)."
 author: "Stillware Team"
 wordCount: 2342
 heroImage: "/blog/images/best-offline-chess-app-for-kids/hero.png"

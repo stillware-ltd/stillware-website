@@ -1,8 +1,9 @@
 ---
 title: "7 Best Creative Apps for Kids: Turn Screen Time Into Skill Building"
+seoTitle: "7 Best Creative Apps for Kids (Offline & Pay-Once)"
 date: 2026-04-18
-updated: 2026-10-07
-description: "Turn screen time into skill building: creative apps for kids that work offline or cost little, with seven real examples, prices checked 7 October 2026."
+updated: 2027-01-01
+description: "7 best creative apps for kids that turn screen time into skill building: Procreate Pocket, Scratch, GarageBand, Stop Motion Studio & more. Offline & low-cost."
 author: "Stillware Editorial"
 pillar: "lifestyle"
 appCluster: "general"

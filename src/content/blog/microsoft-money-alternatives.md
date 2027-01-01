@@ -1,8 +1,9 @@
 ---
 title: "Microsoft Money Alternatives in 2027 (Prices Checked)"
+seoTitle: "Microsoft Money Replacement & Alternatives (Windows 11)"
 date: 2026-10-07
-updated: 2026-12-22
-description: "Microsoft Money is gone. Eight alternatives compared on price, platforms and how to bring your Money data across, from free GnuCash to pay-once Zeroed."
+updated: 2027-01-01
+description: "Replacing Microsoft Money on Windows 11? Compare 8 alternatives with QIF import and no monthly fee — from free GnuCash to pay-once Zeroed (34-day free trial)."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
 pillar: "comparison"

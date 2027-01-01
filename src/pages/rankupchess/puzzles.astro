@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { HUB, SHEETS } from '../../data/rankup-puzzle-sheets';
 import RankupDownloads from '../../components/RankupDownloads.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 
 // A RankUp Chess series hub: its printable sheets, newest first (src/data/rankup-puzzle-sheets.ts says where
 // everything is built). Each download is a plain link: no email, form or account (Manifesto). Layout's click handler
@@ -133,6 +134,17 @@ const videoSchemas = SHEETS.filter((s) => s.video?.id).map((s) => ({
     </section>
 
     <section class="pz-section pz-tint">
+      <div class="pz-wrap pz-narrow">
+        <NewsletterSignup
+          placement="hub-rankup-puzzles"
+          heading="For grown-ups: get the next free puzzle sheet"
+          promise="One email when there is a new printable chess sheet or song for kids, or when RankUp Chess ships something. At most once a month."
+          align="center"
+        />
+      </div>
+    </section>
+
+    <section class="pz-section">
       <div class="pz-wrap pz-narrow">
         <h2>Frequently asked questions</h2>
         <div class="pz-faq">

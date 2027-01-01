@@ -1,7 +1,7 @@
 ---
 title: "Best Offline Budget App for Windows (2027, No Subscription)"
 date: 2026-04-02
-updated: 2026-12-19
+updated: 2027-01-01
 description: "The best offline budget apps for Windows in 2027: no account, no subscription, works without internet, and your data stays on your own PC."
 author: "Stillware Team"
 heroImage: "/blog/images/best-offline-budget-app-for-windows/hero.webp"
@@ -17,6 +17,8 @@ Most popular budgeting apps are websites and phone apps: YNAB, Monarch, Copilot 
 **Disclosure:** we make Zeroed, the first app in the table. We list its weaknesses and where another app fits better.
 
 ## Offline budget apps for Windows, compared
+
+![Person reviewing an offline household budget on a Windows laptop at a desk](/blog/images/best-offline-budget-app-for-windows/hero.webp)
 
 | App | Price | Budgeting style | Getting your transactions in | Where your data lives |
 |---|---|---|---|---|

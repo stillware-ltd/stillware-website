@@ -1,7 +1,7 @@
 ---
 title: "The Best Budgeting Apps Without a Subscription (2027)"
 date: 2026-08-29
-updated: 2026-12-19
+updated: 2027-01-01
 description: "Six genuinely good budgeting apps you can use without a monthly fee — pay-once, free, and open-source options compared honestly, including their weaknesses."
 author: "Stillware Team"
 tags: ["Comparison", "Personal Finance", "Anti-SaaS"]
@@ -18,6 +18,8 @@ Subscription budgeting apps have a built-in irony: they charge you $80–120 eve
 **Disclosure:** we build Zeroed, the first app on this list. We've included its weaknesses alongside everyone else's, and every other app here is genuinely worth your consideration — several of them are free and excellent.
 
 ## Money management apps with no monthly fees
+
+![Planning a monthly household budget without subscription fees](/blog/images/best-budgeting-apps-without-subscription-2026/hero.webp)
 
 **The short answer:** four good money management apps cost nothing at all: Actual Budget, HomeBank, MoneyManager Ex and GnuCash. Two more charge once instead of monthly: Zeroed ($19.99) and Buckets ($64). None of the six needs a subscription to keep working. Prices checked 7 October 2026.
 
@@ -42,7 +44,7 @@ If you are replacing desktop software such as Microsoft Money or Quicken and wan
 
 **Honest weaknesses:** no automatic bank sync (deliberate, but a real trade-off), no web app, and no built-in couples collaboration yet. If those matter more to you than privacy or price, read on.
 
-[Try Zeroed free for 34 days →](/zeroed)
+[Try Zeroed free for 34 days →](/zeroed/)
 
 ## 2. Actual Budget — free, open source, local-first
 

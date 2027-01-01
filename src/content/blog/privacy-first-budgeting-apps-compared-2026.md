@@ -1,7 +1,7 @@
 ---
 title: "Best Private Budgeting Apps 2027: Offline and No Bank Sync"
 date: 2026-04-09
-updated: 2026-12-19
+updated: 2027-01-01
 description: "Compare 6 private budgeting apps for 2027 (YNAB, Monarch, Copilot, Actual, Buckets, Zeroed): local storage, encryption, bank sync trade-offs & pricing."
 author: "Stillware Team"
 heroImage: "/blog/images/privacy-first-budgeting-apps-compared-2026/hero.webp"
@@ -17,6 +17,8 @@ Privacy in a budgeting app comes down to three questions: where your data is sto
 **Disclosure:** we make Zeroed, one of the apps below. We say what each app's privacy story actually is, including where ours has limits.
 
 ## Private budgeting apps compared
+
+![Private local-first budgeting kept encrypted on a personal computer](/blog/images/privacy-first-budgeting-apps-compared-2026/hero.webp)
 
 | App | Where your data lives | How transactions get in | What the vendor says | Price |
 |---|---|---|---|---|

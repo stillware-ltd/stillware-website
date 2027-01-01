@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import RankupDownloads from '../../components/RankupDownloads.astro';
 ---
 
 <Layout
@@ -74,12 +75,15 @@ import NewsletterSignup from '../../components/NewsletterSignup.astro';
           </div>
 
           <div class="app-promo">
-            <img src="/RankUpChess_logo-240.webp" alt="RankUp Chess" width="48" height="48" class="promo-logo" />
-            <div>
-              <h4>Want 30,000+ Puzzles?</h4>
-              <p>RankUp Chess is a full offline chess academy — puzzles, lessons, AI opponents. Buy once, no subscriptions.</p>
-              <a href="/rankupchess/" class="btn-text">Explore RankUp Chess &rarr;</a>
+            <div class="app-promo-head">
+              <img src="/RankUpChess_logo-240.webp" alt="RankUp Chess" width="48" height="48" class="promo-logo" />
+              <div>
+                <h4>Want 30,000+ Offline Puzzles?</h4>
+                <p>RankUp Chess is a full offline chess academy — puzzles, voiced lessons, friendly bots. Free to start, no ads, no subscriptions.</p>
+              </div>
             </div>
+            <RankupDownloads place="tool-chess-puzzles" heading="Download RankUp Chess free" tone="slate" />
+            <a href="/rankupchess/" class="btn-text app-promo-more">Explore RankUp Chess &rarr;</a>
           </div>
         </div>
       </div>
@@ -301,12 +305,23 @@ import NewsletterSignup from '../../components/NewsletterSignup.astro';
 
   .app-promo {
     display: flex;
+    flex-direction: column;
     gap: 1rem;
-    align-items: flex-start;
     background: var(--color-surface);
     border-radius: 16px;
     padding: 1.5rem;
     margin-top: 1.5rem;
+  }
+
+  .app-promo-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .app-promo-more {
+    font-size: 0.9rem;
+    font-weight: 600;
   }
 
   .promo-logo {
