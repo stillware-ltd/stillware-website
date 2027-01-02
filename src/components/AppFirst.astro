@@ -40,7 +40,7 @@ const mailto = `mailto:?subject=${encodeURIComponent('Zeroed for Windows')}&body
       ))}
       <a class="app-first-mail" href={mailto} hidden>Email myself the Windows link</a>
     </div>
-    <p class="app-first-offer">34-day free trial, no card. $19.99 once before 14 February 2027, then $39.99.</p>
+    <p class="app-first-offer">34-day free trial, no card. $19.99 once before 14 February 2027, then $39.99.<span data-founder-days="dot"></span></p>
     {compareHref && <p class="app-first-more"><a href={compareHref}>{compareLabel}</a></p>}
   </div>
   <script is:inline>
@@ -61,6 +61,12 @@ const mailto = `mailto:?subject=${encodeURIComponent('Zeroed for Windows')}&body
       mail.addEventListener('click', function () {
         if (typeof window.stillTrack === 'function') window.stillTrack('email_windows_link', { page: location.pathname });
       });
+      var msLeft = Date.UTC(2027, 1, 14) - Date.now();
+      if (msLeft > 0) {
+        var d = Math.ceil(msLeft / 86400000);
+        var fd = box.querySelector('[data-founder-days]');
+        if (fd) fd.textContent = d === 1 ? ' · Last day' : ' · ' + d + ' days left';
+      }
     })();
   </script>
 ) : (

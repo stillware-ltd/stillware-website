@@ -102,6 +102,22 @@ const unavailableText =
           One-time payment &middot; Instant key by email &middot; Works offline &middot; All v1.x updates included
         </p>
       )}
+      {!comingSoon && product === 'zeroed' && (
+        <p class="checkout-reassure" id="zeroed-founder-note" hidden></p>
+      )}
+      {!comingSoon && product === 'zeroed' && (
+        <script is:inline>
+          (function () {
+            var msLeft = Date.UTC(2027, 1, 14) - Date.now();
+            if (msLeft <= 0) return;
+            var d = Math.ceil(msLeft / 86400000);
+            var el = document.getElementById('zeroed-founder-note');
+            if (!el) return;
+            el.textContent = 'Founder price: $19.99 once until 14 Feb 2027 (then $39.99) · ' + (d === 1 ? 'Last day' : d + ' days left');
+            el.hidden = false;
+          })();
+        </script>
+      )}
       {config.licenceNote && <p class="checkout-licence">{config.licenceNote}</p>}
       {config.passesLicence && !comingSoon && <p class="checkout-licence" id="checkout-no-key" hidden></p>}
       <noscript>

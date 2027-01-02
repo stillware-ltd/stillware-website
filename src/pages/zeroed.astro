@@ -154,7 +154,7 @@ const faqSchema = {
                     <p class="sub-text">Try every feature free for 34 days. Love it? Pay once, own it forever.</p>
                 </div>
                 <div class="trust-badge">
-                    <span class="lock-icon">&#127942;</span> Founder Price: $19.99 until 14 Feb 2027 (then $39.99) &bull; No Credit Card for Trial
+                    <span class="lock-icon">&#127942;</span> Founder Price: $19.99 until 14 Feb 2027 (then $39.99)<span class="founder-days-inline" data-founder-days="dot"></span> &bull; No Credit Card for Trial
                 </div>
             </div>
             <div class="hero-visual">
@@ -318,7 +318,7 @@ const faqSchema = {
             </div>
             <div class="pricing-grid">
                 <div class="pricing-card featured">
-                    <div class="badge-pill">&#127942; Founder Price — Ends 14 Feb 2027</div>
+                    <div class="badge-pill">&#127942; Founder Price — Ends 14 Feb 2027<span data-founder-days="paren"></span></div>
                     <h3>Lifetime License<br /><span class="pricing-subtitle">Start with a fully unlocked 34-day free trial. Every feature, no limits, no credit card. When you're ready, lock in the Founder price and own Zeroed forever.</span></h3>
 
                     <ul class="features-list">
@@ -474,7 +474,7 @@ const faqSchema = {
     <!-- Final CTA -->
     <section class="final-cta-section">
         <div class="final-cta-content">
-            <h2>Founder Pricing Ends 14 February 2027</h2>
+            <h2>Founder Pricing Ends 14 February 2027<span class="founder-days-heading" data-founder-days="paren"></span></h2>
             <p>Try Zeroed free for 34 days. If you love it, lock in the $19.99 founder price before it becomes $39.99.</p>
             <a href="#downloads" class="btn-primary pulse">Start Your Free Trial</a>
         </div>
@@ -482,6 +482,18 @@ const faqSchema = {
 </Layout>
 
 <script>
+    // Live days-left indicator for the honest 14 Feb 2027 founder-price deadline (auto-hides on/after that date).
+    (function () {
+        const msLeft = Date.UTC(2027, 1, 14) - Date.now();
+        if (msLeft <= 0) return;
+        const days = Math.ceil(msLeft / 86400000);
+        const label = days === 1 ? 'Last day' : `${days} days left`;
+        document.querySelectorAll<HTMLElement>('[data-founder-days]').forEach((el) => {
+            const style = el.getAttribute('data-founder-days');
+            el.textContent = style === 'paren' ? ` (${label})` : ` · ${label}`;
+        });
+    })();
+
     // Hero Screenshot Carousel
     document.addEventListener('DOMContentLoaded', () => {
         const slides = document.querySelectorAll('.hero-slide');

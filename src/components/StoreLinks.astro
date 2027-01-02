@@ -43,7 +43,7 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
 {placement === 'top' ? (
   <div class:list={['store-top', `store-top--${tone}`]} data-cta-slot="store-top" data-store-top>
     <div class="store-top-line">The budget app you buy once. Offline, private, no bank login.</div>
-    <div class="store-top-offer">34-day free trial (no card) &middot; $19.99 founder price until 14 Feb 2027, then $39.99.</div>
+    <div class="store-top-offer">34-day free trial (no card) &middot; $19.99 founder price until 14 Feb 2027, then $39.99.<span data-founder-days="dot"></span></div>
     <div class="store-top-row">
       {STORES.map((s, i) => (
         <a
@@ -70,6 +70,12 @@ const { label = 'Or get it straight from your store:', placement, tone = 'light'
         : (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && (nav.maxTouchPoints || 0) > 1)) ? 'ios'
         : (/Win/i.test(plat) || /Windows NT/i.test(ua)) ? 'windows'
         : (/Mac/i.test(plat) || /Macintosh/i.test(ua)) ? 'mac' : '';
+      var msLeft = Date.UTC(2027, 1, 14) - Date.now();
+      if (msLeft > 0) {
+        var d = Math.ceil(msLeft / 86400000);
+        var fd = box.querySelector('[data-founder-days]');
+        if (fd) fd.textContent = d === 1 ? ' · Last day' : ' · ' + d + ' days left';
+      }
       var row = box.querySelector('.store-top-row');
       var pick = key && row ? row.querySelector('[data-platform="' + key + '"]') : null;
       if (!pick) return;
