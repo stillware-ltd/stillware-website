@@ -68,4 +68,18 @@ Keep YNAB read-only while you live in Zeroed for a pay cycle or two. When your n
 
 Everything else — the method, the rhythm, the "every dollar has a job" discipline — is the same, minus the annual bill. For the full feature-by-feature breakdown, see [Zeroed vs YNAB](/blog/zeroed-vs-ynab-2026/), and if you are still weighing other apps, [seven YNAB alternatives with prices checked](/blog/ynab-price-increase-alternatives-2026/).
 
-**Ready?** [Start your 34-day free trial](/zeroed) — no card, no account, and your YNAB data comes with you.
+**Ready?** [Start your 34-day free trial](/zeroed/) — no card, no account, and your YNAB data comes with you.
+
+## Frequently asked questions
+
+**Will I lose my transaction history when switching from YNAB to Zeroed?**
+No. Exporting your YNAB budget produces CSV files containing your accounts, categories, monthly assignments and full transaction history, which Zeroed imports via Settings → Migrate from YNAB.
+
+**Can I test Zeroed alongside YNAB before cancelling my subscription?**
+Yes. Zeroed includes a fully unlocked 34-day free trial with no credit card required, so you can import a copy of your YNAB budget and run both side by side before your YNAB renewal date.
+
+**What happens to my data if I finish the 34-day trial and decide not to buy?**
+Zeroed switches to read-only mode — your budget is never locked away, and you can still open the app, review every screen and export your full budget or CSV files at any time.
+
+**Do I need to pay separately on iPhone, Android, Windows and Mac?**
+No. One lifetime Zeroed licence unlocks across your devices when synced through your own Google Drive, with all v1.x updates included.

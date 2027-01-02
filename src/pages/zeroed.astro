@@ -176,6 +176,11 @@ const latestVideoSchema = latestLong ? {
                     <img src="/zeroed-desktop-budget-usd-1200.webp" alt="Zeroed — zero-based envelope budget with category rollover" class="hero-image hero-slide" width="600" height="338" loading="lazy" />
                     <img src="/zeroed-desktop-accounts-usd-1200.webp" alt="Zeroed — accounts and net worth" class="hero-image hero-slide" width="600" height="338" loading="lazy" />
                 </div>
+                <div class="hero-slide-tabs" role="tablist" aria-label="Zeroed desktop screens">
+                    <button type="button" class="hero-slide-tab is-active" data-slide="0" role="tab" aria-selected="true">Today</button>
+                    <button type="button" class="hero-slide-tab" data-slide="1" role="tab" aria-selected="false">Budget</button>
+                    <button type="button" class="hero-slide-tab" data-slide="2" role="tab" aria-selected="false">Accounts</button>
+                </div>
             </div>
         </div>
     </header>
@@ -187,26 +192,33 @@ const latestVideoSchema = latestLong ? {
         <div class="container">
             <div class="comparison-header">
                 <h2 class="text-gradient">The Math is Simple.<br />The Choice is Yours.</h2>
+                <div class="competitor-switcher" role="group" aria-label="Compare Zeroed against subscription budgeting apps">
+                    <button type="button" class="comp-pill is-active" data-comp-name="YNAB (annual plan)" data-comp-annual="109">YNAB ($109/yr)</button>
+                    <button type="button" class="comp-pill" data-comp-name="Monarch Money" data-comp-annual="99.99">Monarch ($99.99/yr)</button>
+                    <button type="button" class="comp-pill" data-comp-name="Quicken Simplifi" data-comp-annual="83.88">Simplifi ($83.88/yr)</button>
+                    <button type="button" class="comp-pill" data-comp-name="EveryDollar Premium" data-comp-annual="79.99">EveryDollar ($79.99/yr)</button>
+                    <button type="button" class="comp-pill" data-comp-name="Goodbudget Plus" data-comp-annual="80">Goodbudget ($80/yr)</button>
+                </div>
             </div>
             <div class="comparison-table-wrapper">
                 <table class="comparison-table">
                     <thead>
                         <tr>
                             <th>Feature</th>
-                            <th class="competitor-col">The Subscription Giants<br /><span class="col-sub">(e.g. YNAB, annual plan)</span></th>
+                            <th class="competitor-col">The Subscription Giants<br /><span class="col-sub" id="comp-label">(e.g. YNAB, annual plan)</span></th>
                             <th class="zeroed-col">Zeroed<br /><span class="col-sub">(Founder Price)</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>Cost</td>
-                            <td class="competitor-cell">$109 / Year <br /><span class="sub-text">(Forever)</span></td>
+                            <td class="competitor-cell"><span id="comp-annual">$109</span> / Year <br /><span class="sub-text">(Forever)</span></td>
                             <td class="zeroed-cell"><span class="struck">$39.99</span> $19.99 <br /><span class="sub-text zeroed-highlight">(Founder Price until 14 Feb 2027)</span></td>
                         </tr>
                         <tr>
                             <td>5-Year Cost</td>
-                            <td class="competitor-cell text-red">$545.00</td>
-                            <td class="zeroed-cell text-green">$19.99</td>
+                            <td class="competitor-cell text-red" id="comp-5yr">$545.00</td>
+                            <td class="zeroed-cell text-green">$19.99 <br /><span class="sub-text zeroed-highlight" id="comp-save">You save $525.01</span></td>
                         </tr>
                         <tr>
                             <td>Data Privacy</td>
@@ -269,7 +281,7 @@ const latestVideoSchema = latestLong ? {
                 </div>
                 <div class="latest-video-wrap reveal-up reveal-delay-1">
                     <button class="latest-video-player" type="button" data-id={latestLong.id} aria-label={`Play: ${latestLong.title}`}>
-                        <img src={`https://i.ytimg.com/vi/${latestLong.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+                        <img src={`https://i.ytimg.com/vi/${latestLong.id}/maxresdefault.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${latestLong.id}/hqdefault.jpg';`} alt="" loading="lazy" width="1280" height="720" />
                         <span class="latest-video-play" aria-hidden="true"></span>
                     </button>
                     <p class="latest-video-title">{latestLong.title}</p>
@@ -507,16 +519,59 @@ const latestVideoSchema = latestLong ? {
         });
     })();
 
-    // Hero Screenshot Carousel
+    // Hero Screenshot Carousel with interactive tabs
     document.addEventListener('DOMContentLoaded', () => {
-        const slides = document.querySelectorAll('.hero-slide');
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.hero-slide-tab'));
         if (slides.length < 2) return;
         let current = 0;
-        setInterval(() => {
+        let timer: ReturnType<typeof setInterval> | null = null;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function showSlide(idx: number) {
             slides[current].classList.remove('active');
-            current = (current + 1) % slides.length;
+            tabs[current]?.classList.remove('is-active');
+            tabs[current]?.setAttribute('aria-selected', 'false');
+            current = idx % slides.length;
             slides[current].classList.add('active');
-        }, 4000);
+            tabs[current]?.classList.add('is-active');
+            tabs[current]?.setAttribute('aria-selected', 'true');
+        }
+
+        if (!reduceMotion) {
+            timer = setInterval(() => showSlide(current + 1), 4500);
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                if (timer) { clearInterval(timer); timer = null; }
+                showSlide(Number(tab.dataset.slide || 0));
+            });
+        });
+    });
+
+    // Interactive 5-Year Competitor Cost Switcher
+    document.addEventListener('DOMContentLoaded', () => {
+        const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.comp-pill'));
+        const labelEl = document.getElementById('comp-label');
+        const annualEl = document.getElementById('comp-annual');
+        const fiveYrEl = document.getElementById('comp-5yr');
+        const saveEl = document.getElementById('comp-save');
+        if (!pills.length || !labelEl || !annualEl || !fiveYrEl || !saveEl) return;
+
+        pills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+                pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+                const name = pill.dataset.compName || 'YNAB';
+                const annual = parseFloat(pill.dataset.compAnnual || '109');
+                const fiveYr = annual * 5;
+                const savings = fiveYr - 19.99;
+                labelEl.textContent = `(${name})`;
+                annualEl.textContent = `$${Number.isInteger(annual) ? annual : annual.toFixed(2)}`;
+                fiveYrEl.textContent = `$${fiveYr.toFixed(2)}`;
+                saveEl.textContent = `You save $${savings.toFixed(2)}`;
+            });
+        });
     });
 
     // Mobile Slides Carousel
@@ -773,6 +828,69 @@ const latestVideoSchema = latestLong ? {
     .comparison-header h2 {
         font-size: 3rem;
         line-height: 1.1;
+    }
+
+    .hero-slide-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.15rem;
+    }
+
+    .hero-slide-tab {
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid var(--color-border);
+        background: #ffffff;
+        color: var(--color-text-light);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .hero-slide-tab:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .hero-slide-tab.is-active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+    }
+
+    .competitor-switcher {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
+    }
+
+    .comp-pill {
+        padding: 0.48rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--color-border);
+        background: #ffffff;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .comp-pill:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .comp-pill.is-active {
+        background: var(--color-secondary);
+        border-color: var(--color-secondary);
+        color: #ffffff;
     }
 
     .comparison-table-wrapper {

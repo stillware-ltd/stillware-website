@@ -131,5 +131,19 @@ Ready to see what dedicated, offline-first chess training looks like? **Try Rank
 
 <div class="cta-box cta-inline">
   <p>Try Rank Up Chess — Offline Chess Mastery for Kids</p>
-  <a href="/rankupchess" class="cta-button">Try Rank Up Chess</a>
+  <a href="/rankupchess/" class="cta-button">Try Rank Up Chess</a>
 </div>
+
+## Frequently asked questions
+
+**What makes offline chess puzzles better for kids than online chess sites?**
+Offline puzzle apps remove ads, chat rooms, stranger requests and pop-up upsells, while working reliably on flights, road trips and tablets without Wi-Fi.
+
+**How many chess puzzles should a child solve each day?**
+Five to ten focused puzzles a day — roughly 5 to 10 minutes — builds stronger pattern recognition than an hour of rushed clicking once a week. Consistency matters far more than volume.
+
+**What puzzle themes should a beginner child start with?**
+Start with hanging pieces (capturing undefended pieces) and one-move checkmates (back-rank mate and queen-and-king mates), then progress to knight forks, pins, skewers and mates in two.
+
+**Are there free printable offline chess puzzles we can try on paper?**
+Yes. You can download [50 free Chess Vision offline puzzles (PDF)](/tools/chess-vision-offline-puzzles/) or our [Grown-up vs Child chess puzzle race sheets](/rankupchess/puzzles/) with zero email or sign-up required.

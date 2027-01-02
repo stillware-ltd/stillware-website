@@ -70,4 +70,18 @@ YNAB's prices were checked against [ynab.com](https://www.ynab.com/pricing) on 2
 
 **Choose Zeroed if** you want your budget to be private, offline, and permanently yours — and you'd rather pay once than rent. Especially if you've watched YNAB's price climb and thought: *a budgeting app should not be a recurring line in my budget.*
 
-**Switching is deliberately easy:** export your YNAB data as CSV, import it into Zeroed's universal parser, and your history comes with you — here's the [step-by-step migration guide](/blog/switch-from-ynab-to-zeroed). The [34-day free trial](/zeroed) is fully unlocked with no credit card, so you can run both side by side for a month and decide with your own data.
+**Switching is deliberately easy:** export your YNAB data as CSV, import it into Zeroed's universal parser, and your history comes with you — here's the [step-by-step migration guide](/blog/switch-from-ynab-to-zeroed/). The [34-day free trial](/zeroed/) is fully unlocked with no credit card, so you can run both side by side for a month and decide with your own data.
+
+## Frequently asked questions
+
+**How much cheaper is Zeroed than YNAB over five years?**
+YNAB costs $109 per year ($545 over five years at 2027 prices). Zeroed is a single one-time payment of $19.99 at the founder price until 14 February 2027 (then $39.99) with all v1.x updates included — saving $505 to $525 over five years.
+
+**Does Zeroed have automatic bank sync like YNAB?**
+No, and that is deliberate. Zeroed avoids third-party bank aggregators so your banking credentials never leave your hands. Instead, it imports CSV, PDF, OFX, QFX and QIF bank statements with automatic duplicate detection, plus an on-device OCR receipt scanner.
+
+**Can I import my existing YNAB budget into Zeroed?**
+Yes. Export your budget from YNAB and open Settings → Migrate from YNAB inside Zeroed to bring across your accounts, categories, assignments and transaction history.
+
+**Does Zeroed work offline and without an account?**
+Yes. Zeroed runs 100% offline with AES-256 local encryption and no Stillware account. Optional cross-device sync works through your own personal Google Drive.

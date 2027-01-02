@@ -106,3 +106,17 @@ Sources, checked 7 October 2026: Carter's 1977 memorandum on zero-base budgeting
   <p>Try Zeroed Free — a one-time purchase for intentional budgeting</p>
   <a href="/zeroed/" class="cta-button">Try Zeroed Free</a>
 </div>
+
+## Frequently asked questions
+
+**Does zero-based budgeting mean my bank account goes to zero?**
+No. It means your *unassigned income* equals zero because every pound or dollar is given a clear category — including bills, groceries, sinking funds, emergency savings and fun money. Your bank balance actually grows as savings and sinking funds build up.
+
+**How is zero-based budgeting different from the 50/30/20 rule?**
+The 50/30/20 rule is a rough three-bucket percentage check (50% needs, 30% wants, 20% savings). Zero-based budgeting assigns every specific dollar to an exact envelope before you spend it, making overspending visible immediately. You can test both with our [Zero-Based Budget Calculator](/tools/zero-based-budget-calculator/) and [50/30/20 Budget Calculator](/tools/50-30-20-budget-calculator/).
+
+**Does zero-based budgeting work on an irregular or freelance income?**
+Yes — it is one of the best methods for variable pay. Only assign cash you physically have in your account today (never future expected pay), fund essential bills first, and let surplus months build a one-month buffer ahead.
+
+**What happens if I overspend in one category?**
+You move money from another lower-priority envelope (such as dining out or entertainment) to cover the gap. The total stays balanced without dipping into credit cards or abandoning the budget.

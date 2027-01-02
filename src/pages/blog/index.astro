@@ -11,6 +11,23 @@ const allPosts = (await getCollection('blog')).sort(
 const featuredPosts = allPosts.filter(p => p.data.featured);
 const regularPosts = allPosts.filter(p => !p.data.featured);
 
+function topicOf(post: (typeof allPosts)[number]): string {
+  const c = (post.data.appCluster || '').toLowerCase();
+  if (c === 'zeroed') return 'budgeting';
+  if (c === 'rankup-chess' || c === 'rankupchess') return 'chess';
+  if (c === 'held') return 'investing';
+  if (post.data.tags?.some((t) => t.toLowerCase().includes('chess'))) return 'chess';
+  return 'privacy';
+}
+
+const topicCounts = {
+  all: regularPosts.length,
+  budgeting: regularPosts.filter((p) => topicOf(p) === 'budgeting').length,
+  chess: regularPosts.filter((p) => topicOf(p) === 'chess').length,
+  investing: regularPosts.filter((p) => topicOf(p) === 'investing').length,
+  privacy: regularPosts.filter((p) => topicOf(p) === 'privacy').length,
+};
+
 function readingTime(wordCount?: number): string {
   if (!wordCount) return '';
   return `${Math.ceil(wordCount / 238)} min read`;
@@ -30,6 +47,11 @@ function readingTime(wordCount?: number): string {
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
                 RSS Feed
             </a>
+            <div class="blog-hub-pills">
+                <a href="/budgeting/">Budgeting Guide &rarr;</a>
+                <a href="/chess/checkmate-patterns/">Checkmate Patterns &rarr;</a>
+                <a href="/tools/">Free Calculators &amp; PDFs &rarr;</a>
+            </div>
         </div>
     </header>
 
@@ -70,19 +92,38 @@ function readingTime(wordCount?: number): string {
 
     <section class="blog-list">
         <div class="container">
+            <div class="blog-controls" aria-label="Filter articles">
+                <div class="blog-tabs" role="tablist" aria-label="Article topics">
+                    <button type="button" class="blog-tab is-active" data-topic="all" role="tab" aria-selected="true">All ({topicCounts.all})</button>
+                    <button type="button" class="blog-tab" data-topic="budgeting" role="tab" aria-selected="false">Budgeting &amp; Zeroed ({topicCounts.budgeting})</button>
+                    <button type="button" class="blog-tab" data-topic="chess" role="tab" aria-selected="false">Chess &amp; Kids ({topicCounts.chess})</button>
+                    <button type="button" class="blog-tab" data-topic="investing" role="tab" aria-selected="false">Investing &amp; Held ({topicCounts.investing})</button>
+                    <button type="button" class="blog-tab" data-topic="privacy" role="tab" aria-selected="false">Privacy &amp; Anti-SaaS ({topicCounts.privacy})</button>
+                </div>
+                <div class="blog-search-wrap">
+                    <label for="blog-search" class="sr-only">Search articles</label>
+                    <input id="blog-search" type="search" class="blog-search" placeholder="Filter by keyword (e.g. YNAB, Mac, checkmate, XIRR)…" autocomplete="off" />
+                </div>
+                <p id="blog-count-status" class="blog-count-status" aria-live="polite"></p>
+            </div>
             {regularPosts.length === 0 && featuredPosts.length === 0 && (
                 <div class="empty-state">
                     <p>No posts yet. Check back soon.</p>
                 </div>
             )}
+            <div id="blog-feed">
             {regularPosts.map((post, index) => (
                 <>
                     {index === 4 && (
-                        <div class="newsletter-cta reveal">
-                            <NewsletterSignup placement="blog-index" heading="Join the Rebellion" align="center" />
+                        <div class="newsletter-cta reveal" data-nl-slot>
+                            <NewsletterSignup placement="blog-index" heading="Get new guides & free printables" promise="One email when Stillware ships a new app release, free calculator or printable pack. At most once a month." align="center" />
                         </div>
                     )}
-                    <article class="post-card reveal">
+                    <article
+                        class="post-card reveal"
+                        data-topic={topicOf(post)}
+                        data-search={`${post.data.title} ${post.data.description || ''} ${(post.data.tags || []).join(' ')}`.toLowerCase()}
+                    >
                         {(post.data.heroImage || post.data.ogImage) && (
                             <a href={`/blog/${post.slug}/`} class="post-card-image-link" aria-hidden="true" tabindex="-1">
                                 <img src={post.data.heroImage || post.data.ogImage} srcset={heroSrcset(post.data.heroImage) ?? undefined} sizes="(min-width: 800px) 750px, 100vw" alt="" class="post-card-image" loading="lazy" decoding="async" />
@@ -109,9 +150,91 @@ function readingTime(wordCount?: number): string {
                     </article>
                 </>
             ))}
+            </div>
+            <div class="blog-load-more-wrap">
+                <button type="button" id="blog-load-more" class="btn-secondary" hidden>Show more articles</button>
+            </div>
         </div>
     </section>
 </Layout>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const PAGE_SIZE = 18;
+        const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.blog-tab'));
+        const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
+        const statusEl = document.getElementById('blog-count-status');
+        const loadMoreBtn = document.getElementById('blog-load-more') as HTMLButtonElement | null;
+        const cards = Array.from(document.querySelectorAll<HTMLElement>('#blog-feed .post-card'));
+        const nlSlot = document.querySelector<HTMLElement>('[data-nl-slot]');
+        if (!cards.length) return;
+
+        let activeTopic = 'all';
+        let visibleLimit = PAGE_SIZE;
+
+        function applyFilters() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            const matched: HTMLElement[] = [];
+            for (const card of cards) {
+                const topicOk = activeTopic === 'all' || card.dataset.topic === activeTopic;
+                const searchOk = !q || (card.dataset.search || '').includes(q);
+                if (topicOk && searchOk) matched.push(card);
+            }
+            const matchedSet = new Set(matched.slice(0, visibleLimit));
+            for (const card of cards) {
+                const show = matchedSet.has(card);
+                card.style.display = show ? '' : 'none';
+                if (show) card.classList.add('active');
+            }
+            if (nlSlot) {
+                nlSlot.style.display = matched.length >= 4 && !q ? '' : 'none';
+            }
+            if (statusEl) {
+                if (matched.length === 0) {
+                    statusEl.textContent = 'No matching articles. Try a broader keyword or switch to All.';
+                } else if (q || activeTopic !== 'all') {
+                    statusEl.textContent = `Showing ${Math.min(visibleLimit, matched.length)} of ${matched.length} matching article${matched.length === 1 ? '' : 's'}.`;
+                } else {
+                    statusEl.textContent = `Showing ${Math.min(visibleLimit, matched.length)} of ${matched.length} articles.`;
+                }
+            }
+            if (loadMoreBtn) {
+                const remaining = matched.length - visibleLimit;
+                if (remaining > 0) {
+                    loadMoreBtn.hidden = false;
+                    loadMoreBtn.textContent = `Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} left)`;
+                } else {
+                    loadMoreBtn.hidden = true;
+                }
+            }
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                activeTopic = tab.dataset.topic || 'all';
+                visibleLimit = PAGE_SIZE;
+                tabs.forEach((t) => {
+                    const on = t === tab;
+                    t.classList.toggle('is-active', on);
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                applyFilters();
+            });
+        });
+
+        searchInput?.addEventListener('input', () => {
+            visibleLimit = PAGE_SIZE;
+            applyFilters();
+        });
+
+        loadMoreBtn?.addEventListener('click', () => {
+            visibleLimit += PAGE_SIZE;
+            applyFilters();
+        });
+
+        applyFilters();
+    });
+</script>
 
 <style>
     .blog-hero {
@@ -134,6 +257,94 @@ function readingTime(wordCount?: number): string {
     }
 
     .rss-link:hover { color: #ffffff; }
+
+    .blog-hub-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem;
+        margin-top: 1.5rem;
+    }
+
+    .blog-hub-pills a {
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    .blog-hub-pills a:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+    }
+
+    .blog-controls {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .blog-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .blog-tab {
+        padding: 0.5rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid var(--color-border);
+        background: #ffffff;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .blog-tab:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .blog-tab.is-active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+    }
+
+    .blog-search {
+        width: 100%;
+        padding: 0.8rem 1.15rem;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        font: inherit;
+        font-size: 0.98rem;
+        background: var(--color-surface);
+        color: var(--color-secondary);
+        outline: none;
+    }
+
+    .blog-search:focus {
+        border-color: var(--color-primary);
+        background: #ffffff;
+    }
+
+    .blog-count-status {
+        margin-top: 0.65rem;
+        font-size: 0.88rem;
+        color: var(--color-text-light);
+    }
+
+    .blog-load-more-wrap {
+        text-align: center;
+        margin-top: 2.5rem;
+    }
 
     /* ── Featured Section ── */
 
