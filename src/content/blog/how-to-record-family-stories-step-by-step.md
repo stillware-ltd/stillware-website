@@ -1,5 +1,6 @@
 ---
 title: "How to Record Family Stories Before They're Lost (Step-by-Step)"
+seoTitle: "How to Record Family Stories Before They're Lost"
 date: 2026-05-11
 updated: 2026-10-07
 description: "How to record family stories before they are lost: a simple weekly habit, ten interview prompts, a quiet setup and a backup plan for the recordings."

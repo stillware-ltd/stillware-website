@@ -105,6 +105,17 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const latestVideoSchema = latestLong ? {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: latestLong.title,
+  description: latestLong.blurb || 'A budgeting move taught first on paper, then shown inside Zeroed: Offline Budget Planner.',
+  thumbnailUrl: [`https://i.ytimg.com/vi/${latestLong.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${latestLong.id}/hqdefault.jpg`],
+  uploadDate: new Date(latestLong.published).toISOString(),
+  embedUrl: `https://www.youtube-nocookie.com/embed/${latestLong.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${latestLong.id}`,
+  publisher: { '@id': 'https://www.stillwareltd.com/#organization' },
+} : null;
 ---
 
 <Layout
@@ -113,9 +124,11 @@ const faqSchema = {
   canonical="https://www.stillwareltd.com/zeroed/"
   ogImage="https://www.stillwareltd.com/zeroed-desktop-today-usd.png"
   appleAppId={APPLE_APP_ID}
+  breadcrumbs={[{ name: 'Zeroed', href: '/zeroed/' }]}
 >
     <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    {latestVideoSchema && <script type="application/ld+json" set:html={JSON.stringify(latestVideoSchema)} />}
 
     <!-- Hero -->
     <header class="zeroed-hero">
@@ -427,7 +440,7 @@ const faqSchema = {
             <div class="faq-grid">
                 {faqItems.map((f) => (
                     <div class="faq-item">
-                        <h4>{f.q}</h4>
+                        <h3>{f.q}</h3>
                         <p>{f.a}</p>
                     </div>
                 ))}
@@ -552,47 +565,6 @@ const faqSchema = {
             const section = document.querySelector('#mobile-slides');
             observer.observe(section || slidesContainer);
         }
-    });
-
-    // Animated Scarcity Counter
-    document.addEventListener('DOMContentLoaded', () => {
-        const scarcityText = document.querySelector('.scarcity-text');
-        if (!scarcityText) return;
-
-        const spans = scarcityText.querySelectorAll('span');
-        if (spans.length < 2) return;
-
-        const countSpan = spans[1];
-        const match = countSpan.textContent?.trim().match(/(\d+)\s*\/\s*(\d+)/);
-        if (!match) return;
-
-        const targetCount = parseInt(match[1]);
-        const total = match[2];
-        let hasAnimated = false;
-
-        function animateCount(el: HTMLElement, target: number, totalStr: string) {
-            const duration = 1500;
-            const startTime = performance.now();
-            function update(currentTime: number) {
-                const progress = Math.min((currentTime - startTime) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = `${Math.round(target * eased)} / ${totalStr}`;
-                if (progress < 1) requestAnimationFrame(update);
-            }
-            requestAnimationFrame(update);
-        }
-
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !hasAnimated) {
-                    hasAnimated = true;
-                    animateCount(countSpan as HTMLElement, targetCount, total!);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        counterObserver.observe(scarcityText.closest('.scarcity-container') || scarcityText);
     });
 </script>
 
@@ -1285,9 +1257,9 @@ const faqSchema = {
 
     .direct-downloads-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        max-width: 960px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        max-width: 1180px;
         margin: 3rem auto 0;
         padding: 0 2rem;
     }
@@ -1412,7 +1384,7 @@ const faqSchema = {
         transform: translateY(-3px);
     }
 
-    .faq-item h4 {
+    .faq-item h3 {
         margin-bottom: 1rem;
         font-size: 1.25rem;
         line-height: 1.4;
@@ -1421,7 +1393,7 @@ const faqSchema = {
         gap: 0.75rem;
     }
 
-    .faq-item h4::before {
+    .faq-item h3::before {
         content: '?';
         display: flex;
         align-items: center;
@@ -1533,6 +1505,7 @@ const faqSchema = {
         .hero-content { gap: 3rem; }
         .hero-carousel { width: 100%; }
         .hero-image { transform: none; }
+        .direct-downloads-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 768px) {
@@ -1558,13 +1531,13 @@ const faqSchema = {
     .latest-video-section { padding: 5rem 0; }
     .latest-video-sub { max-width: 60ch; margin: 0.75rem auto 0; opacity: 0.8; line-height: 1.6; }
     .latest-video-wrap { max-width: 860px; margin: 2rem auto 0; }
-    .latest-video-player, .latest-video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(127,127,127,0.25); border-radius: 14px; overflow: hidden; background: #000; padding: 0; position: relative; cursor: pointer; }
+    .latest-video-player, .latest-video-wrap :global(.latest-video-frame) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 1px solid rgba(127,127,127,0.25); border-radius: 14px; overflow: hidden; background: #000; padding: 0; position: relative; cursor: pointer; }
     .latest-video-player img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
     .latest-video-player:hover img { transform: scale(1.03); }
     .latest-video-play { position: absolute; inset: 0; margin: auto; width: 72px; height: 50px; border-radius: 12px; background: rgba(0,0,0,0.65); }
     .latest-video-play::after { content: ''; position: absolute; left: 29px; top: 14px; border-style: solid; border-width: 11px 0 11px 20px; border-color: transparent transparent transparent #fff; }
     .latest-video-player:hover .latest-video-play { background: #e62117; }
-    .latest-video-frame { border: 0; }
+    .latest-video-wrap :global(.latest-video-frame) { border: 0; }
     .latest-video-title { margin: 1rem 0 0.25rem; font-weight: 600; text-align: center; }
     .latest-video-more { margin: 0; text-align: center; font-size: 0.95rem; opacity: 0.8; }
 </style>

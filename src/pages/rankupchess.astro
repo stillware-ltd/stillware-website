@@ -134,8 +134,10 @@ const appSchema = {
   name: 'RankUp Chess',
   alternateName: 'RankUp',
   url: 'https://www.stillwareltd.com/rankupchess/',
+  image: 'https://www.stillwareltd.com/og/rankupchess-default.png',
   description: 'Offline chess academy for kids: 68 voiced lessons, more than 30,000 puzzles and 12 bot friends from 400 to 2400 Elo. Free to play forever, with a one-time unlock. No ads, no subscription.',
   applicationCategory: 'GameApplication',
+  award: 'Google Play Expert Approved (Ages 6+)',
   operatingSystem: 'iOS, Android, Windows, macOS',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
   publisher: { '@id': 'https://www.stillwareltd.com/#organization' },
@@ -179,8 +181,12 @@ const faqSchema = {
 
 <Layout
   title="RankUp Chess — The Offline Chess Academy for Kids"
-  description="Offline chess academy for kids: 68 voiced lessons, 30,000+ puzzles and 12 bot friends. Free to play forever, one payment unlocks it all. No ads, no subscription."
+  description="Offline chess academy for kids: 68 voiced lessons, 30,000+ puzzles and 12 bot friends. Free forever, one payment unlocks all. No ads or subscription."
   canonical="https://www.stillwareltd.com/rankupchess/"
+  ogImage="https://www.stillwareltd.com/og/rankupchess-default.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  breadcrumbs={[{ name: 'RankUp Chess', href: '/rankupchess/' }]}
 >
     <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

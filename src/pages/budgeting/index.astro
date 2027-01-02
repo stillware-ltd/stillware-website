@@ -47,6 +47,11 @@ const sections: { id: string; title: string; answer: string; rows: Row[] }[] = [
       { q: 'Which budgeting app works without internet?', slug: 'budgeting-app-that-works-without-internet' },
       { q: 'Which budgeting apps have no subscription?', slug: 'best-budgeting-apps-without-subscription-2026' },
       { q: 'What are the best Microsoft Money alternatives?', slug: 'microsoft-money-alternatives' },
+      { q: 'What are the best Quicken alternatives with no subscription?', slug: 'quicken-alternatives-no-subscription' },
+      { q: 'What are the best Mint alternatives with no subscription?', slug: 'mint-alternatives-no-subscription' },
+      { q: 'What are the best EveryDollar alternatives with no subscription?', slug: 'everydollar-alternatives-no-subscription' },
+      { q: 'What are the best Monarch Money alternatives with one-time pricing?', slug: 'monarch-money-alternatives-one-time-payment' },
+      { q: 'Which offline budget app works on Mac?', slug: 'best-offline-budget-app-for-mac' },
       { q: 'How do the private budgeting apps compare?', slug: 'privacy-first-budgeting-apps-compared-2026' },
     ],
   },
@@ -148,6 +153,9 @@ const TITLE = 'Budgeting Guide: Zero-Based, Envelopes and UK Examples';
 <Layout
   title={TITLE}
   description="A budgeting guide to zero-based and envelope budgeting: apps and alternatives, budgeting on your income, saving, debt, free calculators and UK worked examples."
+  ogImage="https://www.stillwareltd.com/og/budgeting-hub.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
   breadcrumbs={[{ name: 'Budgeting guide', href: '/budgeting/' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -160,7 +168,7 @@ const TITLE = 'Budgeting Guide: Zero-Based, Envelopes and UK Examples';
     </div>
   </header>
 
-  <main class="bg-content">
+  <div class="bg-content">
     <div class="container bg-narrow">
       <nav class="bg-toc" aria-label="Sections of the budgeting guide">
         <strong>In this guide</strong>
@@ -228,7 +236,7 @@ const TITLE = 'Budgeting Guide: Zero-Based, Envelopes and UK Examples';
         <StoreLinks />
       </section>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <style>

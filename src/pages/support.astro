@@ -3,12 +3,27 @@ import Layout from '../layouts/Layout.astro';
 import { GUIDES } from '../data/guides';
 // Help for both apps (31 Oct 2026): the two app guides first, then RankUp Chess and Zeroed help. A protected page
 // (seo/protected-urls.txt): URL, title and H1 unchanged; words added and out-of-date Zeroed lines corrected, none cut.
+const supportFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Does RankUp Chess need the internet?', acceptedAnswer: { '@type': 'Answer', text: 'No. Lessons, puzzles and bots all work offline.' } },
+    { '@type': 'Question', name: 'How do I restore a RankUp Chess purchase on another device?', acceptedAnswer: { '@type': 'Answer', text: 'On the unlock screen, tap Restore Purchase; bought on a different kind of device, sign in there with the email you bought with.' } },
+    { '@type': 'Question', name: 'How do I set a time limit in RankUp Chess?', acceptedAnswer: { '@type': 'Answer', text: 'Open Settings → Healthy play to set a daily limit, a bedtime and break reminders.' } },
+    { '@type': 'Question', name: 'How does Zeroed sync without servers?', acceptedAnswer: { '@type': 'Answer', text: 'Through your personal Google Drive. We never see your data.' } },
+    { '@type': 'Question', name: 'What if I switch phones with Zeroed?', acceptedAnswer: { '@type': 'Answer', text: 'Turn on Google Drive Sync, sign into the same Google account, enter your budget password, and Zeroed picks up where you left off. No sync? Settings → Backups → Save a copy elsewhere, then Restore from a file.' } },
+    { '@type': 'Question', name: 'Can two people share one Zeroed budget?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Sign both devices in to the same Google account, turn on Google Drive Sync and use the same password. The later save wins, and there are no separate permissions for each person. The steps are in Settings → Cloud Sync → Share this budget with someone in your household.' } },
+    { '@type': 'Question', name: 'What if I forgot my Zeroed password?', acceptedAnswer: { '@type': 'Answer', text: 'Nobody can reset it, not even us: it is the only key to your encrypted budget. Write it down when you create a budget.' } },
+  ],
+};
 ---
 
 <Layout
   title="Support — Stillware Ltd"
   description="Get help with Stillware apps: free guides to RankUp Chess and Zeroed (read online or print), Google Drive sync setup, data export, and common questions."
+  breadcrumbs={[{ name: 'Support', href: '/support/' }]}
 >
+    <script type="application/ld+json" set:html={JSON.stringify(supportFaqSchema)} />
     <header class="support-hero">
         <div class="container">
             <h1>Support</h1>

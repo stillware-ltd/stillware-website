@@ -58,7 +58,9 @@ const canonicalURL = withTrailingSlash(canonical || new URL(Astro.url.pathname, 
 // Never an SVG: Google, Facebook, LinkedIn and X do not render one as a preview, so an SVG falls back to the default raster.
 const ogImageIsSvg = !!ogImage && /\.svg$/i.test(ogImage.split(/[?#]/)[0]);
 const usableOgImage = ogImage && !ogImageIsSvg ? ogImage : undefined;
-const ogImageURL = new URL(usableOgImage || '/StillwareLtd_logo.png', Astro.site).href;
+const ogImageURL = new URL(usableOgImage || '/og/stillware-brand.png', Astro.site).href;
+const resolvedOgWidth = usableOgImage ? ogImageWidth : 1200;
+const resolvedOgHeight = usableOgImage ? ogImageHeight : 630;
 const iso = (d?: string | Date) => (d ? new Date(d).toISOString() : undefined);
 
 // One entity graph on every page: the company and the site it publishes. Pages add their own nodes (SoftwareApplication,
@@ -163,8 +165,8 @@ const breadcrumbSchema = breadcrumbs.length
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    {usableOgImage && ogImageWidth && ogImageHeight && <meta property="og:image:width" content={String(ogImageWidth)} />}
-    {usableOgImage && ogImageWidth && ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
+    {resolvedOgWidth && resolvedOgHeight && <meta property="og:image:width" content={String(resolvedOgWidth)} />}
+    {resolvedOgWidth && resolvedOgHeight && <meta property="og:image:height" content={String(resolvedOgHeight)} />}
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content={ogType} />
     {ogType === 'article' && published && <meta property="article:published_time" content={iso(published)} />}
@@ -192,8 +194,11 @@ const breadcrumbSchema = breadcrumbs.length
     {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header currentPath={Astro.url.pathname} />
-    <slot />
+    <main id="main-content" tabindex="-1">
+        <slot />
+    </main>
     <Footer />
 
     <script is:inline>

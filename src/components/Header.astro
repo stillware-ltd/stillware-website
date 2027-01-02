@@ -13,17 +13,26 @@ const navLinks = [
   { href: '/support/', label: 'Support' },
 ];
 
+// Context-aware primary CTA so visitors on RankUp Chess or Held pages see the relevant product action.
+const normPath = currentPath.replace(/\/?$/, '/');
+const headerCta =
+  normPath.startsWith('/rankupchess/') || normPath.startsWith('/chess/') || normPath.startsWith('/videos/rankupchess/')
+    ? { href: '/rankupchess/', label: 'Get RankUp Chess' }
+    : normPath.startsWith('/held/')
+      ? { href: '/held/', label: 'Explore Held' }
+      : { href: '/zeroed/', label: 'Get Zeroed' };
+
 // Hrefs end in "/" (Netlify 301s the slashless form); normalise the current path the same way
 // so the active state also works under the dev server, which does not add the slash.
 function isActive(href: string): boolean {
-  return currentPath.replace(/\/?$/, '/').startsWith(href);
+  return normPath.startsWith(href);
 }
 ---
 
-<nav class="navbar glass-nav">
+<nav class="navbar glass-nav" aria-label="Main navigation">
     <div class="nav-container">
         <a href="/" class="logo-group">
-            <img src="/StillwareLtd_logo-150.webp" alt="Stillware Ltd" class="logo-img" width="74" height="85" />
+            <img src="/StillwareLtd_logo-150.webp" alt="Stillware Ltd" class="logo-img" width="49" height="56" />
             <div class="logo-text">
                 <span class="logo-company">Stillware Ltd</span>
                 <span class="logo-slogan">Software that respects you.</span>
@@ -35,41 +44,53 @@ function isActive(href: string): boolean {
                     {link.label}
                 </a>
             ))}
-            <a href="/zeroed/" class="btn-secondary-small">Get Zeroed</a>
+            <a href={headerCta.href} class="btn-secondary-small">{headerCta.label}</a>
         </div>
-        <button class="hamburger-btn" aria-label="Open menu"><span></span></button>
+        <button class="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel"><span></span></button>
     </div>
 </nav>
 
 <!-- Mobile Nav -->
 <div class="mobile-nav-overlay"></div>
-<nav class="mobile-nav-panel">
+<nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation">
     {navLinks.map(link => (
         <a href={link.href}>{link.label}</a>
     ))}
-    <a href="/zeroed/" class="btn-primary">Get Zeroed</a>
+    <a href={headerCta.href} class="btn-primary">{headerCta.label}</a>
 </nav>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const hamburgerBtn = document.querySelector('.hamburger-btn');
-        const mobilePanel = document.querySelector('.mobile-nav-panel');
-        const mobileOverlay = document.querySelector('.mobile-nav-overlay');
+        const hamburgerBtn = document.querySelector<HTMLButtonElement>('.hamburger-btn');
+        const mobilePanel = document.querySelector<HTMLElement>('.mobile-nav-panel');
+        const mobileOverlay = document.querySelector<HTMLElement>('.mobile-nav-overlay');
 
         if (hamburgerBtn && mobilePanel && mobileOverlay) {
+            function setMenu(open: boolean) {
+                hamburgerBtn!.classList.toggle('active', open);
+                mobilePanel!.classList.toggle('active', open);
+                mobileOverlay!.classList.toggle('active', open);
+                hamburgerBtn!.setAttribute('aria-expanded', open ? 'true' : 'false');
+                hamburgerBtn!.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+
             function toggleMenu() {
-                hamburgerBtn!.classList.toggle('active');
-                mobilePanel!.classList.toggle('active');
-                mobileOverlay!.classList.toggle('active');
-                document.body.style.overflow = mobilePanel!.classList.contains('active') ? 'hidden' : '';
+                setMenu(!mobilePanel!.classList.contains('active'));
             }
 
             hamburgerBtn.addEventListener('click', toggleMenu);
-            mobileOverlay.addEventListener('click', toggleMenu);
+            mobileOverlay.addEventListener('click', () => setMenu(false));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobilePanel.classList.contains('active')) {
+                    setMenu(false);
+                    hamburgerBtn.focus();
+                }
+            });
 
             mobilePanel.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
-                    if (mobilePanel!.classList.contains('active')) toggleMenu();
+                    if (mobilePanel!.classList.contains('active')) setMenu(false);
                 });
             });
         }
@@ -83,7 +104,7 @@ function isActive(href: string): boolean {
         left: 0;
         width: 100%;
         z-index: 1000;
-        padding: 1rem 2rem;
+        padding: 0.6rem 2rem;
         transition: all 0.3s ease;
     }
 
@@ -111,7 +132,7 @@ function isActive(href: string): boolean {
     }
 
     .logo-img {
-        height: 85px;
+        height: 56px;
         width: auto;
         display: block;
         transition: height 0.3s ease;

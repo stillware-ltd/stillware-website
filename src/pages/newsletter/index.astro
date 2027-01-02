@@ -28,8 +28,9 @@ const faqSchema = {
 
 <Layout
   title="The Stillware Newsletter: Join the Rebellion"
-  description="One email when Stillware ships something: a new version of Zeroed or RankUp Chess, a free printable and the dates that matter. At most monthly, no tracking pixels."
+  description="One email when Stillware ships a new Zeroed or RankUp Chess version, free printable, or key date. At most once a month, no tracking pixels."
   canonical="https://www.stillwareltd.com/newsletter/"
+  breadcrumbs={[{ name: 'Newsletter', href: '/newsletter/' }]}
 >
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 

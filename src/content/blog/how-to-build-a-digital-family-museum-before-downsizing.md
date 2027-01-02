@@ -1,5 +1,6 @@
 ---
 title: "How to Build a Digital Family Museum Before Downsizing in 2025"
+seoTitle: "How to Build a Digital Family Museum Before Downsizing"
 date: 2026-07-07
 updated: 2026-10-07
 description: "How to build a digital family museum before you downsize: photograph each keepsake, record its story in the owner's voice and keep it offline on a USB drive."

@@ -190,6 +190,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # Cache static assets. Astro writes hashed CSS/JS to /_astro/ (not /assets/), so the file name changes
 # whenever the content does and a year-long immutable cache is safe.

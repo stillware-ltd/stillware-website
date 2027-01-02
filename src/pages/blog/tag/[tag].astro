@@ -46,8 +46,9 @@ function readingTime(wordCount?: number): string {
 
 <Layout
   title={`${tagName} — Stillware Ltd Blog`}
-  description={`Articles about ${tagName}. Thoughts on software ownership, privacy, and the anti-SaaS movement.`}
+  description={`Articles about ${tagName}. Guides on subscription-free budgeting, kids' chess, private investing, and local-first software.`}
   noindexFollow={thinTag}
+  breadcrumbs={[{ name: 'Blog', href: '/blog/' }, { name: tagName, href: `/blog/tag/${currentTagSlug}/` }]}
 >
     <header class="tag-hero">
         <div class="container">

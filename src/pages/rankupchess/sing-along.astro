@@ -56,9 +56,13 @@ const whoClass = { grown: 'ly-grown', kid: 'ly-kid', everyone: 'ly-all' } as Rec
 ---
 
 <Layout
-  title="Chess Song for Kids: Free Sing-Along and Classroom Kit | RankUp Chess"
-  description="Let the Whole Board Sing: a free chess song for kids that teaches how every piece moves. Free classroom kit with lyrics, a worksheet, answers and a colouring page."
+  title="Chess Song for Kids: Free Sing-Along & Classroom Kit"
+  description="Let the Whole Board Sing: a free chess song for kids teaching how every piece moves, with a free printable classroom kit of lyrics, worksheet and colouring."
   canonical="https://www.stillwareltd.com/rankupchess/sing-along/"
+  ogImage="https://www.stillwareltd.com/rankupchess-song/sing-along-video-1280.webp"
+  ogImageWidth={1280}
+  ogImageHeight={720}
+  breadcrumbs={[{ name: 'RankUp Chess', href: '/rankupchess/' }, { name: 'Sing-Along Kit', href: '/rankupchess/sing-along/' }]}
 >
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     {videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}

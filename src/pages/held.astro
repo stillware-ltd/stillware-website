@@ -156,9 +156,12 @@ const faqSchema = {
 ---
 
 <Layout
-  title="Held: Private Net Worth & Investment Portfolio Tracker — Pay Once, No Bank Logins"
-  description="Pay-once, offline investment portfolio tracker with true XIRR/TWR returns, FIRE sandbox, smart rebalancing, passive income studio, 15+ broker importers, and zero bank logins."
+  title="Held: Offline Net Worth & Portfolio Tracker (Pay Once)"
+  description="Pay-once, offline investment portfolio tracker with XIRR/TWR returns, FIRE sandbox, smart rebalancing, 15+ broker CSV importers, and zero bank logins."
   canonical="https://www.stillwareltd.com/held/"
+  ogImage="https://www.stillwareltd.com/og/held-default.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
   breadcrumbs={[{ name: 'Held', href: '/held/' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
@@ -197,7 +200,7 @@ const faqSchema = {
 
   <KeyFacts heading="Held at a glance" facts={keyFacts} accent="blue" />
 
-  <main class="held-content">
+  <div class="held-content">
     <div class="container held-wide">
       <section class="held-features">
         <h2 class="center">Built for long-term investors who check the math</h2>
@@ -259,7 +262,7 @@ const faqSchema = {
         <p>Read our <a href="/blog/kubera-alternatives-no-subscription/">2027 guide to Kubera alternatives without a subscription</a> (including a 5-year cost breakdown and migration guide), or our side-by-side comparison of <a href="/blog/portfolio-tracker-sharesight-kubera-portfolio-performance-compared/">Sharesight, Kubera and Portfolio Performance</a>.</p>
       </section>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <style>

@@ -1,11 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/seo.mjs';
+
+const appsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${SITE}/apps/#page`,
+  url: `${SITE}/apps/`,
+  name: 'Stillware Apps: Zeroed, RankUp Chess and Held',
+  isPartOf: { '@id': `${SITE}/#website` },
+  publisher: { '@id': `${SITE}/#organization` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Stillware Pay-Once Apps',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Zeroed: Offline Budget Planner', url: `${SITE}/zeroed/` },
+      { '@type': 'ListItem', position: 2, name: 'RankUp Chess: Offline Chess Academy for Kids', url: `${SITE}/rankupchess/` },
+      { '@type': 'ListItem', position: 3, name: 'Held: Offline Net Worth & Portfolio Tracker', url: `${SITE}/held/` },
+    ],
+  },
+};
 ---
 
 <Layout
   title="Stillware Apps: Zeroed Budget Planner and RankUp Chess"
   description="Stillware's apps: Zeroed, an offline zero-based budget planner, and RankUp Chess, an offline chess academy for kids. Pay once, no subscription."
+  breadcrumbs={[{ name: 'Apps', href: '/apps/' }]}
 >
+    <script type="application/ld+json" set:html={JSON.stringify(appsSchema)} />
     <header class="apps-hero">
         <div class="container">
             <h1>Our Apps</h1>

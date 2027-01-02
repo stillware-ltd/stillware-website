@@ -67,6 +67,9 @@ const schema = {
 <Layout
   title="13 Checkmate Patterns in Chess: Diagrams, Names & Puzzles"
   description="All 13 named chess checkmate patterns explained with board diagrams, worked puzzles and free printable sheets: back-rank, Arabian, swallow's tail & more."
+  ogImage="https://www.stillwareltd.com/og/checkmate-patterns.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
   breadcrumbs={[{ name: 'Checkmate patterns', href: '/chess/checkmate-patterns/' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -79,7 +82,7 @@ const schema = {
     </div>
   </header>
 
-  <main class="cmp-content">
+  <div class="cmp-content">
     <div class="container cmp-narrow">
       <section aria-labelledby="pattern-guides">
         <h2 id="pattern-guides">Checkmate pattern guides</h2>
@@ -147,7 +150,7 @@ const schema = {
         <p><a href="/rankupchess/" class="btn-primary">See RankUp Chess</a> <a href="/tools/chess-vision-offline-puzzles/" class="cmp-link">50 free printable puzzles (PDF)</a> &middot; <a href="/blog/best-offline-chess-puzzles-for-kids/" class="cmp-link">Best offline chess puzzles for kids</a></p>
       </section>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <style>

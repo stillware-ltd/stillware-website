@@ -5,6 +5,9 @@ import Layout from '../../layouts/Layout.astro';
 <Layout
   title="True Hourly Wage Calculator: What Do You Really Earn?"
   description="Calculate your real hourly wage after commuting, overtime, work clothes, and hidden costs. Free instant calculator — no sign-up required."
+  ogImage="https://www.stillwareltd.com/og/tools-default.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
   breadcrumbs={[{ name: 'Tools', href: '/tools/' }, { name: 'True Hourly Wage Calculator', href: '/tools/true-hourly-wage-calculator/' }]}
 >
   <header class="tool-hero">
@@ -19,6 +22,7 @@ import Layout from '../../layouts/Layout.astro';
 
   <section class="calculator-section">
     <div class="container">
+      <h2 class="sr-only">True hourly wage calculator and breakdown</h2>
       <div class="calculator-layout">
         <form id="wage-form" class="calc-form">
           <div class="form-group">

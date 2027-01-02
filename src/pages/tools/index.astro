@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../lib/seo.mjs';
 
 const frictionlessTools = [
   {
@@ -74,7 +75,7 @@ const frictionlessTools = [
   },
 ];
 
-const gatedTools: { title: string; slug: string; href?: string; description: string; icon: string; tag: string }[] = [
+const printableTools: { title: string; slug: string; href?: string; description: string; icon: string; tag: string }[] = [
   {
     title: 'Grown-up vs Child Chess Puzzles',
     slug: 'rankupchess-puzzles',
@@ -133,16 +134,46 @@ const tradesTools = [
     cta: 'Get the Template',
   },
 ];
+const allToolItems = [
+  ...frictionlessTools.map((t) => ({ name: t.title, url: `${SITE}/tools/${t.slug}/` })),
+  ...printableTools.map((t) => ({ name: t.title, url: `${SITE}${t.href ?? `/tools/${t.slug}/`}` })),
+  ...tradesTools.map((t) => ({ name: t.title, url: `${SITE}${t.href}` })),
+];
+const toolsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${SITE}/tools/#page`,
+  url: `${SITE}/tools/`,
+  name: 'Free Budget Calculators and Printables',
+  description: 'Free browser-only budget calculators, printable chess puzzles, cash envelope ledgers, and UK trade quote templates. No sign-up required.',
+  isPartOf: { '@id': `${SITE}/#website` },
+  publisher: { '@id': `${SITE}/#organization` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Free Stillware Tools & Printables',
+    itemListElement: allToolItems.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  },
+};
 ---
 
 <Layout
   title="Free Budget Calculators and Printables | Stillware Ltd"
   description="Free budget calculators and printables: debt payoff, zero-based budget, 50/30/20, emergency fund, savings goal, net worth and more. No sign-up."
+  ogImage="https://www.stillwareltd.com/og/tools-default.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  breadcrumbs={[{ name: 'Tools', href: '/tools/' }]}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(toolsSchema)} />
   <header class="tools-hero">
     <div class="container">
       <h1>Free Tools & Resources</h1>
-      <p>Calculators you can use instantly. Printables you'll actually keep. No sign-up required for calculators — just answers.</p>
+      <p>Calculators you can use instantly. Printables you'll actually keep. No sign-up or email required — just answers and direct downloads.</p>
     </div>
   </header>
 
@@ -172,10 +203,10 @@ const tradesTools = [
     <div class="container">
       <div class="section-header">
         <h2>Printable Resources</h2>
-        <p class="section-subtitle">High-quality PDFs sent straight to your inbox. Print them as many times as you like.</p>
+        <p class="section-subtitle">Instant free PDF downloads — no email or sign-up required. Print them as many times as you like.</p>
       </div>
       <div class="tools-grid three-col">
-        {gatedTools.map(tool => (
+        {printableTools.map(tool => (
           <a href={tool.href ?? `/tools/${tool.slug}/`} class="tool-card gated reveal">
             <span class="tool-tag gated-tag">{tool.tag}</span>
             <div class="tool-icon" set:html={tool.icon} />

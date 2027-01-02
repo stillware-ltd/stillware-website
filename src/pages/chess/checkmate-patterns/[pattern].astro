@@ -68,6 +68,9 @@ const faqSchema = {
 <Layout
   title={pattern.title}
   description={pattern.description}
+  ogImage="https://www.stillwareltd.com/og/checkmate-patterns.png"
+  ogImageWidth={1200}
+  ogImageHeight={630}
   breadcrumbs={[
     { name: 'Checkmate patterns', href: '/chess/checkmate-patterns/' },
     { name: pattern.name, href: `/chess/checkmate-patterns/${pattern.id}/` },
@@ -87,7 +90,7 @@ const faqSchema = {
     </div>
   </header>
 
-  <main class="pp-content">
+  <div class="pp-content">
     <div class="container pp-narrow">
       <section class="pp-glance" aria-labelledby="glance">
         <h2 id="glance">{pattern.name} at a glance</h2>
@@ -194,7 +197,7 @@ const faqSchema = {
         Puzzle positions come from the <a href="https://database.lichess.org/#puzzles" rel="noopener">Lichess open puzzle database</a> (CC0).
       </p>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <style>

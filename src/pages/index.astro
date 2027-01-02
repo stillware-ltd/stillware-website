@@ -381,16 +381,19 @@ const guideHubs = [
         margin: 0 auto;
     }
 
-    .guide-hubs,
+    .guide-hubs {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
     .guide-cards {
         list-style: none;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
-    }
-
-    .guide-hubs {
-        margin-bottom: 1.5rem;
     }
 
     .guide-hub,
@@ -578,6 +581,6 @@ const guideHubs = [
     }
 
     @media (min-width: 769px) and (max-width: 1024px) {
-        .guide-cards { grid-template-columns: repeat(2, 1fr); }
+        .guide-hubs, .guide-cards { grid-template-columns: repeat(2, 1fr); }
     }
 </style>

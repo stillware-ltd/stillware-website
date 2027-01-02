@@ -3,6 +3,8 @@ title: "What Is Local First Software Movement Guide 2026"
 date: 2026-04-13
 description: "Understand the local-first software movement in 2026. Learn why your device should be the server, not a viewport, and how it changes privacy, cost, and control."
 author: "Stillware Team"
+pillar: "guide"
+appCluster: "general"
 wordCount: 1426
 heroImage: "/blog/images/what-is-local-first-software-movement-guide-2026/hero.webp"
 ---
