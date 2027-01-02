@@ -106,6 +106,13 @@ const CHESS_TOP_SLUGS = new Set([
   'chesskid-alternatives-no-subscription',
 ]);
 const chessTop = CHESS_TOP_SLUGS.has(post.slug);
+// High-traffic parent guides (not chess-specific) where readers share the exact anti-subscription,
+// skill-building screen-time mindset: show a visual RankUp Chess product card right after the opening answer.
+const PARENT_RANKUP_SLUGS = new Set([
+  'best-gamified-chore-tracker-for-kids-no-subscription',
+  'best-creative-apps-kids-screen-time-alternatives',
+]);
+const parentRankupTop = PARENT_RANKUP_SLUGS.has(post.slug);
 // Pages that open with the app itself: a button for the visitor's platform in the header and an app screenshot instead of
 // the stock photo (install strategy of 22 Dec 2026, Move 3a).
 // The hero photo stays the page's share and schema picture, so it must also appear in the article body.
@@ -330,6 +337,27 @@ const faqSchema = faqItems.length >= 2 ? {
                         <p class="chess-store-top-note">Free to play forever on iPhone, iPad, Android, Windows and Mac. One optional payment unlocks the whole academy. <a href="/rankupchess/">See what&rsquo;s inside</a> &middot; <a href="/tools/chess-vision-offline-puzzles/">Free printable puzzles</a></p>
                     </div>
                 </AfterOpeningAnswer>
+            ) : parentRankupTop ? (
+                <AfterOpeningAnswer>
+                    <Content />
+                    <aside slot="insert" class="parent-rankup-card" data-cta-slot="store-top" aria-label="RankUp Chess offline app for kids">
+                        <div class="prc-top">
+                            <div class="prc-copy">
+                                <span class="prc-eyebrow">Also from Stillware &middot; Skill-building screen time</span>
+                                <p class="prc-title">
+                                    <img src="/RankUpChess_logo-240.webp" alt="" width="34" height="34" class="prc-icon" loading="lazy" />
+                                    <strong>RankUp Chess — Offline Chess Academy for Kids</strong>
+                                </p>
+                                <p class="prc-desc">30,000+ puzzles, voiced lessons and gentle bots. 100% offline, zero ads, no subscription (free to start; one optional payment instead of $59+/yr).</p>
+                            </div>
+                            <a href="/rankupchess/" class="prc-shot-link" aria-label="See RankUp Chess">
+                                <img src="/rankupchess-screens/mac_0121_04_home-1040.webp" alt="RankUp Chess home screen with adventure lands and friendly bots" width="220" height="138" class="prc-shot" loading="lazy" />
+                            </a>
+                        </div>
+                        <RankupDownloads place="parent-article-top" heading="Download free on your device" tone="slate" />
+                        <p class="chess-store-top-note"><a href="/rankupchess/">See what&rsquo;s inside</a> &middot; <a href="/tools/chess-vision-offline-puzzles/">50 free printable chess puzzles (PDF)</a> &middot; <a href="/rankupchess/puzzles/">Grown-up vs child sheets</a></p>
+                    </aside>
+                </AfterOpeningAnswer>
             ) : (
                 <Content />
             )}
@@ -390,7 +418,7 @@ const faqSchema = faqItems.length >= 2 ? {
                 </div>
             </div>
         )}
-        {isChessPromo && (
+        {isChessPromo && !parentRankupTop && (
             <div class="article-early-cta" data-cta-slot="article-early" hidden>
                 <p>Also from us, for kids' screen time: <strong>RankUp Chess</strong>, an offline chess academy. Free to play, no ads, no subscription.</p>
                 <div class="early-cta-links">
@@ -434,13 +462,16 @@ const faqSchema = faqItems.length >= 2 ? {
             </div>
         )}
         {(isChess || isChessPromo) && (
-            <div class="product-cta-banner chess-cta-banner">
+            <div class="product-cta-banner chess-cta-banner" data-cta-slot="article-end">
                 <div class="product-cta-inner">
                     <h3>Try RankUp Chess — The Offline Chess Academy for Kids</h3>
                     <p>30,000+ puzzles, 10-tier AI, interactive lessons. 100% offline. No subscriptions, no ads, no data harvesting.</p>
-                    <div class="product-cta-actions">
-                        <a href="/rankupchess/" class="btn-primary chess-btn">Explore RankUp Chess</a>
-                        <a href="/tools/chess-vision-offline-puzzles/" class="early-cta-plain" style="color: #fff; text-decoration: underline; text-underline-offset: 3px;">50 Free Printable Puzzles (PDF)</a>
+                    <div class="chess-end-downloads">
+                        <RankupDownloads place="article-end" tone="rankup" align="center" />
+                    </div>
+                    <div class="product-cta-actions" style="margin-top: 1.1rem;">
+                        <a href="/rankupchess/" class="early-cta-plain" style="color: #fff; text-decoration: underline; text-underline-offset: 3px;">Explore RankUp Chess</a>
+                        <a href="/tools/chess-vision-offline-puzzles/" class="early-cta-plain" style="color: #fde68a; text-decoration: underline; text-underline-offset: 3px;">50 Free Printable Puzzles (PDF)</a>
                     </div>
                 </div>
             </div>
@@ -497,6 +528,8 @@ const faqSchema = faqItems.length >= 2 ? {
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Tracking net worth without bank logins?" promise="One email when Held lands on macOS, iOS, and the Microsoft Store — plus one reminder before the $44.99 founder price ends on 19 March 2027." tone="dark" align="center" />
                 ) : appCluster === 'zeroed' ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading="Budgeting without a subscription?" promise="One email when Zeroed ships something, a free budgeting printable or calculator, and one reminder before the founder price ends on 14 February 2027." tone="dark" align="center" />
+                ) : post.slug === 'best-gamified-chore-tracker-for-kids-no-subscription' ? (
+                    <NewsletterSignup placement={`post-${post.slug}`} heading="Want an offline, pay-once kids' app when we ship one?" promise="For grown-ups: one email when we ship a new offline kids' app, free printable chess sheets, or RankUp Chess updates." tone="dark" align="center" />
                 ) : (isChess || isChessPromo) ? (
                     <NewsletterSignup placement={`post-${post.slug}`} heading={isChessPromo ? 'Free offline printables & kid-safe apps' : 'Teaching a child chess?'} promise="For grown-ups: one email when RankUp Chess ships something, the next free chess printable or song, and the dates that matter." tone="dark" align="center" />
                 ) : (
@@ -1533,6 +1566,92 @@ const faqSchema = faqItems.length >= 2 ? {
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
+    }
+
+    /* ── Visual RankUp Chess card on high-traffic parent guides ── */
+    .post-body :global(.parent-rankup-card) {
+        margin: 0 0 1.85rem;
+        padding: 1.25rem 1.35rem;
+        background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+        border: 1px solid #fcd34d;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .post-body :global(.prc-top) {
+        display: grid;
+        grid-template-columns: 1fr 200px;
+        gap: 1.15rem;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .post-body :global(.prc-eyebrow) {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #b45309;
+        background: rgba(245, 158, 11, 0.14);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        margin-bottom: 0.55rem;
+    }
+
+    .post-body :global(.prc-title) {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 0.45rem !important;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        color: #0f172a;
+    }
+
+    .post-body :global(.prc-icon) {
+        width: 34px !important;
+        height: 34px !important;
+        margin: 0 !important;
+        border-radius: 8px !important;
+        flex-shrink: 0;
+    }
+
+    .post-body :global(.prc-desc) {
+        margin: 0 !important;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #334155;
+    }
+
+    .post-body :global(.prc-shot-link) {
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .post-body :global(.prc-shot) {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .chess-end-downloads {
+        position: relative;
+        margin-top: 0.25rem;
+    }
+
+    @media (max-width: 680px) {
+        .post-body :global(.prc-top) {
+            grid-template-columns: 1fr;
+        }
+        .post-body :global(.prc-shot-link) {
+            max-width: 260px;
+        }
     }
 
     /* ── Responsive ── */

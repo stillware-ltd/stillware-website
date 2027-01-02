@@ -2,7 +2,7 @@
 title: "7 Best Gamified Chore Trackers for Kids (No Subscription)"
 seoTitle: "7 Best Gamified Chore Trackers for Kids (No Subscription)"
 date: 2026-05-17
-updated: 2027-01-01
+updated: 2027-01-02
 description: "7 gamified chore trackers for kids with no monthly fee: compare SimplChores ($1.99 once), iAllowance, OurHome, Habitica & printable charts. Prices checked."
 author: "Stillware Editorial"
 pillar: "comparison"
