@@ -1,0 +1,264 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const faqs = [
+  {
+    q: 'What is a sinking fund in budgeting?',
+    a: 'A sinking fund is money you set aside each month for a predictable, non-monthly expense — such as car MOT and repairs, annual insurance, Christmas, holidays, or home maintenance — so the bill is paid from cash rather than a credit card.',
+  },
+  {
+    q: 'How is a sinking fund different from an emergency fund?',
+    a: 'An emergency fund covers genuine surprises you cannot predict, such as job loss or an urgent medical trip. A sinking fund covers costs you know are coming (tyres, annual renewals, December gifts) even if you do not know the exact day.',
+  },
+  {
+    q: 'How many sinking funds should I start with?',
+    a: 'Most households start with 4 to 6 categories: Car Maintenance & Insurance, Christmas & Gifts, Holidays/Travel, Home Repairs, and Annual Subscriptions. Too many tiny pots add friction; start with the irregular bills that broke your budget last year.',
+  },
+  {
+    q: 'How do you calculate the monthly sinking fund amount?',
+    a: 'Divide each expected expense by the number of months until it is due. For example, £900 for Christmas due in 10 months requires £90 per month (or £20.77 per week). Add every category together to get your total monthly sinking fund transfer.',
+  },
+  {
+    q: 'Where should I keep sinking fund money?',
+    a: 'Keep sinking funds in an easy-access savings account separate from your everyday current account, and track each individual category balance inside an envelope budgeting app like Zeroed so you know exactly how much belongs to each goal.',
+  },
+];
+
+const related = [
+  { slug: 'zero-based-budget-calculator', title: 'Zero-Based Budget Calculator' },
+  { slug: 'emergency-fund-calculator', title: 'Emergency Fund Calculator' },
+  { slug: 'cash-envelope-ledgers', title: 'Cash Envelope Ledger Sheets (Free PDF)' },
+];
+
+const companion = [
+  { slug: 'sinking-funds-uk-total', title: 'Sinking Funds UK: What the Whole List Actually Costs a Month' },
+  { slug: 'sinking-funds-for-car-repairs', title: 'Sinking Funds for Car Repairs: What a UK Car Year Costs' },
+];
+---
+
+<ToolLayout
+  title="Sinking Funds Calculator & Printable Planner (Free)"
+  description="Free sinking funds calculator ($, £, €): turn annual car, Christmas, holiday & insurance bills into exact monthly and weekly savings targets. Print your plan."
+  heroTitle="Sinking Funds Calculator"
+  heroTagline="Turn lumpy annual bills — car repairs, Christmas, insurance, holidays — into calm monthly transfers. No sign-up, 100% private."
+  breadcrumbLabel="Sinking Funds Calculator"
+  faqs={faqs}
+  related={related}
+  companion={companion}
+  storeTop
+  ctaTitle="Track every sinking fund automatically — offline"
+  ctaText="Zeroed rolls leftover envelope balances forward automatically every month, so your car, Christmas, and holiday pots grow quietly on your device. Try free for 34 days, then $19.99 once until 14 Feb 2027 ($39.99 after)."
+  ctaLabel="Try Zeroed Free for 34 Days"
+>
+  <div class="calc-form">
+    <div class="form-group currency-group">
+      <label for="sf-currency">Currency</label>
+      <select id="sf-currency">
+        <option value="£" selected>£ GBP</option>
+        <option value="$">$ USD</option>
+        <option value="€">€ EUR</option>
+      </select>
+    </div>
+
+    <p class="field-hint" style="margin-bottom: 1rem;">Adjust the sample categories below or add your own irregular expenses. Enter the target cost and how many months you have to save.</p>
+
+    <div class="sf-header-row" aria-hidden="true">
+      <span>Category</span>
+      <span>Target Cost</span>
+      <span>Months</span>
+      <span></span>
+    </div>
+
+    <div id="sf-list" class="row-list">
+      <div class="sf-row">
+        <input type="text" class="sf-name" value="Car MOT, tyres & repairs" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="sf-cost" value="900" min="0" step="10" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>
+      <div class="sf-row">
+        <input type="text" class="sf-name" value="Annual car & home insurance" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="sf-cost" value="840" min="0" step="10" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>
+      <div class="sf-row">
+        <input type="text" class="sf-name" value="Christmas & birthdays" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="sf-cost" value="720" min="0" step="10" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>
+      <div class="sf-row">
+        <input type="text" class="sf-name" value="Summer holiday / travel" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="sf-cost" value="1500" min="0" step="25" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>
+      <div class="sf-row">
+        <input type="text" class="sf-name" value="Home maintenance & appliances" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="sf-cost" value="600" min="0" step="25" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>
+    </div>
+
+    <button type="button" id="sf-add" class="row-add">+ Add Sinking Fund Category</button>
+    <button type="button" id="sf-calc" class="btn-primary calc-btn">Calculate Monthly Transfers</button>
+  </div>
+
+  <div id="sf-results" class="results-panel">
+    <div class="result-card highlight">
+      <span class="result-label">Total Monthly Sinking Fund Transfer</span>
+      <span class="result-value" id="sf-total-monthly">£380.00 / mo</span>
+      <span class="result-sub" id="sf-total-weekly">£87.69 / week · £4,560.00 total across 5 categories</span>
+    </div>
+
+    <div class="result-table-wrap">
+      <table class="result-table" id="sf-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Target</th>
+            <th>Months</th>
+            <th>Per Month</th>
+            <th>Per Week</th>
+          </tr>
+        </thead>
+        <tbody id="sf-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="sf-print-row">
+      <button type="button" id="sf-print" class="btn-secondary">Print My Sinking Funds Plan</button>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>Why "unexpected" bills break most monthly budgets</h2>
+    <p><strong>The short answer:</strong> most budget blow-ups are not true emergencies — they are predictable annual costs (car servicing, insurance renewals, Christmas, school uniforms, boiler checks) that we forget to divide by 12. Putting those costs into sinking funds turns a £600 shock into a calm £50/month envelope.</p>
+
+    <h2>How to run sinking funds without opening 10 bank accounts</h2>
+    <p>You do not need a separate bank account for every goal. Keep all sinking fund cash in <strong>one</strong> high-interest easy-access savings account, transfer the single combined monthly figure from the calculator above on payday, and track each pot's exact balance inside your budget categories.</p>
+    <ul>
+      <li><strong>Step 1:</strong> List every non-monthly bill from the past 12 months of bank statements.</li>
+      <li><strong>Step 2:</strong> Divide each cost by the months remaining until it is due.</li>
+      <li><strong>Step 3:</strong> Automate one payday standing order into savings, and assign each category's share inside a zero-based budget app like <a href="/zeroed/">Zeroed</a> where unspent balances roll over automatically.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  const currEl = document.getElementById('sf-currency') as HTMLSelectElement;
+  const listEl = document.getElementById('sf-list')!;
+  const tbody = document.getElementById('sf-tbody')!;
+  const totalMonthlyEl = document.getElementById('sf-total-monthly')!;
+  const totalWeeklyEl = document.getElementById('sf-total-weekly')!;
+
+  const sym = () => currEl.value || '£';
+  const fmt = (n: number) => `${sym()}${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  function syncPrefixes() {
+    const s = sym();
+    listEl.querySelectorAll('.prefix').forEach((el) => (el.textContent = s));
+  }
+
+  function calculate() {
+    const rows = Array.from(listEl.querySelectorAll<HTMLElement>('.sf-row'));
+    let sumMonthly = 0;
+    let sumTarget = 0;
+    let count = 0;
+    const html: string[] = [];
+
+    for (const r of rows) {
+      const name = ((r.querySelector('.sf-name') as HTMLInputElement)?.value || 'Unnamed').trim();
+      const cost = Math.max(0, parseFloat((r.querySelector('.sf-cost') as HTMLInputElement)?.value || '0') || 0);
+      const months = Math.max(1, parseInt((r.querySelector('.sf-months') as HTMLInputElement)?.value || '12', 10) || 12);
+      if (cost <= 0) continue;
+      const monthly = cost / months;
+      const weekly = (monthly * 12) / 52;
+      sumMonthly += monthly;
+      sumTarget += cost;
+      count++;
+      html.push(
+        `<tr><td>${name.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]!))}</td><td>${fmt(cost)}</td><td>${months}</td><td><strong>${fmt(monthly)}</strong></td><td>${fmt(weekly)}</td></tr>`,
+      );
+    }
+
+    const sumWeekly = (sumMonthly * 12) / 52;
+    totalMonthlyEl.textContent = `${fmt(sumMonthly)} / mo`;
+    totalWeeklyEl.textContent = `${fmt(sumWeekly)} / week · ${fmt(sumTarget)} total across ${count} categor${count === 1 ? 'y' : 'ies'}`;
+    tbody.innerHTML = html.join('') || '<tr><td colspan="5">Enter at least one category above.</td></tr>';
+  }
+
+  currEl.addEventListener('change', () => {
+    syncPrefixes();
+    calculate();
+  });
+
+  document.getElementById('sf-add')!.addEventListener('click', () => {
+    listEl.insertAdjacentHTML(
+      'beforeend',
+      `<div class="sf-row">
+        <input type="text" class="sf-name" placeholder="e.g. Vet bills or new laptop" aria-label="Category name" />
+        <div class="input-prefix"><span class="prefix">${sym()}</span><input type="number" class="sf-cost" value="300" min="0" step="10" aria-label="Target cost" /></div>
+        <input type="number" class="sf-months" value="12" min="1" max="120" step="1" aria-label="Months until due" />
+        <button type="button" class="row-remove" aria-label="Remove category">&times;</button>
+      </div>`,
+    );
+    calculate();
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.row-remove');
+    if (btn) {
+      btn.closest('.sf-row')?.remove();
+      calculate();
+    }
+  });
+
+  listEl.addEventListener('input', calculate);
+  document.getElementById('sf-calc')!.addEventListener('click', () => {
+    calculate();
+    document.getElementById('sf-results')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('sf-print')!.addEventListener('click', () => window.print());
+
+  calculate();
+</script>
+
+<style>
+  .sf-header-row,
+  .sf-row {
+    display: grid;
+    grid-template-columns: 1fr 130px 85px auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .sf-header-row {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+    padding: 0 0.2rem;
+  }
+
+  .sf-print-row {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .sf-header-row { display: none; }
+    .sf-row { grid-template-columns: 1fr 1fr auto; }
+    .sf-row .sf-name { grid-column: 1 / -1; }
+  }
+
+  @media print {
+    :global(nav), :global(footer), .tool-hero, .calc-form, .sf-print-row, :global(.tool-article-section), :global(.tool-cta-section), :global(.tool-nl-section), :global(.tool-faq-section), :global(.related-section) {
+      display: none !important;
+    }
+  }
+</style>

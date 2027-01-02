@@ -1,0 +1,283 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const faqs = [
+  {
+    q: 'What is XIRR (Extended Internal Rate of Return)?',
+    a: 'XIRR is the annualized money-weighted rate of return for an investment with irregular deposits and withdrawals on specific calendar dates. Unlike simple percentage gain, XIRR weights every pound or dollar by how long it was actually invested.',
+  },
+  {
+    q: 'Why is my XIRR different from the percentage my broker shows?',
+    a: 'Most brokers show simple return (Total Gain ÷ Total Invested), which treats a £10,000 deposit made yesterday the same as £1,000 invested two years ago. XIRR accounts for exact deposit dates so you see what your money genuinely compounded at per year.',
+  },
+  {
+    q: 'How do I enter deposits, withdrawals and my current portfolio value?',
+    a: 'Enter contributions (money you put in) as negative numbers, withdrawals (money you took out) as positive numbers, and enter today’s current portfolio value as the final positive cashflow.',
+  },
+  {
+    q: 'Does XIRR work for multi-year ISA, SIPP, 401(k) or ETF portfolios?',
+    a: 'Yes. XIRR handles any number of irregular dates across months or decades, using exact ACT/365 day-count compounding — the same formula as Excel and Google Sheets =XIRR().',
+  },
+  {
+    q: 'When should I use XIRR vs. Time-Weighted Return (TWR)?',
+    a: 'Use XIRR to measure your personal wealth outcome (including the timing of your deposits). Use Time-Weighted Return (TWR) to compare your strategy fairly against an index benchmark like the S&P 500 or FTSE Global All Cap regardless of when you added cash.',
+  },
+];
+
+const related = [
+  { slug: 'portfolio-rebalancing-calculator', title: 'Smart "New Cash" Portfolio Rebalancer' },
+  { slug: 'compound-interest-calculator', title: 'Compound Interest Calculator' },
+  { slug: 'net-worth-calculator', title: 'Net Worth Calculator' },
+];
+---
+
+<ToolLayout
+  title="XIRR Calculator: True Investment Return (Free, Private)"
+  description="Free XIRR (money-weighted return) calculator ($, £, €): enter dated deposits, withdrawals and current portfolio value to see your true annual return."
+  heroTitle="True Investment Return (XIRR) Calculator"
+  heroTagline="Simple broker percentages mislead anyone who invests monthly. Enter your real deposit dates and current value to compute your exact annualized XIRR — 100% locally."
+  breadcrumbLabel="XIRR Calculator"
+  faqs={faqs}
+  related={related}
+  ctaTitle="Track XIRR & TWR across every broker — without bank logins"
+  ctaText="Held calculates exact money-weighted (XIRR) and time-weighted returns across all your ISAs, pensions, ETFs and shares from CSV imports — one portable encrypted file, pay once, no subscription."
+  ctaLabel="Explore Held"
+  newsletterHeading="Get Held launch access & offline investor tools"
+  newsletterPromise="One email when Held v1.0 launches (plus founder pricing) or when we ship a new free calculator. At most once a month."
+>
+  <Fragment slot="cta">
+    <h3>Track XIRR &amp; TWR across every broker — without bank logins</h3>
+    <p>Held imports CSVs from 15+ UK &amp; US brokers (Vanguard, HL, IBKR, Trading 212, AJ Bell, Fidelity, Schwab) and computes exact XIRR, TWR, dividends and FIRE projections in one encrypted file on your device.</p>
+    <a href="/held/" class="btn-primary pulse">Explore Held</a>
+    <span class="cta-price-note">Local-first · Pay once · Zero bank logins · Zero subscriptions.</span>
+  </Fragment>
+
+  <div class="calc-form">
+    <div class="form-group currency-group">
+      <label for="x-currency">Currency</label>
+      <select id="x-currency">
+        <option value="£" selected>£ GBP</option>
+        <option value="$">$ USD</option>
+        <option value="€">€ EUR</option>
+      </select>
+    </div>
+
+    <p class="field-hint" style="margin-bottom: 1rem;">Enter each deposit or withdrawal with its date. The sample below shows why adding a big deposit late in the year makes simple return look tiny compared to true XIRR.</p>
+
+    <div class="x-header-row" aria-hidden="true">
+      <span>Date</span>
+      <span>Type</span>
+      <span>Amount</span>
+      <span></span>
+    </div>
+
+    <div id="x-rows" class="row-list">
+      <div class="x-row">
+        <input type="date" class="x-date" value="2025-01-01" aria-label="Cashflow date" />
+        <select class="x-type" aria-label="Cashflow type">
+          <option value="deposit" selected>Deposit (In)</option>
+          <option value="withdrawal">Withdrawal (Out)</option>
+        </select>
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="x-amt" value="2000" min="0" step="10" aria-label="Amount" /></div>
+        <button type="button" class="row-remove" aria-label="Remove row">&times;</button>
+      </div>
+      <div class="x-row">
+        <input type="date" class="x-date" value="2025-06-01" aria-label="Cashflow date" />
+        <select class="x-type" aria-label="Cashflow type">
+          <option value="deposit" selected>Deposit (In)</option>
+          <option value="withdrawal">Withdrawal (Out)</option>
+        </select>
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="x-amt" value="3000" min="0" step="10" aria-label="Amount" /></div>
+        <button type="button" class="row-remove" aria-label="Remove row">&times;</button>
+      </div>
+      <div class="x-row">
+        <input type="date" class="x-date" value="2025-11-15" aria-label="Cashflow date" />
+        <select class="x-type" aria-label="Cashflow type">
+          <option value="deposit" selected>Deposit (In)</option>
+          <option value="withdrawal">Withdrawal (Out)</option>
+        </select>
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="x-amt" value="10000" min="0" step="10" aria-label="Amount" /></div>
+        <button type="button" class="row-remove" aria-label="Remove row">&times;</button>
+      </div>
+    </div>
+
+    <button type="button" id="x-add" class="row-add">+ Add Deposit or Withdrawal</button>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="x-end-date">Valuation Date</label>
+        <input type="date" id="x-end-date" value="2026-01-01" />
+      </div>
+      <div class="form-group">
+        <label for="x-end-val">Current Portfolio Value</label>
+        <div class="input-prefix">
+          <span class="prefix">£</span>
+          <input type="number" id="x-end-val" value="15650" min="0" step="10" />
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="x-calc" class="btn-primary calc-btn">Calculate True XIRR</button>
+    <p id="x-error" class="x-error" hidden></p>
+  </div>
+
+  <div id="x-results" class="results-panel">
+    <div class="result-card highlight">
+      <span class="result-label">Annualized Money-Weighted Return (XIRR)</span>
+      <span class="result-value" id="x-rate">—</span>
+      <span class="result-sub" id="x-rate-sub">Exact ACT/365 compounding across your real cashflow dates</span>
+    </div>
+    <div class="result-card">
+      <span class="result-label">Naive Simple Return (What Most Brokers Show)</span>
+      <span class="result-value" id="x-simple">—</span>
+      <span class="result-sub">Total profit ÷ net cash contributed (ignores timing)</span>
+    </div>
+    <div class="result-card good" id="x-profit-card">
+      <span class="result-label">Total Net Profit / Loss</span>
+      <span class="result-value" id="x-profit">—</span>
+      <span class="result-sub" id="x-totals"></span>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>Why simple broker percentages mislead regular investors</h2>
+    <p><strong>The short answer:</strong> simple return divides your total profit by every pound you ever deposited, treating money you added two weeks ago as if it sat in the market for two years. <strong>XIRR</strong> solves for the single annual compounding rate <code>r</code> where the net present value of all dated deposits, withdrawals and your ending balance equals zero.</p>
+    <p>Read our complete worked guide on <a href="/blog/xirr-vs-time-weighted-return-explained/">XIRR vs. Time-Weighted Return (TWR) explained</a> to see when to use each metric across multiple brokers.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { computeXIRR } from '../../lib/tool-math.mjs';
+
+  const currEl = document.getElementById('x-currency') as HTMLSelectElement;
+  const rowsEl = document.getElementById('x-rows')!;
+  const endDateEl = document.getElementById('x-end-date') as HTMLInputElement;
+  const endValEl = document.getElementById('x-end-val') as HTMLInputElement;
+  const errEl = document.getElementById('x-error')!;
+
+  const sym = () => currEl.value || '£';
+  const fmt = (n: number) => `${sym()}${Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  function syncPrefixes() {
+    const s = sym();
+    document.querySelectorAll('.input-prefix .prefix').forEach((el) => (el.textContent = s));
+  }
+
+  function calculate() {
+    errEl.hidden = true;
+    const cashflows: { date: string; amount: number }[] = [];
+    let totalIn = 0;
+    let totalOut = 0;
+
+    rowsEl.querySelectorAll<HTMLElement>('.x-row').forEach((r) => {
+      const date = (r.querySelector('.x-date') as HTMLInputElement)?.value;
+      const type = (r.querySelector('.x-type') as HTMLSelectElement)?.value;
+      const amt = Math.max(0, parseFloat((r.querySelector('.x-amt') as HTMLInputElement)?.value || '0') || 0);
+      if (!date || amt <= 0) return;
+      if (type === 'deposit') {
+        totalIn += amt;
+        cashflows.push({ date, amount: -amt });
+      } else {
+        totalOut += amt;
+        cashflows.push({ date, amount: amt });
+      }
+    });
+
+    const endDate = endDateEl.value;
+    const endVal = Math.max(0, parseFloat(endValEl.value || '0') || 0);
+    if (endDate && endVal > 0) {
+      cashflows.push({ date: endDate, amount: endVal });
+    }
+
+    const xirr = computeXIRR(cashflows);
+    const netInvested = totalIn - totalOut;
+    const profit = endVal + totalOut - totalIn;
+    const simple = netInvested > 0 ? (profit / netInvested) * 100 : 0;
+
+    if (xirr === null) {
+      errEl.textContent = 'Enter at least one deposit dated earlier than your valuation date, plus a positive current portfolio value.';
+      errEl.hidden = false;
+      document.getElementById('x-rate')!.textContent = '—';
+      return;
+    }
+
+    document.getElementById('x-rate')!.textContent = `${xirr >= 0 ? '+' : ''}${(xirr * 100).toFixed(2)}% / yr`;
+    document.getElementById('x-simple')!.textContent = `${simple >= 0 ? '+' : ''}${simple.toFixed(2)}%`;
+    document.getElementById('x-profit')!.textContent = `${profit >= 0 ? '+' : '-'}${fmt(profit)}`;
+    document.getElementById('x-totals')!.textContent = `Deposited ${fmt(totalIn)} · Withdrew ${fmt(totalOut)} · Ending value ${fmt(endVal)}`;
+    const card = document.getElementById('x-profit-card')!;
+    card.classList.toggle('good', profit >= 0);
+    card.classList.toggle('bad', profit < 0);
+  }
+
+  currEl.addEventListener('change', () => {
+    syncPrefixes();
+    calculate();
+  });
+
+  document.getElementById('x-add')!.addEventListener('click', () => {
+    rowsEl.insertAdjacentHTML(
+      'beforeend',
+      `<div class="x-row">
+        <input type="date" class="x-date" value="2025-09-01" aria-label="Cashflow date" />
+        <select class="x-type" aria-label="Cashflow type">
+          <option value="deposit" selected>Deposit (In)</option>
+          <option value="withdrawal">Withdrawal (Out)</option>
+        </select>
+        <div class="input-prefix"><span class="prefix">${sym()}</span><input type="number" class="x-amt" value="1000" min="0" step="10" aria-label="Amount" /></div>
+        <button type="button" class="row-remove" aria-label="Remove row">&times;</button>
+      </div>`,
+    );
+    calculate();
+  });
+
+  rowsEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.row-remove');
+    if (btn) {
+      btn.closest('.x-row')?.remove();
+      calculate();
+    }
+  });
+
+  rowsEl.addEventListener('input', calculate);
+  rowsEl.addEventListener('change', calculate);
+  endDateEl.addEventListener('change', calculate);
+  endValEl.addEventListener('input', calculate);
+  document.getElementById('x-calc')!.addEventListener('click', () => {
+    calculate();
+    document.getElementById('x-results')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  calculate();
+</script>
+
+<style>
+  .x-header-row,
+  .x-row {
+    display: grid;
+    grid-template-columns: 150px 145px 1fr auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .x-header-row {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .x-error {
+    margin-top: 1rem;
+    color: #DC2626;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 680px) {
+    .x-header-row { display: none; }
+    .x-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>

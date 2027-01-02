@@ -1,0 +1,375 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RankupDownloads from '../../components/RankupDownloads.astro';
+
+const faqs = [
+  {
+    q: 'Are these chess puzzles safe and free for kids?',
+    a: 'Yes. There are zero ads, zero chat boxes, zero pop-ups, and zero logins required. Every puzzle runs directly in your browser.',
+  },
+  {
+    q: 'What chess patterns do these 5 warm-up puzzles teach?',
+    a: 'They teach the five core checkmate shapes every young player learns first: Back-Rank Mate, Helper Queen Mate, Two-Rook Ladder Mate, Queen + Bishop Battery Mate, and Smothered Corner Knight Mate.',
+  },
+  {
+    q: 'What age group are these puzzles best for?',
+    a: 'They are ideal for children aged 6 to 12 who know how each chess piece moves and are learning to spot checkmate in one move.',
+  },
+  {
+    q: 'Where can my child solve more chess puzzles offline?',
+    a: 'RankUp Chess includes 30,000+ offline puzzles, 68 voiced lessons, and 12 friendly bots on iPhone, iPad, Android, Windows and Mac — free to download with no ads and no subscription. You can also download 50 free printable chess puzzles as a PDF.',
+  },
+];
+
+const related = [
+  { slug: 'chess-vision-offline-puzzles', title: '50 Free Printable Chess Puzzles (PDF)' },
+  { slug: 'chess-tournament-bracket-generator', title: 'Printable Chess Tournament Bracket Generator' },
+  { slug: 'chess-tournament-packing-list', title: 'Chess Tournament Packing List (Free PDF)' },
+];
+---
+
+<ToolLayout
+  title="5 Free Chess Puzzles for Kids Online (No Ads, No Login)"
+  description="Play 5 beginner mate-in-1 chess puzzles for kids right in your browser — no ads, no chat, no login. Back-rank, ladder, helper queen & knight mates."
+  heroTitle="5-Puzzle Kids Chess Warm-Up"
+  heroTagline="Five classic mate-in-1 puzzles your child can solve right here — zero ads, zero chat, zero sign-up. Tap the piece, then tap the winning square!"
+  breadcrumbLabel="Kids Chess Puzzles Online"
+  appCategory="GameApplication"
+  faqs={faqs}
+  related={related}
+  newsletter={false}
+>
+  <Fragment slot="cta">
+    <h3>Ready for 30,000+ offline puzzles &amp; 68 voiced lessons?</h3>
+    <p>RankUp Chess is 100% offline, Expert Approved on Google Play for ages 6+, with zero ads and zero chat. Free to play forever; one optional one-time unlock.</p>
+    <RankupDownloads place="tool-kids-puzzles" heading="Download RankUp Chess free" tone="dark" />
+  </Fragment>
+
+  <div class="kp-card">
+    <div class="kp-top">
+      <span class="kp-badge" id="kp-counter">Puzzle 1 of 5</span>
+      <span class="kp-score" id="kp-score">Solved: 0 / 5</span>
+    </div>
+
+    <h2 class="kp-title" id="kp-title">1. Back-Rank Checkmate</h2>
+    <p class="kp-prompt" id="kp-prompt">White to move and checkmate in 1! The Black King is trapped behind its own three pawns.</p>
+
+    <div class="kp-board" id="kp-board" role="group" aria-label="Interactive 8 by 8 chess puzzle board"></div>
+
+    <div class="kp-status" id="kp-status" aria-live="polite">Tap your White piece (outlined in blue), then tap the checkmate square — or tap the target square directly!</div>
+
+    <div class="kp-actions">
+      <button type="button" id="kp-hint" class="btn-secondary kp-sm-btn">Hint from Rook</button>
+      <button type="button" id="kp-next" class="btn-primary kp-sm-btn" hidden>Next Puzzle &rarr;</button>
+      <button type="button" id="kp-restart" class="btn-secondary kp-sm-btn" hidden>Play All 5 Again</button>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>Why 5-minute daily chess puzzles work better than long lectures</h2>
+    <p><strong>The short answer:</strong> young players learn tactics by spotting repeating shapes on the board, not by memorising long rules. Solving five quick mate-in-one puzzles teaches children to scan for trapped kings, helper pieces, and undefended squares automatically in real games.</p>
+    <p>Want paper sheets for the kitchen table or a car ride? Download our <a href="/rankupchess/puzzles/">Grown-up vs Child puzzle race sheets</a>, explore all <a href="/chess/checkmate-patterns/">13 named checkmate patterns</a>, or compare <a href="/blog/chess-apps-for-kids-compared-no-ads-no-chat/">safe kids' chess apps with no ads and no chat</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  type PieceMap = Record<string, string>;
+  type Puzzle = {
+    title: string;
+    prompt: string;
+    hint: string;
+    winText: string;
+    mover: string;
+    target: string;
+    kingSq: string;
+    pieces: PieceMap;
+  };
+
+  const PUZZLES: Puzzle[] = [
+    {
+      title: '1. Back-Rank Checkmate',
+      prompt: 'White to move and checkmate in 1! The Black King on g8 is trapped behind its own three pawns.',
+      hint: 'Slide your White Rook on e1 straight up the e-file to the very top row (e8)!',
+      winText: 'Checkmate! Re8# — Classic Back-Rank Mate!',
+      mover: 'e1',
+      target: 'e8',
+      kingSq: 'g8',
+      pieces: { g8: 'bK', f7: 'bP', g7: 'bP', h7: 'bP', e1: 'wR', g1: 'wK', f2: 'wP', g2: 'wP', h2: 'wP' },
+    },
+    {
+      title: '2. Queen Kiss (Helper Mate)',
+      prompt: 'White to move and checkmate in 1! Your Pawn on h6 guards g7 so the Black King cannot take your Queen.',
+      hint: 'Move your White Queen from f6 right next to the Black King on g7 (remember: Black’s Rook on a8 guards f8!).',
+      winText: 'Checkmate! Qg7# — Your Queen and Pawn teamed up perfectly!',
+      mover: 'f6',
+      target: 'g7',
+      kingSq: 'g8',
+      pieces: { g8: 'bK', a8: 'bR', h7: 'bP', f6: 'wQ', h6: 'wP', g1: 'wK' },
+    },
+    {
+      title: '3. Two-Rook Ladder Mate',
+      prompt: 'White to move and checkmate in 1! Your Rook on h7 cuts off the 7th rank — use your other Rook to finish the ladder.',
+      hint: 'Keep the h7 Rook right where it is, and slide your Rook from a1 all the way up to a8!',
+      winText: 'Checkmate! Ra8# — Textbook Two-Rook Ladder!',
+      mover: 'a1',
+      target: 'a8',
+      kingSq: 'e8',
+      pieces: { e8: 'bK', h7: 'wR', a1: 'wR', e1: 'wK' },
+    },
+    {
+      title: '4. Queen & Bishop Battery',
+      prompt: 'White to move and checkmate in 1! Your Bishop on d3 aims straight at h7.',
+      hint: 'Fly your White Queen from h5 up to h7 — your Bishop protects her so the King cannot capture!',
+      winText: 'Checkmate! Qh7# — Unstoppable Queen + Bishop teamwork!',
+      mover: 'h5',
+      target: 'h7',
+      kingSq: 'g8',
+      pieces: { g8: 'bK', f8: 'bR', f7: 'bP', g7: 'bP', h5: 'wQ', d3: 'wB', g1: 'wK' },
+    },
+    {
+      title: '5. Smothered Knight Mate',
+      prompt: 'White to move and checkmate in 1! The Black King is completely boxed in — only a jumping Knight can reach it.',
+      hint: 'Jump your White Knight from e5 in an L-shape to f7! None of Black’s pieces can take it.',
+      winText: 'Checkmate! Nf7# — Amazing Smothered Mate! You solved all 5!',
+      mover: 'e5',
+      target: 'f7',
+      kingSq: 'h8',
+      pieces: { h8: 'bK', g8: 'bR', g7: 'bP', h7: 'bP', e5: 'wN', g1: 'wK', h2: 'wP' },
+    },
+  ];
+
+  const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+  const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
+
+  const boardEl = document.getElementById('kp-board')!;
+  const counterEl = document.getElementById('kp-counter')!;
+  const scoreEl = document.getElementById('kp-score')!;
+  const titleEl = document.getElementById('kp-title')!;
+  const promptEl = document.getElementById('kp-prompt')!;
+  const statusEl = document.getElementById('kp-status')!;
+  const hintBtn = document.getElementById('kp-hint') as HTMLButtonElement;
+  const nextBtn = document.getElementById('kp-next') as HTMLButtonElement;
+  const restartBtn = document.getElementById('kp-restart') as HTMLButtonElement;
+
+  let idx = 0;
+  let solvedCount = 0;
+  let solvedCurrent = false;
+
+  function setStatus(msg: string, state: 'idle' | 'hint' | 'win') {
+    statusEl.textContent = msg;
+    statusEl.dataset.state = state;
+  }
+
+  function renderPuzzle(i: number) {
+    idx = i;
+    solvedCurrent = false;
+    const p = PUZZLES[idx];
+    counterEl.textContent = `Puzzle ${idx + 1} of ${PUZZLES.length}`;
+    scoreEl.textContent = `Solved: ${solvedCount} / ${PUZZLES.length}`;
+    titleEl.textContent = p.title;
+    promptEl.textContent = p.prompt;
+    hintBtn.hidden = false;
+    nextBtn.hidden = true;
+    restartBtn.hidden = true;
+    setStatus('Tap your highlighted White piece, then tap the checkmate square — or tap the target square directly!', 'idle');
+
+    const html: string[] = [];
+    for (let r = 0; r < 8; r++) {
+      for (let f = 0; f < 8; f++) {
+        const sq = `${FILES[f]}${RANKS[r]}`;
+        const light = (r + f) % 2 === 0;
+        const piece = p.pieces[sq] || '';
+        const isMover = sq === p.mover;
+        html.push(
+          `<button type="button" class="kp-sq ${light ? 'is-light' : 'is-dark'}${isMover ? ' is-mover' : ''}" data-sq="${sq}" aria-label="Square ${sq}${piece ? ' ' + piece : ''}">
+            ${f === 0 ? `<span class="kp-rank">${RANKS[r]}</span>` : ''}
+            ${r === 7 ? `<span class="kp-file">${FILES[f]}</span>` : ''}
+            ${piece ? `<img src="/rankupchess-song/pieces/${piece}.svg" alt="" width="48" height="48" />` : ''}
+          </button>`,
+        );
+      }
+    }
+    boardEl.innerHTML = html.join('');
+  }
+
+  boardEl.addEventListener('click', (e) => {
+    if (solvedCurrent) return;
+    const sqBtn = (e.target as HTMLElement).closest<HTMLButtonElement>('.kp-sq');
+    if (!sqBtn) return;
+    const sq = sqBtn.dataset.sq || '';
+    const p = PUZZLES[idx];
+
+    if (sq === p.mover) {
+      setStatus('Great! Now tap the square where that piece delivers checkmate.', 'hint');
+      return;
+    }
+
+    if (sq === p.target) {
+      solvedCurrent = true;
+      solvedCount++;
+      scoreEl.textContent = `Solved: ${solvedCount} / ${PUZZLES.length}`;
+      const fromBtn = boardEl.querySelector<HTMLButtonElement>(`[data-sq="${p.mover}"]`);
+      const kingBtn = boardEl.querySelector<HTMLButtonElement>(`[data-sq="${p.kingSq}"]`);
+      const img = fromBtn?.querySelector('img');
+      if (img) sqBtn.appendChild(img);
+      fromBtn?.classList.remove('is-mover');
+      sqBtn.classList.add('is-win');
+      kingBtn?.classList.add('is-check');
+      setStatus(p.winText, 'win');
+      hintBtn.hidden = true;
+      if (idx < PUZZLES.length - 1) {
+        nextBtn.hidden = false;
+      } else {
+        restartBtn.hidden = false;
+        (window as any).stillTrack?.('kids_puzzle_warmup_complete', { solved: solvedCount });
+      }
+      return;
+    }
+
+    sqBtn.classList.add('is-wrong');
+    setTimeout(() => sqBtn.classList.remove('is-wrong'), 400);
+    setStatus('Not quite — try another square, or tap "Hint from Rook" below!', 'hint');
+  });
+
+  hintBtn.addEventListener('click', () => setStatus(`Rook says: ${PUZZLES[idx].hint}`, 'hint'));
+  nextBtn.addEventListener('click', () => renderPuzzle(idx + 1));
+  restartBtn.addEventListener('click', () => {
+    solvedCount = 0;
+    renderPuzzle(0);
+  });
+
+  renderPuzzle(0);
+</script>
+
+<style>
+  .kp-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-premium);
+    text-align: center;
+  }
+
+  .kp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .kp-badge {
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #92400E;
+  }
+
+  .kp-score {
+    color: #059669;
+  }
+
+  .kp-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.45rem;
+    color: var(--color-secondary);
+  }
+
+  .kp-prompt {
+    color: var(--color-text-light);
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .kp-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(440px, 100%);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1.25rem;
+    border: 5px solid #1E293B;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  .kp-board :global(.kp-sq) {
+    position: relative;
+    border: 0;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .kp-board :global(.kp-sq.is-light) { background: #F5ECD8; }
+  .kp-board :global(.kp-sq.is-dark) { background: #B88762; }
+  .kp-board :global(.kp-sq.is-mover) { box-shadow: inset 0 0 0 3px #2563EB; }
+  .kp-board :global(.kp-sq.is-win) { background: #34D399 !important; }
+  .kp-board :global(.kp-sq.is-check) { background: #F87171 !important; }
+  .kp-board :global(.kp-sq.is-wrong) { background: #FDE68A !important; }
+
+  .kp-board :global(.kp-sq img) {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .kp-board :global(.kp-rank) {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: rgba(15, 23, 42, 0.55);
+    pointer-events: none;
+  }
+
+  .kp-board :global(.kp-file) {
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: rgba(15, 23, 42, 0.55);
+    pointer-events: none;
+  }
+
+  .kp-status {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .kp-status[data-state='win'] {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #065F46;
+  }
+
+  .kp-status[data-state='hint'] {
+    background: #FFFBEB;
+    border-color: #F59E0B;
+    color: #78350F;
+  }
+
+  .kp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .kp-sm-btn {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.95rem;
+  }
+</style>

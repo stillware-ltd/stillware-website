@@ -1,0 +1,270 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RankupDownloads from '../../components/RankupDownloads.astro';
+
+const faqs = [
+  {
+    q: 'How does a round-robin chess tournament schedule work?',
+    a: 'Every player plays every other player exactly once. Using the Circle Method, this generator automatically balances White and Black games across rounds and inserts a fair BYE round if you have an odd number of players.',
+  },
+  {
+    q: 'How many players can I include?',
+    a: 'Anywhere from 3 to 12 players — ideal for family game nights, primary school chess clubs, and classroom mini-tournaments. All names stay inside your browser and are never uploaded anywhere.',
+  },
+  {
+    q: 'How are points scored in a kids chess tournament?',
+    a: 'Standard chess scoring awards 1 point for a win, ½ point (0.5) each for a draw or stalemate, and 0 points for a loss. A player with a BYE either sits out that round or plays a friendly practice game.',
+  },
+  {
+    q: 'Can I print the pairings and standings table?',
+    a: 'Yes — tap "Print Tournament Pack" to get a clean black-and-white printable sheet containing every round’s pairings, tick boxes for scores, and a final standings table.',
+  },
+];
+
+const related = [
+  { slug: 'kids-chess-puzzles-online', title: '5-Puzzle Kids Chess Warm-Up (Online)' },
+  { slug: 'chess-tournament-packing-list', title: 'Chess Tournament Packing List (Free PDF)' },
+  { slug: 'chess-vision-offline-puzzles', title: '50 Free Printable Chess Puzzles (PDF)' },
+];
+---
+
+<ToolLayout
+  title="Printable Chess Tournament Bracket Generator (Free)"
+  description="Free round-robin chess tournament bracket & pairings generator for kids, families & school clubs. Type 3–12 names, balance White/Black & print. No login."
+  heroTitle="Chess Tournament Bracket &amp; Pairings Generator"
+  heroTagline="Type 3 to 12 player names to generate fair round-robin pairings with balanced White &amp; Black colours and a printable score sheet — 100% private in your browser."
+  breadcrumbLabel="Tournament Bracket Generator"
+  appCategory="GameApplication"
+  faqs={faqs}
+  related={related}
+  newsletter={false}
+>
+  <Fragment slot="cta">
+    <h3>Running a school club or family chess night?</h3>
+    <p>RankUp Chess includes built-in Pass &amp; Play clocks, local Wi-Fi play, Club Tournaments, and a free Teacher Area with projector demo boards — 100% offline with zero pupil data collected.</p>
+    <RankupDownloads place="tool-tournament-bracket" heading="Download RankUp Chess free" tone="dark" />
+  </Fragment>
+
+  <div class="calc-form">
+    <div class="form-group">
+      <label for="tb-title">Tournament Title</label>
+      <input type="text" id="tb-title" value="Friday Family & Club Chess Cup" />
+    </div>
+
+    <div class="form-group">
+      <label for="tb-names">Player Names (one per line, 3 to 12 players)</label>
+      <p class="field-hint">Names stay only in your browser — nothing is uploaded or saved on a server.</p>
+      <textarea id="tb-names" rows="6" class="tb-textarea">Maya
+Noah
+Aarav
+Sophie
+Leo
+Chloe</textarea>
+    </div>
+
+    <button type="button" id="tb-generate" class="btn-primary calc-btn">Generate Pairings &amp; Score Sheet</button>
+    <p id="tb-error" class="tb-error" hidden></p>
+  </div>
+
+  <div id="tb-output" class="results-panel">
+    <div class="tb-print-head">
+      <h2 id="tb-out-title">Friday Family &amp; Club Chess Cup</h2>
+      <p id="tb-out-meta"></p>
+    </div>
+
+    <div id="tb-rounds" class="tb-rounds"></div>
+
+    <div class="result-table-wrap">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Wins (1)</th>
+            <th>Draws (½)</th>
+            <th>Losses (0)</th>
+            <th>Total Points</th>
+          </tr>
+        </thead>
+        <tbody id="tb-standings"></tbody>
+      </table>
+    </div>
+
+    <p class="tb-print-foot">Printed free at <strong>www.stillwareltd.com/play/</strong> · Practise offline between rounds with RankUp Chess (no ads, no chat).</p>
+
+    <div class="tb-print-actions">
+      <button type="button" id="tb-print" class="btn-secondary">Print Tournament Pack</button>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>How to run a smooth 45-minute kids' or school chess tournament</h2>
+    <p><strong>The short answer:</strong> use a round-robin schedule for groups of 4 to 8 children so nobody is eliminated after one early mistake, keep games to 10 minutes per side, and remind everyone of the three golden rules: touch-move, say "check" clearly, and shake hands before and after every game.</p>
+    <p>Teaching a school club? See our <a href="/rankupchess/schools/">free chess app &amp; privacy pack for schools</a>, our 5-lesson <a href="/rankupchess/schools/chess-week/">Chess Week curriculum</a>, and the printable <a href="/rankupchess/first-tournament/">First Chess Tournament Card</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { generateRoundRobin } from '../../lib/tool-math.mjs';
+
+  const titleEl = document.getElementById('tb-title') as HTMLInputElement;
+  const namesEl = document.getElementById('tb-names') as HTMLTextAreaElement;
+  const errEl = document.getElementById('tb-error')!;
+  const roundsEl = document.getElementById('tb-rounds')!;
+  const standingsEl = document.getElementById('tb-standings')!;
+
+  const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]!));
+
+  function build() {
+    errEl.hidden = true;
+    const raw = namesEl.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 12);
+    if (raw.length < 3) {
+      errEl.textContent = 'Enter at least 3 player names (one per line) to build a tournament schedule.';
+      errEl.hidden = false;
+      return;
+    }
+
+    const sched = generateRoundRobin(raw);
+    if (!sched) return;
+
+    document.getElementById('tb-out-title')!.textContent = (titleEl.value || 'Chess Tournament').trim();
+    document.getElementById('tb-out-meta')!.textContent = `${sched.players.length} players · ${sched.numRounds} rounds (everyone plays everyone once)${sched.hasBye ? ' · includes 1 BYE per round' : ''}`;
+
+    roundsEl.innerHTML = sched.rounds
+      .map(
+        (r) => `<div class="tb-round-card">
+          <h3>Round ${r.round}</h3>
+          <ul class="tb-match-list">
+            ${r.matches
+              .map((m) =>
+                m.isBye
+                  ? `<li class="tb-bye"><span>${esc(m.white)}</span> <em>— BYE (rest / practice)</em></li>`
+                  : `<li><span class="tb-side">⬜ ${esc(m.white)}</span> <span class="tb-vs">vs</span> <span class="tb-side">⬛ ${esc(m.black)}</span> <span class="tb-box" aria-hidden="true">___ - ___</span></li>`,
+              )
+              .join('')}
+          </ul>
+        </div>`,
+      )
+      .join('');
+
+    standingsEl.innerHTML = sched.players
+      .map((p) => `<tr><td><strong>${esc(p)}</strong></td><td></td><td></td><td></td><td></td></tr>`)
+      .join('');
+  }
+
+  document.getElementById('tb-generate')!.addEventListener('click', () => {
+    build();
+    document.getElementById('tb-output')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('tb-print')!.addEventListener('click', () => window.print());
+
+  build();
+</script>
+
+<style>
+  .tb-textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 1rem;
+    background: var(--color-surface);
+    resize: vertical;
+  }
+
+  .tb-error {
+    margin-top: 0.9rem;
+    color: #DC2626;
+    font-weight: 600;
+  }
+
+  .tb-print-head {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .tb-print-head h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tb-print-head p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+  }
+
+  .tb-rounds {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .tb-rounds :global(.tb-round-card) {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    break-inside: avoid;
+  }
+
+  .tb-rounds :global(.tb-round-card h3) {
+    font-size: 1rem;
+    color: var(--color-primary);
+    margin: 0 0 0.7rem;
+  }
+
+  .tb-rounds :global(.tb-match-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+  }
+
+  .tb-rounds :global(.tb-match-list li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .tb-rounds :global(.tb-match-list li:last-child) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .tb-rounds :global(.tb-box) {
+    margin-left: auto;
+    font-family: ui-monospace, monospace;
+    color: var(--color-text-light);
+  }
+
+  .tb-rounds :global(.tb-bye) {
+    color: var(--color-text-light);
+  }
+
+  .tb-print-foot {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+  }
+
+  .tb-print-actions {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .tb-rounds { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    :global(nav), :global(footer), .tool-hero, .calc-form, .tb-print-actions, :global(.tool-article-section), :global(.tool-cta-section), :global(.tool-nl-section), :global(.tool-faq-section), :global(.related-section) {
+      display: none !important;
+    }
+  }
+</style>

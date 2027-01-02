@@ -91,6 +91,8 @@ const STORE_TOP_SLUGS = new Set([
   'everydollar-alternatives-no-subscription',
   'monarch-money-alternatives-one-time-payment',
   'mint-alternatives-no-subscription',
+  'actual-budget-vs-buckets-vs-zeroed',
+  'how-to-budget-without-linking-bank-account',
   'best-offline-budget-app-for-windows',
   'best-offline-budget-app-for-mac',
   'budgeting-app-that-works-without-internet',
@@ -106,6 +108,7 @@ const storeTop = STORE_TOP_SLUGS.has(post.slug);
 const CHESS_TOP_SLUGS = new Set([
   'best-offline-chess-app-for-kids',
   'chesskid-alternatives-no-subscription',
+  'chess-apps-for-kids-compared-no-ads-no-chat',
 ]);
 const chessTop = CHESS_TOP_SLUGS.has(post.slug);
 // High-traffic parent guides (not chess-specific) where readers share the exact anti-subscription,
@@ -203,6 +206,15 @@ const APP_FIRST: Record<string, { campaign: string; compareHref: string; compare
     campaign: 'web-offline-mac',
     compareHref: '#six-offline-mac-budget-apps-compared-2027',
     compareLabel: 'Or compare all six Mac apps',
+    image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
+    imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
+    imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',
+    caption: 'The Budget screen in Zeroed, with sample data.',
+  },
+  'actual-budget-vs-buckets-vs-zeroed': {
+    campaign: 'web-actual-buckets',
+    compareHref: '#actual-budget-vs-buckets-vs-zeroed-at-a-glance',
+    compareLabel: 'Or compare all three apps',
     image: '/blog/images/microsoft-money-alternatives/zeroed-desktop-budget-usd.webp',
     imagePhone: '/blog/images/microsoft-money-alternatives/zeroed-phone-budget-usd.webp',
     imageAlt: 'The Budget screen in Zeroed: $250.00 ready to assign, with monthly bills such as rent listed below',

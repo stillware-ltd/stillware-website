@@ -1,0 +1,251 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const faqs = [
+  {
+    q: 'How does "new cash" (buy-only) portfolio rebalancing work?',
+    a: 'Instead of selling your best-performing funds and triggering capital gains tax or dealing fees, buy-only rebalancing directs 100% of your new monthly contribution into whichever holdings are most underweight relative to your target allocation.',
+  },
+  {
+    q: 'Why is buy-only rebalancing better for taxable accounts?',
+    a: 'Selling overweight shares in a General Investment Account (UK) or taxable brokerage account (US) can realize capital gains tax and incur bid-ask spreads or commissions. Directing fresh cash to underweight assets reduces drift for free.',
+  },
+  {
+    q: 'What if my target percentages do not add up to 100%?',
+    a: 'This calculator warns you if targets differ from 100% and normalizes them proportionally so every penny of your new cash is allocated accurately.',
+  },
+  {
+    q: 'What if one holding is heavily overweight?',
+    a: 'The optimal water-filling algorithm assigns £0/$0 of new cash to overweight holdings and splits your contribution across the remaining underweight holdings so every funded asset moves as close as possible to its target weight.',
+  },
+  {
+    q: 'Is my portfolio data uploaded anywhere?',
+    a: 'No. Every calculation runs locally inside your browser tab with zero network requests and zero account required.',
+  },
+];
+
+const related = [
+  { slug: 'xirr-return-calculator', title: 'True Investment Return (XIRR) Calculator' },
+  { slug: 'compound-interest-calculator', title: 'Compound Interest Calculator' },
+  { slug: 'net-worth-calculator', title: 'Net Worth Calculator' },
+];
+---
+
+<ToolLayout
+  title="Portfolio Rebalancing Calculator (No-Sell Buy Plan)"
+  description="Free buy-only portfolio rebalancing calculator ($, £, €): type your holdings, target weights & new cash to get an exact buy plan without selling."
+  heroTitle="Smart &ldquo;New Cash&rdquo; Portfolio Rebalancer"
+  heroTagline="Enter your holdings, target weights, and how much new cash you are investing this month. Get a penny-exact buy plan to cut drift — without selling a single share."
+  breadcrumbLabel="Portfolio Rebalancer"
+  faqs={faqs}
+  related={related}
+  newsletterHeading="Get Held launch access & offline investor tools"
+  newsletterPromise="One email when Held v1.0 launches (plus founder pricing) or when we ship a new free calculator. At most once a month."
+>
+  <Fragment slot="cta">
+    <h3>Smart New-Cash Rebalancing built into your portfolio tracker</h3>
+    <p>Held imports CSVs from 15+ brokers, calculates true XIRR &amp; TWR returns, and builds your monthly buy-only rebalance plan automatically on your own device — zero bank logins, pay once.</p>
+    <a href="/held/" class="btn-primary pulse">Explore Held</a>
+    <span class="cta-price-note">Local-first · Pay once · Zero bank logins · Zero subscriptions.</span>
+  </Fragment>
+
+  <div class="calc-form">
+    <div class="form-row">
+      <div class="form-group currency-group">
+        <label for="rb-currency">Currency</label>
+        <select id="rb-currency">
+          <option value="£" selected>£ GBP</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="rb-cash">New Cash to Invest</label>
+        <div class="input-prefix">
+          <span class="prefix">£</span>
+          <input type="number" id="rb-cash" value="1000" min="0" step="10" />
+        </div>
+      </div>
+    </div>
+
+    <div class="rb-header-row" aria-hidden="true">
+      <span>Holding / Asset Class</span>
+      <span>Current Value</span>
+      <span>Target %</span>
+      <span></span>
+    </div>
+
+    <div id="rb-rows" class="row-list">
+      <div class="rb-row">
+        <input type="text" class="rb-name" value="Global Equity ETF (e.g. VWRL / VT)" aria-label="Holding name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="rb-val" value="14500" min="0" step="50" aria-label="Current value" /></div>
+        <input type="number" class="rb-target" value="70" min="0" max="100" step="1" aria-label="Target percent" />
+        <button type="button" class="row-remove" aria-label="Remove holding">&times;</button>
+      </div>
+      <div class="rb-row">
+        <input type="text" class="rb-name" value="Government Bonds / Gilts" aria-label="Holding name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="rb-val" value="3200" min="0" step="50" aria-label="Current value" /></div>
+        <input type="number" class="rb-target" value="20" min="0" max="100" step="1" aria-label="Target percent" />
+        <button type="button" class="row-remove" aria-label="Remove holding">&times;</button>
+      </div>
+      <div class="rb-row">
+        <input type="text" class="rb-name" value="Emerging Markets / Small Cap" aria-label="Holding name" />
+        <div class="input-prefix"><span class="prefix">£</span><input type="number" class="rb-val" value="1300" min="0" step="50" aria-label="Current value" /></div>
+        <input type="number" class="rb-target" value="10" min="0" max="100" step="1" aria-label="Target percent" />
+        <button type="button" class="row-remove" aria-label="Remove holding">&times;</button>
+      </div>
+    </div>
+
+    <p id="rb-target-warn" class="rb-warn" hidden></p>
+    <button type="button" id="rb-add" class="row-add">+ Add Holding</button>
+    <button type="button" id="rb-calc" class="btn-primary calc-btn">Build My Buy-Only Plan</button>
+  </div>
+
+  <div id="rb-results" class="results-panel">
+    <div class="result-card highlight">
+      <span class="result-label">Portfolio Value After Contribution</span>
+      <span class="result-value" id="rb-total-after">£0.00</span>
+      <span class="result-sub" id="rb-drift-summary"></span>
+    </div>
+
+    <div class="result-table-wrap">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Holding</th>
+            <th>Target</th>
+            <th>Before</th>
+            <th>Buy Amount</th>
+            <th>After</th>
+          </tr>
+        </thead>
+        <tbody id="rb-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>Why rebalance with new contributions instead of selling?</h2>
+    <p><strong>The short answer:</strong> selling winners in a taxable account can trigger unnecessary capital gains tax and trading spreads. For most long-term ETF and index investors still contributing monthly, channeling new deposits exclusively to underweight holdings keeps your portfolio close to target for zero tax cost.</p>
+    <p>Tracking multiple accounts across ISAs, SIPPs, 401(k)s and taxable brokers? Read our guide on <a href="/blog/xirr-vs-time-weighted-return-explained/">measuring true XIRR vs. time-weighted returns</a> or explore <a href="/held/">Held</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { computeNewCashRebalance } from '../../lib/tool-math.mjs';
+
+  const currEl = document.getElementById('rb-currency') as HTMLSelectElement;
+  const cashEl = document.getElementById('rb-cash') as HTMLInputElement;
+  const rowsEl = document.getElementById('rb-rows')!;
+  const warnEl = document.getElementById('rb-target-warn')!;
+  const tbody = document.getElementById('rb-tbody')!;
+
+  const sym = () => currEl.value || '£';
+  const fmt = (n: number) => `${sym()}${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]!));
+
+  function syncPrefixes() {
+    const s = sym();
+    document.querySelectorAll('.input-prefix .prefix').forEach((el) => (el.textContent = s));
+  }
+
+  function calculate() {
+    const holdings = Array.from(rowsEl.querySelectorAll<HTMLElement>('.rb-row')).map((r) => ({
+      name: (r.querySelector('.rb-name') as HTMLInputElement)?.value || 'Holding',
+      value: parseFloat((r.querySelector('.rb-val') as HTMLInputElement)?.value || '0') || 0,
+      targetPct: parseFloat((r.querySelector('.rb-target') as HTMLInputElement)?.value || '0') || 0,
+    }));
+    const cash = Math.max(0, parseFloat(cashEl.value || '0') || 0);
+    const res = computeNewCashRebalance(holdings, cash);
+    if (!res) return;
+
+    if (Math.abs(res.targetSum - 100) > 0.05) {
+      warnEl.textContent = `Target weights currently sum to ${res.targetSum.toFixed(1)}% (normalized to 100% in the buy plan below).`;
+      warnEl.hidden = false;
+    } else {
+      warnEl.hidden = true;
+    }
+
+    document.getElementById('rb-total-after')!.textContent = fmt(res.totalAfter);
+    document.getElementById('rb-drift-summary')!.textContent = `Max allocation drift drops from ${res.maxDriftBefore.toFixed(1)}% → ${res.maxDriftAfter.toFixed(1)}% with zero sales`;
+
+    tbody.innerHTML = res.rows
+      .map(
+        (r) => `<tr>
+          <td>${esc(r.name)}</td>
+          <td>${r.targetPct.toFixed(1)}%</td>
+          <td>${r.beforePct.toFixed(1)}%</td>
+          <td style="color:${r.buyAmount > 0 ? '#059669' : '#64748B'};font-weight:700;">${r.buyAmount > 0 ? `+${fmt(r.buyAmount)}` : fmt(0)}</td>
+          <td><strong>${r.afterPct.toFixed(1)}%</strong></td>
+        </tr>`,
+      )
+      .join('');
+  }
+
+  currEl.addEventListener('change', () => {
+    syncPrefixes();
+    calculate();
+  });
+
+  document.getElementById('rb-add')!.addEventListener('click', () => {
+    rowsEl.insertAdjacentHTML(
+      'beforeend',
+      `<div class="rb-row">
+        <input type="text" class="rb-name" placeholder="e.g. Cash / Money Market" aria-label="Holding name" />
+        <div class="input-prefix"><span class="prefix">${sym()}</span><input type="number" class="rb-val" value="500" min="0" step="50" aria-label="Current value" /></div>
+        <input type="number" class="rb-target" value="0" min="0" max="100" step="1" aria-label="Target percent" />
+        <button type="button" class="row-remove" aria-label="Remove holding">&times;</button>
+      </div>`,
+    );
+    calculate();
+  });
+
+  rowsEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.row-remove');
+    if (btn) {
+      btn.closest('.rb-row')?.remove();
+      calculate();
+    }
+  });
+
+  rowsEl.addEventListener('input', calculate);
+  cashEl.addEventListener('input', calculate);
+  document.getElementById('rb-calc')!.addEventListener('click', () => {
+    calculate();
+    document.getElementById('rb-results')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  calculate();
+</script>
+
+<style>
+  .rb-header-row,
+  .rb-row {
+    display: grid;
+    grid-template-columns: 1fr 140px 90px auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .rb-header-row {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .rb-warn {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #B45309;
+  }
+
+  @media (max-width: 640px) {
+    .rb-header-row { display: none; }
+    .rb-row { grid-template-columns: 1fr 1fr auto; }
+    .rb-row .rb-name { grid-column: 1 / -1; }
+  }
+</style>

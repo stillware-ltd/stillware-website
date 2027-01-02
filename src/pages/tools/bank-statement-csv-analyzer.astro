@@ -1,0 +1,307 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const faqs = [
+  {
+    q: 'Is my bank statement CSV uploaded to any server?',
+    a: 'No. This analyzer uses your browser’s local FileReader API — your CSV file never leaves your computer or phone. You can even disconnect your Wi-Fi after loading this page and it will still parse and categorize your file.',
+  },
+  {
+    q: 'Which bank CSV formats work with this tool?',
+    a: 'Any standard CSV with headers for Date, Description (or Payee/Merchant/Memo), and either a single Amount column (negative for spending) or separate Debit/Money Out and Credit/Money In columns. Most UK, US, Canadian, Australian and European banks export this format.',
+  },
+  {
+    q: 'How does it spot recurring subscriptions?',
+    a: 'It groups outflows by normalized merchant name and exact amount, flagging charges that appear two or more times as well as common subscription merchants such as Netflix, Spotify, Apple, Amazon Prime, Adobe, YNAB and gym memberships.',
+  },
+  {
+    q: 'What if I want to import PDF, OFX, QFX or QIF statements too?',
+    a: 'This browser tool handles CSV files for a quick one-off check. Zeroed (our offline budgeting app) includes a universal parser for CSV, PDF, OFX, QFX and QIF statements with automatic duplicate detection and custom category rules.',
+  },
+];
+
+const related = [
+  { slug: 'subscription-cost-calculator', title: 'Subscription Cost Calculator' },
+  { slug: 'zero-based-budget-calculator', title: 'Zero-Based Budget Calculator' },
+  { slug: 'sinking-funds-calculator', title: 'Sinking Funds Calculator' },
+];
+---
+
+<ToolLayout
+  title="Offline Bank Statement CSV Analyzer (100% Private)"
+  description="Analyze a bank statement CSV privately in your browser — zero upload, zero server. See spending by category, top outflows, and recurring subscriptions."
+  heroTitle="Offline Bank Statement CSV Analyzer"
+  heroTagline="Drop any bank statement CSV to see spending by category and recurring subscriptions instantly — parsed 100% locally in your browser. Turn off Wi-Fi to test it."
+  breadcrumbLabel="Bank Statement CSV Analyzer"
+  faqs={faqs}
+  related={related}
+  storeTop
+  ctaTitle="Keep every month's statements organized — offline"
+  ctaText="Zeroed parses CSV, PDF, OFX, QFX and QIF statements from any bank with duplicate detection and custom rules — encrypted with AES-256 on your device. Try free for 34 days, then $19.99 once until 14 Feb 2027 ($39.99 after)."
+  ctaLabel="Try Zeroed Free for 34 Days"
+>
+  <div class="calc-form">
+    <div class="csv-privacy-pill">100% Local Processing · Zero Network Uploads · Works Offline</div>
+
+    <div class="form-group currency-group" style="margin-top: 1.25rem;">
+      <label for="csv-currency">Display Currency</label>
+      <select id="csv-currency">
+        <option value="£" selected>£ GBP</option>
+        <option value="$">$ USD</option>
+        <option value="€">€ EUR</option>
+      </select>
+    </div>
+
+    <div class="csv-dropzone" id="csv-dropzone">
+      <input type="file" id="csv-file" accept=".csv,text/csv" class="sr-only" />
+      <p class="csv-drop-title">Drop your bank CSV here, or choose a file</p>
+      <p class="field-hint">Supports Date + Description + Amount (or Debit / Credit columns). Nothing leaves your browser.</p>
+      <div class="csv-btn-row">
+        <label for="csv-file" class="btn-primary" style="cursor:pointer;">Choose CSV File</label>
+        <button type="button" id="csv-sample" class="btn-secondary">Load Sample Statement</button>
+      </div>
+    </div>
+    <p id="csv-error" class="csv-error" hidden></p>
+  </div>
+
+  <div id="csv-results" class="results-panel" style="display:none;">
+    <div class="csv-kpi-grid">
+      <div class="result-card good">
+        <span class="result-label">Total Money In</span>
+        <span class="result-value" id="csv-in">£0.00</span>
+      </div>
+      <div class="result-card bad">
+        <span class="result-label">Total Spending</span>
+        <span class="result-value" id="csv-out">£0.00</span>
+      </div>
+      <div class="result-card highlight">
+        <span class="result-label">Net Cash Flow</span>
+        <span class="result-value" id="csv-net">£0.00</span>
+        <span class="result-sub" id="csv-count">0 transactions parsed locally</span>
+      </div>
+    </div>
+
+    <div class="result-breakdown">
+      <h3>Spending by Category</h3>
+      <div id="csv-cat-bars" class="csv-bars"></div>
+    </div>
+
+    <div class="result-breakdown" id="csv-rec-box" style="display:none;">
+      <h3>Recurring Charges &amp; Subscriptions Spotted</h3>
+      <ul id="csv-rec-list"></ul>
+    </div>
+
+    <div class="result-table-wrap">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="csv-txns"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <Fragment slot="article">
+    <h2>Why analyze bank statements offline instead of linking Plaid or Open Banking?</h2>
+    <p><strong>The short answer:</strong> downloading a CSV from your bank takes 20 seconds once a week or once a month, works with every bank worldwide without broken API sync errors, and never hands your banking credentials or transaction history to a third-party data aggregator.</p>
+
+    <h2>How this browser-only CSV parser works</h2>
+    <p>When you pick a CSV file above, JavaScript reads the file directly from your device's disk inside your browser tab, auto-detects standard column headers (<code>Date</code>, <code>Description</code>/<code>Payee</code>, <code>Amount</code> or <code>Debit</code>/<code>Credit</code>), categorizes merchants using built-in rules, and highlights repeated charges. Refreshing or closing the tab wipes the data immediately.</p>
+    <p>Want to build a repeatable 10-minute weekly habit without sharing bank logins? Read our guide on <a href="/blog/how-to-budget-without-linking-bank-account/">how to budget without linking your bank account</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { analyzeBankCsv } from '../../lib/tool-math.mjs';
+
+  const SAMPLE_CSV = `Date,Description,Amount
+2026-12-01,Employer Payroll Salary,3450.00
+2026-12-01,Oakwood Letting Rent,-1250.00
+2026-12-02,Council Tax Direct Debit,-165.00
+2026-12-03,Octopus Energy,-128.40
+2026-12-04,"Tesco Superstore, High St",-92.15
+2026-12-05,Netflix.com,-15.99
+2026-12-06,Spotify UK,-11.99
+2026-12-07,Costa Coffee,-4.85
+2026-12-08,Shell Fuel Station,-58.20
+2026-12-10,Amazon Marketplace,-42.90
+2026-12-11,Aldi Supermarket,-68.40
+2026-12-13,Nandos Restaurant,-38.50
+2026-12-15,PureGym Monthly,-29.99
+2026-12-16,Apple.com iCloud Storage,-2.99
+2026-12-18,Tesco Superstore,-88.70
+2026-12-19,Netflix.com,-15.99
+2026-12-21,Trainline Ticket,-34.60
+2026-12-23,Sainsburys Local,-54.10
+2026-12-27,Deliveroo Order,-28.95
+2026-12-29,Virgin Media Broadband,-42.00`;
+
+  const currSel = document.getElementById('csv-currency') as HTMLSelectElement;
+  const fileInput = document.getElementById('csv-file') as HTMLInputElement;
+  const dropzone = document.getElementById('csv-dropzone')!;
+  const errEl = document.getElementById('csv-error')!;
+  const resEl = document.getElementById('csv-results')!;
+
+  let lastText = '';
+
+  const sym = () => currSel.value || '£';
+  const fmt = (n: number) => `${sym()}${Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]!));
+
+  function render(text: string) {
+    lastText = text;
+    errEl.hidden = true;
+    const data = analyzeBankCsv(text);
+    if (!data) {
+      resEl.style.display = 'none';
+      errEl.textContent = 'Could not read transactions from this CSV. Make sure it has a header row with Date, Description and Amount (or Debit/Credit) columns.';
+      errEl.hidden = false;
+      return;
+    }
+
+    document.getElementById('csv-in')!.textContent = fmt(data.totalIn);
+    document.getElementById('csv-out')!.textContent = fmt(data.totalOut);
+    document.getElementById('csv-net')!.textContent = `${data.net < 0 ? '-' : '+'}${fmt(data.net)}`;
+    document.getElementById('csv-count')!.textContent = `${data.count} transactions parsed locally in your browser`;
+
+    const barsEl = document.getElementById('csv-cat-bars')!;
+    barsEl.innerHTML = data.categories
+      .map(
+        (c) => `<div class="csv-bar-row">
+          <div class="csv-bar-meta"><strong>${esc(c.name)}</strong><span>${fmt(c.total)} (${c.pct.toFixed(1)}%)</span></div>
+          <div class="csv-bar-track"><div class="csv-bar-fill" style="width:${Math.max(2, c.pct)}%"></div></div>
+        </div>`,
+      )
+      .join('');
+
+    const recBox = document.getElementById('csv-rec-box')!;
+    const recList = document.getElementById('csv-rec-list')!;
+    if (data.recurring.length > 0) {
+      recBox.style.display = 'block';
+      recList.innerHTML = data.recurring
+        .slice(0, 12)
+        .map((r) => `<li><strong>${esc(r.desc)}</strong> — ${fmt(r.amount)} ${r.count > 1 ? `(appeared ${r.count} times)` : '(subscription match)'}</li>`)
+        .join('');
+    } else {
+      recBox.style.display = 'none';
+    }
+
+    document.getElementById('csv-txns')!.innerHTML = data.txns
+      .slice(0, 80)
+      .map(
+        (t) => `<tr><td>${esc(t.date)}</td><td>${esc(t.desc)}</td><td>${esc(t.category)}</td><td style="color:${t.amount > 0 ? '#059669' : '#0F172A'};font-weight:600;">${t.amount > 0 ? '+' : '-'}${fmt(t.amount)}</td></tr>`,
+      )
+      .join('');
+
+    resEl.style.display = 'block';
+    resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function handleFile(file: File | undefined) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => render(String(reader.result || ''));
+    reader.readAsText(file);
+  }
+
+  fileInput.addEventListener('change', () => handleFile(fileInput.files?.[0]));
+  document.getElementById('csv-sample')!.addEventListener('click', () => render(SAMPLE_CSV));
+  currSel.addEventListener('change', () => {
+    if (lastText) render(lastText);
+  });
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('is-over');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-over'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('is-over');
+    handleFile(e.dataTransfer?.files?.[0]);
+  });
+</script>
+
+<style>
+  .csv-privacy-pill {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .csv-dropzone {
+    border: 2px dashed var(--color-border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: var(--color-surface);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .csv-dropzone.is-over {
+    border-color: var(--color-primary);
+    background: rgba(37, 99, 235, 0.05);
+  }
+
+  .csv-drop-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.35rem;
+  }
+
+  .csv-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.1rem;
+  }
+
+  .csv-error {
+    margin-top: 1rem;
+    color: #DC2626;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .csv-kpi-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .csv-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .csv-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .csv-bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+
+  .csv-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-primary);
+  }
+</style>
