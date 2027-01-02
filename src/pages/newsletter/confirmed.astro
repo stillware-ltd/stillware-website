@@ -1,29 +1,362 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import RankupDownloads from '../../components/RankupDownloads.astro';
 import { NEWSLETTER } from '../../data/newsletter';
+import { GUIDES } from '../../data/guides';
 // Where Buttondown sends people after they confirm (Buttondown → Settings → Subscribing → After confirming).
 ---
 
 <Layout
   title="You're In — Stillware Ltd"
-  description="You've joined the Stillware newsletter."
+  description="You've joined the Stillware newsletter. Start with our free chess printables, budget calculators, and offline apps."
   noindex
 >
-    <section class="nlc">
-        <div class="nlc-box">
-            <h1>You're in.</h1>
-            <p>The next email comes when we ship something: a new version, a free printable, or a date that matters. At most once a month.</p>
-            <p>Every issue is also in the <a href={NEWSLETTER.archive}>archive</a>. Reply to any email and it reaches a person.</p>
-            <a href="/" class="btn-secondary">Back to Stillware</a>
+  <section class="nlc">
+    <div class="container nlc-wrap">
+      <div class="nlc-head">
+        <span class="nlc-badge">Confirmed &middot; No tracking pixels</span>
+        <h1>You're in.</h1>
+        <p class="nlc-lead">
+          The next email arrives only when we ship something worth opening — a new free printable, a major release, or a date we promised to remind you about. At most once a month.
+        </p>
+        <p class="nlc-meta">
+          Every past issue is in the <a href={NEWSLETTER.archive}>archive</a>. Reply to any email and it reaches a person.
+        </p>
+      </div>
+
+      <div class="nlc-section">
+        <h2>Start with our free printables &amp; tools</h2>
+        <p class="nlc-sub">No accounts, no email walls — print them, copy them for a class or chess club, or run the calculators right in your browser.</p>
+
+        <div class="nlc-grid">
+          <a href="/tools/chess-vision-offline-puzzles/" class="nlc-card">
+            <span class="nlc-tag tag-chess">Chess PDF &middot; 16 pages</span>
+            <h3>50 Chess Vision Offline Puzzles</h3>
+            <p>Beginner checkmates through advanced sacrifices, with a separate answer key. A4 &amp; US Letter.</p>
+            <span class="nlc-link">Download free PDF &rarr;</span>
+          </a>
+
+          <a href="/rankupchess/puzzles/" class="nlc-card">
+            <span class="nlc-tag tag-chess">Chess PDFs &middot; 5 packs</span>
+            <h3>Grown-up vs Child Race Sheets</h3>
+            <p>15 puzzles each with plain-English answers: mates in two, skewers, discovered attacks, forks &amp; pins.</p>
+            <span class="nlc-link">Browse all 5 sheets &rarr;</span>
+          </a>
+
+          <a href="/rankupchess/learn/" class="nlc-card">
+            <span class="nlc-tag tag-chess">Reference cards</span>
+            <h3>Learn Chess &amp; Rules Cards</h3>
+            <p>Every chess rule on one page, plus checkmate vs stalemate, piece values, and first-week plans.</p>
+            <span class="nlc-link">View chess cards &rarr;</span>
+          </a>
+
+          <a href="/tools/50-30-20-budget-calculator/" class="nlc-card">
+            <span class="nlc-tag tag-money">Browser-only tool</span>
+            <h3>Free Budget &amp; Debt Calculators</h3>
+            <p>50/30/20 rule, zero-based budget, and debt payoff calculators — everything stays on your device.</p>
+            <span class="nlc-link">Open calculators &rarr;</span>
+          </a>
         </div>
-    </section>
+      </div>
+
+      <div class="nlc-section">
+        <h2>Our offline apps — buy once, keep forever</h2>
+        <p class="nlc-sub">No subscriptions, no ads, and no cloud accounts required.</p>
+
+        <div class="nlc-apps">
+          <div class="nlc-app-card">
+            <div class="nlc-app-head">
+              <img src="/RankUpChess_logo-240.webp" alt="RankUp Chess" width="52" height="52" class="nlc-logo" />
+              <div>
+                <h3>RankUp Chess</h3>
+                <p>Offline chess academy for kids — 30,000+ puzzles, voiced lessons, and gentle bots. Free to start, no ads.</p>
+              </div>
+            </div>
+            <RankupDownloads place="newsletter-confirmed" heading="Download RankUp Chess free" tone="slate" />
+            <div class="nlc-app-links">
+              <a href="/rankupchess/" class="btn-text">Explore RankUp Chess &rarr;</a>
+              <a href={GUIDES.rankup.page} class="btn-text">Grown-up's guide &rarr;</a>
+            </div>
+          </div>
+
+          <div class="nlc-app-stack">
+            <div class="nlc-app-card">
+              <div class="nlc-app-head">
+                <img src="/logo-128.webp" alt="Zeroed" width="52" height="52" class="nlc-logo" />
+                <div>
+                  <h3>Zeroed</h3>
+                  <p>100% offline zero-based envelope budgeting for Windows, Mac, iOS, and Android. Never asks for your bank login.</p>
+                </div>
+              </div>
+              <p class="nlc-offer">
+                34-day free trial (no card) &middot; <strong>$19.99 founder price until 14 Feb 2027</strong><span data-zeroed-founder-left></span> (then $39.99 one-time).
+              </p>
+              <div class="nlc-app-links">
+                <a href="/zeroed/" class="btn-primary nlc-btn">Start 34-day free trial</a>
+                <a href={GUIDES.zeroed.page} class="btn-text">Getting-started guide &rarr;</a>
+              </div>
+            </div>
+
+            <div class="nlc-app-card nlc-app-compact">
+              <div>
+                <h3>Held <span class="nlc-pill">New</span></h3>
+                <p>Private, offline net worth &amp; wealth tracker — accounts, property, pensions, and debt on your own device with one-time pricing.</p>
+              </div>
+              <a href="/held/" class="btn-text">Explore Held &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nlc-foot">
+        <a href="/" class="btn-secondary">Back to Stillware</a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
+<script>
+  (() => {
+    const end = new Date('2027-02-14T23:59:59Z').getTime();
+    const diff = end - Date.now();
+    if (diff <= 0) return;
+    const days = Math.ceil(diff / 86400000);
+    const label = days === 1 ? ' · 1 day left' : ` · ${days} days left`;
+    document.querySelectorAll('[data-zeroed-founder-left]').forEach((el) => {
+      el.textContent = label;
+    });
+  })();
+</script>
+
 <style>
-    .nlc { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 10rem 1.5rem 4rem; }
-    .nlc-box { max-width: 560px; text-align: center; }
-    .nlc h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-    .nlc p { color: var(--color-text-light); font-size: 1.1rem; line-height: 1.6; margin-bottom: 1rem; }
-    .nlc p a { color: var(--color-primary); font-weight: 600; }
-    .nlc .btn-secondary { margin-top: 1rem; }
+  .nlc {
+    padding: 9.5rem 0 6rem;
+    background: var(--color-surface);
+    min-height: 85vh;
+  }
+
+  .nlc-wrap {
+    max-width: 960px;
+  }
+
+  .nlc-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .nlc-badge {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .nlc-head h1 {
+    font-size: 2.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .nlc-lead {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+
+  .nlc-meta {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .nlc-meta a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .nlc-section {
+    margin-bottom: 3.5rem;
+  }
+
+  .nlc-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .nlc-sub {
+    color: var(--color-text-light);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .nlc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .nlc-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .nlc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-premium);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+
+  .nlc-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-chess {
+    background: rgba(245, 158, 11, 0.12);
+    color: #B45309;
+  }
+
+  .tag-money {
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+  }
+
+  .nlc-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .nlc-card p {
+    color: var(--color-text-light);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+
+  .nlc-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .nlc-apps {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .nlc-app-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .nlc-app-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .nlc-app-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .nlc-logo {
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .nlc-app-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nlc-app-card p {
+    color: var(--color-text-light);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .nlc-offer {
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem !important;
+    color: var(--color-text) !important;
+  }
+
+  .nlc-app-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nlc-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.92rem;
+  }
+
+  .nlc-app-compact {
+    gap: 0.75rem;
+  }
+
+  .nlc-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 100px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-primary);
+  }
+
+  .nlc-foot {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .nlc-grid,
+    .nlc-apps {
+      grid-template-columns: 1fr;
+    }
+
+    .nlc-head h1 {
+      font-size: 2.2rem;
+    }
+  }
 </style>
